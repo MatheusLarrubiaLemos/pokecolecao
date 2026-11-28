@@ -2,6 +2,23 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## v1.14.0 — Todas as coleções e cartas para revisar (28/11/2026)
+
+- **Todas as coleções**: o catálogo em português do TCGdex não tem 95 coleções que existem em inglês, e elas nem apareciam no site. Agora aparecem todas, com o nome em inglês, por exemplo:
+  - Neo, Gym e Team Rocket;
+  - as EX antigas e Platinum;
+  - as promos XY, BW, DP e HGSS;
+  - McDonald's, Trainer Kits e My First Battle.
+
+  São 221 coleções no total, 206 delas de carta física.
+- **Banco de desenhos com 20.829 cartas** (4.516 a mais). Ficaram de fora só umas 600 cartas que não têm imagem em lugar nenhum (a maioria dos Trainer Kits, McDonald's 2023/2024 e My First Battle).
+- **📋 Cartas para revisar**: quando o escâner vê uma carta e não reconhece, ele guarda a foto. Depois é só tocar no 📋 (no escâner ou em ⚙) e:
+  - escolher a carta certa entre as parecidas, ou buscar pelo nome, e ela entra na coleção;
+  - ou descartar a foto.
+
+  As fotos corrigidas podem ser exportadas em ⚙ (.json) e ajudam a calibrar o reconhecimento.
+- **Energias pela cor**: o desenho é comparado em tons de cinza, e as energias básicas de uma mesma série têm o mesmo desenho (só muda o símbolo). Agora o banco guarda a cor de cada energia básica, e a cor da foto desempata Fogo × Água × Planta…
+
 ## v1.13.0 — Promos MEP, energias e mais 650 cartas no reconhecimento (28/11/2026)
 
 - **653 cartas novas no banco de desenhos**: o TCGdex não tem imagem delas, então o escâner não as reconhecia. Agora as imagens vêm do pokemontcg.io e do Limitless. Entraram:
