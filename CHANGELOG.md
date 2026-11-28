@@ -2,6 +2,14 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## v1.12.0 — Escâner muito mais rápido (28/11/2026)
+
+- **Catálogo próprio** (`dados/cartas.txt`): nome, número e imagem de todas as 16 mil cartas físicas, dentro do site. Antes, cada carta "parecida" baixava a coleção inteira da API só para saber o nome. Numa página de fichário eram dezenas de downloads, e isso era mais da metade da espera.
+- **Usa os outros núcleos do celular**: a comparação do desenho é dividida entre até 4 ajudantes trabalhando juntos.
+- **Não procura a mesma carta duas vezes**: o que a busca da página já reconheceu é aproveitado. Ela também começa pelo meio da foto e para assim que acha uma carta clara.
+- **Leitura do número 4× mais rápida**: lê só o topo (nome) e o rodapé (número), não a carta inteira.
+- Nos testes, uma página 3×3 caiu de ~12 s para ~1,5 s, e uma carta solta de ~0,9 s para ~0,2 s (no computador; no celular a diferença é parecida). O acerto continua o mesmo.
+
 ## v1.11.0 — Cartas gêmeas e carta de perto (24/11/2026)
 
 - **Cartas com o mesmo desenho** (reimpressões em outra coleção, como o Gastly e o Haunter de Fogo Fantasmagórico e de Heróis Excelsos). Antes o site via o empate e não dizia nada. Agora ele reconhece o desenho e escolhe a versão:

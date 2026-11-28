@@ -32,7 +32,7 @@ Site simples para controlar a sua coleção de cartas Pokémon TCG.
 - Cartas que você já tem não aumentam a quantidade. O painel de baixo guarda tudo o que foi lido; as de dúvida aparecem em amarelo: toque e escolha a certa, ou **✕ Nenhuma** para tirar da lista. **🔄** (embaixo, à esquerda) lê de novo. Se o site não achar nada parecido, ele não sugere carta nenhuma.
 - **Cartas gêmeas** (o mesmo desenho em mais de uma coleção): o site escolhe a versão pelo número impresso ou pelas outras cartas da foto e da sua coleção. Na dúvida, ela aparece em amarelo com as versões para você tocar na certa.
 - Dica: se ficar pedindo para focar, **afaste um pouco** o celular — de perto demais a câmera não foca.
-- O reconhecimento compara o **desenho** da carta com um banco de todas as cartas (`dados/assinaturas.txt`) — funciona até com cartas em japonês de arte igual. Tudo acontece no aparelho. Quando sair coleção nova, atualize o banco com `node ferramentas/gerar-assinaturas.js`.
+- O reconhecimento compara o **desenho** da carta com um banco de todas as cartas (`dados/assinaturas.txt`) — funciona até com cartas em japonês de arte igual. Tudo acontece no aparelho. Quando sair coleção nova, atualize o banco com `node ferramentas/gerar-assinaturas.js` e o catálogo próprio (`dados/cartas.txt`, nomes e números) com `node ferramentas/gerar-catalogo.js`.
 
 ## No celular
 
