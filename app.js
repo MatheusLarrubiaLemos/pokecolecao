@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSAO = '1.13.0'; // atualize também o CHANGELOG.md
+const VERSAO = '1.14.0'; // atualize também o CHANGELOG.md
 const API = 'https://api.tcgdex.net/v2';
 const ASSETS = 'https://assets.tcgdex.net';
 const CHAVE_COLECAO = 'pokecolecao:colecao';
@@ -131,10 +131,11 @@ function moeda(valor, codigo) {
 function vibrar(padrao) { try { navigator.vibrate?.(padrao); } catch { /* sem vibração */ } }
 
 // ---------- Cache do catálogo (IndexedDB) ----------
-const cache = (() => {
+// Guarda chave -> valor num banco IndexedDB (o catálogo da API, e à parte as cartas para revisar)
+function criarKV(nome) {
   let dbp;
   const db = () => dbp ??= new Promise((ok, erro) => {
-    const r = indexedDB.open('pokecolecao-cache', 1);
+    const r = indexedDB.open(nome, 1);
     r.onupgradeneeded = () => r.result.createObjectStore('kv');
     r.onsuccess = () => ok(r.result);
     r.onerror = () => erro(r.error);
@@ -153,7 +154,8 @@ const cache = (() => {
     set: (k, v) => op('readwrite', (s) => s.put(v, k)).catch(() => {}),
     limpar: () => op('readwrite', (s) => s.clear()).catch(() => {}),
   };
-})();
+}
+const cache = criarKV('pokecolecao-cache');
 
 const baixando = new Map(); // evita baixar a mesma coisa duas vezes ao mesmo tempo
 function baixarJSON(url, guardar) {
@@ -185,7 +187,9 @@ async function api(caminho, { idioma = estado.config.idioma, usarCache = true } 
 
 // ---------- Catálogo ----------
 // A lista de coleções (~20 KB) fica no localStorage: lê na hora, e o site abre já com ela desenhada.
-const chaveCatalogo = () => `pokecolecao:catalogo:${estado.config.idioma}`;
+// v2: com as coleções que só existem no catálogo em inglês (a chave antiga é apagada na abertura)
+const chaveCatalogo = () => `pokecolecao:catalogo2:${estado.config.idioma}`;
+try { for (const l of ['pt', 'en']) localStorage.removeItem(`pokecolecao:catalogo:${l}`); } catch { /* sem acesso */ }
 function lerCatalogoSalvo() {
   try { return JSON.parse(localStorage.getItem(chaveCatalogo())); } catch { return null; }
 }
@@ -194,11 +198,27 @@ function salvarCatalogo(series) {
 }
 
 // Baixa todas as séries de uma vez e guarda num pacote só (abrir o site lê 1 item, não 13).
+// O catálogo em português não tem ~95 coleções do inglês (Neo, Gym, EX antigas, promos, McDonald's, kits…):
+// elas entram do catálogo en, na ordem dele (os IDs são os mesmos), com o nome em inglês.
 // usarCache: aproveita respostas já guardadas (ex: primeira abertura depois de atualizar o site).
 async function baixarSeries(usarCache = false) {
-  const lista = await api('/series', { usarCache });
-  const completas = await Promise.all(lista.map((s) => api(`/series/${encodeURIComponent(s.id)}`, { usarCache }).catch(() => null)));
-  const series = completas.filter((s) => s?.sets?.length).map((s) => ({
+  const idioma = estado.config.idioma;
+  const pegar = async (lingua) => {
+    const lista = await api('/series', { usarCache, idioma: lingua });
+    return Promise.all(lista.map((s) => api(`/series/${encodeURIComponent(s.id)}`, { usarCache, idioma: lingua }).catch(() => null)));
+  };
+  const completas = await pegar(idioma);
+  const doEn = idioma === 'en' ? [] : await pegar('en').catch(() => [null]);
+  const porId = new Map(completas.filter((s) => s?.sets).map((s) => [s.id, s]));
+  for (const en of doEn) {
+    if (!en?.sets) continue;
+    const local = porId.get(en.id);
+    if (!local) { porId.set(en.id, en); continue; }
+    const sets = new Map(local.sets.map((x) => [x.id, x]));
+    const doIngles = new Set(en.sets.map((x) => x.id));
+    porId.set(en.id, { ...local, sets: [...en.sets.map((x) => sets.get(x.id) ?? x), ...local.sets.filter((x) => !doIngles.has(x.id))] });
+  }
+  const series = [...porId.values()].filter((s) => s.sets.length).map((s) => ({
     id: s.id,
     name: s.name,
     releaseDate: s.releaseDate ?? '',
@@ -206,7 +226,7 @@ async function baixarSeries(usarCache = false) {
     sets: s.sets.map(({ id, name, logo, cardCount }) => ({ id, name, logo, cardCount })),
   }));
   if (!series.length) throw new Error('Catálogo vazio');
-  if (!completas.includes(null)) salvarCatalogo(series);
+  if (!completas.includes(null) && !doEn.includes(null)) salvarCatalogo(series);
   return series;
 }
 
@@ -246,13 +266,14 @@ function carregarSeries() {
 // com o nome em inglês, na ordem da coleção.
 async function carregarSet(setId) {
   const caminho = `/sets/${encodeURIComponent(setId)}`;
-  const set = await api(caminho);
+  if (estado.config.idioma === 'en') { const set = await api(caminho); return { ...set, cards: set.cards ?? [] }; }
+  const [set, en] = await Promise.all([api(caminho).catch(() => null), api(caminho, { idioma: 'en' }).catch(() => null)]);
+  const semImagem = (c) => (c.image ? c : { ...c, semImagem: true });
+  if (!set && !en) throw new Error('Coleção indisponível');
+  if (!set) return { ...en, emIngles: true, cards: (en.cards ?? []).map(semImagem) }; // só existe no catálogo em inglês
   const cartas = set.cards ?? [];
-  if (estado.config.idioma === 'en') return { ...set, cards: cartas };
-  const en = await api(caminho, { idioma: 'en' }).catch(() => null);
   if (!en) return { ...set, cards: cartas };
   const cartasEn = en.cards ?? [];
-  const semImagem = (c) => (c.image ? c : { ...c, semImagem: true });
   if (!cartas.length) return { ...set, logo: set.logo ?? en.logo, emIngles: cartasEn.length > 0, cards: cartasEn.map(semImagem) };
   const pt = new Map(cartas.map((c) => [c.id, c]));
   const doEn = new Map(cartasEn.map((c) => [c.id, c]));
@@ -1156,6 +1177,7 @@ function abrirConfig() {
   $('#cfgIdioma').value = estado.config.idioma;
   $('#cfgTema').value = estado.config.tema;
   $('#cfgAutoMarcar').checked = autoMarcar();
+  atualizarRevisar();
   desenharTipos();
   $('#txtUltimoBackup').textContent = estado.config.ultimoBackup
     ? `Último backup: ${dataBR(estado.config.ultimoBackup)}.` : 'Você ainda não fez nenhum backup.';
@@ -1191,16 +1213,19 @@ $('#cfgIdioma').onchange = (e) => {
   location.reload();
 };
 
-function exportarBackup() {
-  const dados = { ...estado.colecao, exportadoEm: new Date().toISOString() };
-  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+function baixarArquivo(nome, texto, tipo = 'application/json') {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `colecao-pokemon-${new Date().toISOString().slice(0, 10)}.json`;
+  a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
+  a.download = nome;
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function exportarBackup() {
+  const dados = { ...estado.colecao, exportadoEm: new Date().toISOString() };
+  baixarArquivo(`colecao-pokemon-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(dados, null, 2));
   estado.config.ultimoBackup = new Date().toISOString();
   salvarConfig();
   avisar('Backup exportado! 💾');
@@ -1511,6 +1536,36 @@ function assinaturaArte(fonte, sx, sy, sw, sh) {
   for (let y = 0, i = 0; y < 8; y++) for (let x = 0; x < 8; x++, i++) if (m(x + 1, y) > m(x, y)) h[2 + (i >> 5)] |= 1 << (i & 31);
   return h;
 }
+// Cor média da janela da arte, em hex RGB. O desenho é comparado em cinza, e as energias de uma série têm
+// o mesmo desenho (só muda o símbolo): a cor desempata Fogo × Água × Planta… (o banco guarda a das energias)
+function corDaArte(fonte, sx, sy, sw, sh) {
+  const cv = corDaArte.cv ??= Object.assign(document.createElement('canvas'), { width: 16, height: 16 });
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.clearRect(0, 0, 16, 16);
+  ctx.drawImage(fonte, sx, sy, sw, sh, 0, 0, 16, 16);
+  const d = ctx.getImageData(0, 0, 16, 16).data;
+  const soma = [0, 0, 0];
+  for (let i = 0; i < d.length; i += 4) { soma[0] += d[i]; soma[1] += d[i + 1]; soma[2] += d[i + 2]; }
+  return soma.map((v) => Math.round(v / (d.length / 4)).toString(16).padStart(2, '0')).join('');
+}
+// Matiz (0–360), saturação e brilho (0–1) de uma cor hex
+function matiz(hex) {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), c = max - min;
+  const h = !c ? 0 : max === r ? ((g - b) / c + 6) % 6 : max === g ? (b - r) / c + 2 : (r - g) / c + 4;
+  return { h: h * 60, s: max ? c / max : 0, v: max };
+}
+// Quão diferentes são duas cores para o olho (graus de matiz; sem cor × com cor conta como bem diferente).
+// A foto pelo plástico do fichário fica desbotada: por isso a régua de "tem cor" é baixa.
+function distanciaCor(a, b) {
+  const corA = a.s >= 0.08, corB = b.s >= 0.08;
+  if (!corA && !corB) return Math.abs(a.v - b.v) * 40;
+  if (corA !== corB) return Math.max(a.s, b.s) >= 0.2 ? 90 : 30;
+  const dh = Math.abs(a.h - b.h);
+  return Math.min(dh, 360 - dh);
+}
+const COR_OUTRO_TIPO = 35; // graus a mais que a melhor: é energia de outro tipo
+
 const bits = (v) => { v -= (v >>> 1) & 0x55555555; v = (v & 0x33333333) + ((v >>> 2) & 0x33333333); return (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
 const distanciaArte = (a, b, i = 0) => bits(a[0] ^ b[i]) + bits(a[1] ^ b[i + 1]) + bits(a[2] ^ b[i + 2]) + bits(a[3] ^ b[i + 3]);
 
@@ -1527,13 +1582,14 @@ function carregarAssinaturas() {
     return r.text();
   }).then((t) => {
     const linhas = [...t.split('\n').filter(Boolean), ...VERSOS.map((h) => `verso ${h}`)];
-    const ids = new Array(linhas.length), hashes = new Uint32Array(linhas.length * 4);
+    const ids = new Array(linhas.length), hashes = new Uint32Array(linhas.length * 4), cores = new Map();
     linhas.forEach((l, i) => {
-      const [id, h] = l.split(' ');
+      const [id, h, cor] = l.split(' ');
       ids[i] = id;
       for (let k = 0; k < 4; k++) hashes[i * 4 + k] = parseInt(h.slice(k * 8, k * 8 + 8), 16);
+      if (cor) cores.set(id, cor); // energias básicas: cor média da arte
     });
-    return { ids, hashes, indice: new Map(ids.map((id, i) => [id, i])) };
+    return { ids, hashes, indice: new Map(ids.map((id, i) => [id, i])), cores };
   }).catch((e) => { assinaturasPromessa = null; throw e; });
 }
 
@@ -1626,15 +1682,37 @@ function gemeasDoTopo(visto, banco) {
 // carta: retângulo aproximado da carta na fonte (pixels). lerTexto: função que devolve a leitura OCR (opcional).
 // Devolve { certeza, notas } — notas no mesmo formato de acharCandidatas.
 // visto: resultado de uma busca anterior do desenho (para não refazer a busca quando só falta ler o texto).
+// Energias: o desenho em cinza é quase igual entre os tipos de uma série. Entre as parecidas pelo desenho,
+// as de cor bem diferente da foto (outro tipo) saem da lista e as outras ganham na distância um terço da
+// diferença de cor para a mais parecida (Fogo × Luta têm cor perto: aí decide mais o símbolo).
+// Se na frente ficarem só energias do mesmo tipo (cor parecida), vale como palpite: amarelo, o Mestre escolhe.
+function desempatarPelaCor(fonte, visto, banco) {
+  const r = visto.retangulo, topo = visto[0];
+  if (!topo || !banco.cores.has(topo.id) || !r || r.d >= 99) return visto;
+  const perto = visto.filter((v) => banco.cores.has(v.id) && v.dist <= topo.dist + DESENHO_FOLGA + 2);
+  if (perto.length < 2) return visto;
+  const [ax, ay, aw, ah] = AREA_ARTE;
+  const daFoto = matiz(corDaArte(fonte, r.x + ax * r.w, r.y + ay * r.h, aw * r.w, ah * r.h));
+  const difCor = new Map(perto.map((v) => [v, distanciaCor(daFoto, matiz(banco.cores.get(v.id)))]));
+  const menor = Math.min(...difCor.values());
+  const novo = visto.filter((v) => !(difCor.get(v) - menor >= COR_OUTRO_TIPO))
+    .map((v) => (difCor.has(v) ? { ...v, dist: Math.round(v.dist + (difCor.get(v) - menor) / 3), cor: difCor.get(v) - menor } : v))
+    .sort((a, b) => a.dist - b.dist);
+  novo.retangulo = r;
+  const rivais = novo.filter((v) => v !== novo[0] && v.dist - novo[0].dist < DESENHO_FOLGA);
+  novo.energia = novo[0].cor != null && rivais.every((v) => v.cor != null && v.cor < 15); // só energias do mesmo tipo na frente
+  return novo;
+}
+
 async function identificar(fonte, carta, { lerTexto = null, procurarTamanho = false, visto = null } = {}) {
-  visto ??= await acharPorDesenho(fonte, carta, { amplo: true, procurarTamanho });
+  visto ??= desempatarPelaCor(fonte, await acharPorDesenho(fonte, carta, { amplo: true, procurarTamanho }), await carregarAssinaturas());
   const base = { retangulo: visto.retangulo, visto };
   if (visto[0]?.id === 'verso') return { ...base, certeza: false, notas: [], verso: true }; // carta virada
   // folga contada contra a 1ª carta de desenho DIFERENTE (as gêmeas empatam sempre)
   const gemeas = gemeasDoTopo(visto, await carregarAssinaturas());
   const outra = visto.find((v) => v.id !== 'verso' && !gemeas.includes(v.id));
   const grupoCerto = !!visto[0] && visto[0].dist <= DESENHO_CERTO && (outra?.dist ?? 99) - visto[0].dist >= DESENHO_FOLGA;
-  const extra = gemeas.length > 1 ? { gemeas, grupoCerto } : {};
+  const extra = { ...(gemeas.length > 1 ? { gemeas, grupoCerto } : {}), ...(visto.energia ? { energia: true } : {}) };
   const porId = new Map();
   for (const v of visto.filter((x) => x.dist <= DESENHO_MAX && x.id !== 'verso')) {
     const c = await cartaPorId(v.id);
@@ -1769,6 +1847,7 @@ function palpiteBom(r) {
   const a = r.notas[0];
   if (!a) return false;
   if (a.bateNumero && a.bateTotal && (a.dist ?? 99) <= 28) return true; // o número impresso confirma
+  if (r.energia && (a.dist ?? 99) <= PALPITE_MAX) return true; // energias do mesmo tipo na frente: o Mestre escolhe a versão
   const b = r.notas.find((n) => n !== a && !r.gemeas?.includes(n.carta.id)); // gêmeas não contam como rival
   return (a.dist ?? 99) <= PALPITE_MAX && (b?.dist ?? 99) - a.dist >= 4;
 }
@@ -1827,7 +1906,11 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
       res = lida.certeza ? lida : escolherGemea(lida, pontosDasColecoes());
     }
     const ok = res.notas.length && (res.certeza || palpiteBom(res));
-    return Object.assign(ok ? [{ ...registrarResultado(res), regiao: r && r.d < 99 ? fracao(r) : null }] : [], { versos: [], semReconhecer: ok || !res.notas.length ? 0 : 1 });
+    const viSemReconhecer = !ok && res.notas.length > 0;
+    return Object.assign(ok ? [{ ...registrarResultado(res), regiao: r && r.d < 99 ? fracao(r) : null }] : [], {
+      versos: [], semReconhecer: viSemReconhecer ? 1 : 0,
+      naoReconhecidas: viSemReconhecer ? [{ regiao: fracao(grande), notas: res.notas }] : [], // vão para 📋 revisar
+    });
   };
   if (!regioes) return cartaSolta();
   const lidas = [], versos = [];
@@ -1865,6 +1948,7 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
   // palpite fraco (desenho pouco parecido) não aparece: melhor não mostrar do que "inventar" carta
   const bons = resultados.filter((x) => x.marcada || palpiteBom(x));
   bons.semReconhecer = resultados.length - bons.length; // cartas que vi mas não reconheci
+  bons.naoReconhecidas = resultados.filter((x) => !bons.includes(x)).map((x) => ({ regiao: x.regiao, notas: x.notas }));
   bons.versos = versos;
   return bons;
 }
@@ -1900,6 +1984,7 @@ async function abrirEscaner() {
   escaner.lidas = 0;
   escaner.resultados = [];
   atualizarContador();
+  atualizarRevisar();
   $('#escResultado').hidden = true;
   limparGuia();
   requestAnimationFrame(posicionarGuia);
@@ -2060,10 +2145,11 @@ async function lerQuadro(video, area) {
   estadoGuia('');
   pintarGuia(resultados, resultados.versos, { somar: releitura });
   // Contagem da cena inteira (todas as leituras da mesma imagem; a mesma carta conta uma vez só)
-  if (!releitura) escaner.cena = { novas: 0, tinha: 0, duvida: 0, viradas: 0, ids: new Set() };
+  if (!releitura) escaner.cena = { novas: 0, tinha: 0, duvida: 0, viradas: 0, ids: new Set(), regioes: [] };
   const c = escaner.cena;
   const entraram = resultados.length ? mostrarNoEscaner(resultados) : [];
   for (const r of resultados) {
+    if (r.regiao) c.regioes.push(r.regiao);
     const id = r.notas[0]?.carta.id;
     if (!id || c.ids.has(id)) continue;
     if (r.marcada) { c.ids.add(id); c[entraram.includes(r) && r.nova ? 'novas' : 'tinha']++; }
@@ -2083,13 +2169,19 @@ async function lerQuadro(video, area) {
   const tentarDeNovo = (faltam > 0 || (!resultados.length && !c.viradas)) && (escaner.tentativas ?? 0) < 2;
   escaner.tentativas = tentarDeNovo ? (escaner.tentativas ?? 0) + 1 : 0;
   escaner.liberarEm = tentarDeNovo ? Date.now() + 900 : Infinity;
+  // Fim da cena: as cartas que nenhuma leitura reconheceu vão para 📋 revisar
+  if (!tentarDeNovo && resultados.naoReconhecidas?.length) {
+    const mesmoLugar = (a, b) => b && Math.abs(a.x + a.w / 2 - b.x - b.w / 2) < a.w / 2 && Math.abs(a.y + a.h / 2 - b.y - b.h / 2) < a.h / 2;
+    c.guardadas = await guardarParaRevisar(cv, resultados.naoReconhecidas.filter((x) => x.regiao && !c.regioes.some((q) => mesmoLugar(x.regiao, q)))).catch(() => 0);
+  }
+  const dicaRevisar = c.guardadas ? ' A foto ficou em 📋 para você escolher a certa.' : '';
   if (!(c.novas + c.tinha + c.duvida)) {
     if (c.viradas) statusEscaner(`${textoContagem(c, 0)}. Vire a carta para eu ler a frente.`);
     else if (tentarDeNovo) statusEscaner('🔎 Procurando… segure parado.');
-    else statusEscaner(faltam > 1 ? `Vi ${faltam} cartas mas não reconheci. Aproxime ou passe uma por uma.` : 'Não reconheci. Enquadre a carta (ou a página inteira) de frente, sem reflexo, e segure firme.');
+    else statusEscaner(faltam > 1 ? `Vi ${faltam} cartas mas não reconheci.${dicaRevisar || ' Aproxime ou passe uma por uma.'}` : `Não reconheci.${dicaRevisar || ' Enquadre a carta (ou a página inteira) de frente, sem reflexo, e segure firme.'}`);
     return;
   }
-  statusEscaner(`${textoContagem(c, faltam)}. ${tentarDeNovo ? 'Segure mais um pouco…' : 'Pode passar a próxima!'}`);
+  statusEscaner(`${textoContagem(c, faltam)}. ${tentarDeNovo ? 'Segure mais um pouco…' : `Pode passar a próxima!${dicaRevisar}`}`);
 }
 
 // Texto do resultado da cena: novas, já tinha, dúvidas, não reconhecidas e viradas
@@ -2111,12 +2203,13 @@ async function escanearGaleria(arquivos) {
   escaner.ocupado = true;
   limparGuia();
   const todos = [];
-  let semReconhecer = 0, viradas = 0;
+  let semReconhecer = 0, viradas = 0, guardadas = 0;
   try {
     for (let i = 0; i < arquivos.length; i++) {
       const prefixo = arquivos.length > 1 ? `🖼 Foto ${i + 1} de ${arquivos.length}: ` : '🖼 ';
       const bmp = await createImageBitmap(arquivos[i]);
       const lidos = await reconhecerImagem(bmp, (t) => statusEscaner(prefixo + t));
+      guardadas += await guardarParaRevisar(bmp, lidos.naoReconhecidas).catch(() => 0);
       semReconhecer += lidos.semReconhecer ?? 0;
       viradas += lidos.versos?.length ?? 0;
       todos.push(...lidos);
@@ -2130,7 +2223,9 @@ async function escanearGaleria(arquivos) {
     escaner.esperarTroca = true;
     escaner.liberarEm = Infinity;
   }
-  if (todos.length) { mostrarNoEscaner(todos); statusEscaner(`${resumoResultados(todos, semReconhecer, viradas)}.`); }
+  const dicaRevisar = guardadas ? ` ${guardadas === 1 ? 'A foto da que não reconheci ficou' : `As fotos das ${guardadas} que não reconheci ficaram`} em 📋 para você escolher a certa.` : '';
+  if (todos.length) { mostrarNoEscaner(todos); statusEscaner(`${resumoResultados(todos, semReconhecer, viradas)}.${dicaRevisar}`); }
+  else if (guardadas) statusEscaner(`Não reconheci.${dicaRevisar}`);
   else statusEscaner('Não achei carta nessa foto. Tente outra, de frente e sem reflexo.');
 }
 
@@ -2259,6 +2354,151 @@ $('#escLuz').onclick = async () => {
   escaner.luz = !escaner.luz;
   try { await t.applyConstraints({ advanced: [{ torch: escaner.luz }] }); } catch { /* sem lanterna */ }
 };
+
+// ---------- Cartas para revisar ----------
+// O escâner viu a carta mas não reconheceu: guarda a foto (e as parecidas pelo desenho) para o Mestre
+// escolher a certa depois (📋 no escâner, ou em ⚙). As corrigidas também ficam guardadas para exportar:
+// fotos com a resposta certa servem para calibrar o reconhecimento.
+const revisar = criarKV('pokecolecao-revisar');
+const REVISAR_MAX = 60, CORRIGIDAS_MAX = 200;
+const hexAssinatura = (h) => [...h].map((v) => v.toString(16).padStart(8, '0')).join('');
+const lerAssinatura = (t) => Uint32Array.from({ length: 4 }, (_, k) => parseInt(t.slice(k * 8, k * 8 + 8), 16));
+const cartaMinima = (c) => ({ id: c.id, name: c.name, localId: c.localId ?? null, image: c.image ?? null, semImagem: !!c.semImagem });
+
+// Recorta e guarda as cartas não reconhecidas (regiões em frações da imagem). Devolve quantas entraram.
+async function guardarParaRevisar(fonte, lista) {
+  if (!lista?.length) return 0;
+  const pendentes = (await revisar.get('pendentes')) ?? [];
+  let novas = 0;
+  for (const { regiao, notas } of lista) {
+    const m = 0.06; // margem em volta da carta
+    const sx = Math.max(0, (regiao.x - regiao.w * m) * fonte.width), sy = Math.max(0, (regiao.y - regiao.h * m) * fonte.height);
+    const sw = Math.min(fonte.width - sx, regiao.w * (1 + 2 * m) * fonte.width), sh = Math.min(fonte.height - sy, regiao.h * (1 + 2 * m) * fonte.height);
+    if (sw < 20 || sh < 20) continue;
+    const k = Math.min(1, 360 / sw);
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
+    cv.getContext('2d').drawImage(fonte, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+    const assinatura = assinaturaArte(cv, 0, 0, cv.width, cv.height);
+    // a mesma carta vista de novo (outra leitura, outra foto) não repete
+    if (pendentes.some((p) => p.assinatura && distanciaArte(assinatura, lerAssinatura(p.assinatura)) <= 14)) continue;
+    pendentes.unshift({
+      id: `${Date.now()}-${novas}`, quando: Date.now(), foto: cv.toDataURL('image/jpeg', 0.8), assinatura: hexAssinatura(assinatura),
+      palpites: (notas ?? []).slice(0, 4).map((n) => ({ ...cartaMinima(n.carta), dist: n.dist ?? null })),
+    });
+    novas++;
+  }
+  if (novas) {
+    await revisar.set('pendentes', pendentes.slice(0, REVISAR_MAX));
+    await atualizarRevisar();
+    const b = $('#escRevisar');
+    b.classList.remove('pulsar'); void b.offsetWidth; b.classList.add('pulsar');
+  }
+  return novas;
+}
+
+async function atualizarRevisar() {
+  const n = ((await revisar.get('pendentes')) ?? []).length;
+  $('#escRevisar').hidden = !n;
+  $('#escRevisarN').textContent = n;
+  $('#txtRevisar').textContent = n ? `${plural(n, 'foto', 'fotos')} de cartas que o escâner viu e não reconheceu.`
+    : 'Nenhuma. Quando o escâner vir uma carta e não reconhecer, a foto dela aparece aqui para você escolher a certa.';
+  $('#btnRevisar').disabled = !n;
+}
+
+async function abrirRevisar() {
+  const m = $('#modalRevisar');
+  m.abertoEm = Date.now();
+  await desenharRevisar();
+  if (!m.open) m.showModal();
+}
+
+async function desenharRevisar() {
+  const pendentes = (await revisar.get('pendentes')) ?? [];
+  const lista = $('#revLista');
+  lista.replaceChildren();
+  if (!pendentes.length) { lista.innerHTML = '<p class="sub">Tudo revisado! 🎉</p>'; return; }
+  for (const p of pendentes) lista.appendChild(itemRevisar(p));
+}
+
+function itemRevisar(p) {
+  const el = document.createElement('div');
+  el.className = 'rev-item';
+  el.innerHTML = `<img class="rev-foto" alt="Foto da carta"><div class="rev-corpo"><p class="sub rev-quando"></p><div class="rev-opcoes"></div>
+    <input class="rev-busca" type="search" placeholder="Buscar pelo nome (ex: Pikachu)" enterkeyhint="search"><div class="rev-opcoes rev-achadas"></div>
+    <button class="rev-descartar">🗑 Descartar</button></div>`;
+  el.querySelector('.rev-foto').src = p.foto;
+  el.querySelector('.rev-quando').textContent = `Vista em ${dataBR(new Date(p.quando).toISOString())}.${p.palpites.length ? ' Parecidas:' : ''}`;
+  const parecidas = el.querySelector('.rev-opcoes');
+  for (const c of p.palpites) parecidas.appendChild(botaoRevisar(c, p));
+  const busca = el.querySelector('.rev-busca'), achadas = el.querySelector('.rev-achadas');
+  let espera;
+  busca.oninput = () => { clearTimeout(espera); espera = setTimeout(() => buscarNaRevisao(busca.value, achadas, p), 450); };
+  busca.onkeydown = (e) => { if (e.key === 'Enter') { clearTimeout(espera); buscarNaRevisao(busca.value, achadas, p); } };
+  el.querySelector('.rev-descartar').onclick = () => tirarDaRevisao(p.id);
+  return el;
+}
+
+function botaoRevisar(c, p) {
+  const b = document.createElement('button');
+  b.className = 'rev-carta';
+  const nome = document.createElement('b');
+  nome.textContent = c.name;
+  const info = estado.infoSets.get(setDaCarta(c.id));
+  const leg = document.createElement('span');
+  leg.textContent = `#${c.localId ?? numeroDaCarta(c.id)}${info ? ` · ${info.name}` : ''}`;
+  b.append(criarImagemCarta(c), nome, leg);
+  b.title = `É esta: ${c.name}`;
+  b.onclick = () => escolherNaRevisao(p, c);
+  return b;
+}
+
+async function buscarNaRevisao(termo, caixa, p) {
+  termo = termo.trim();
+  if (termo.length < 2) { caixa.replaceChildren(); return; }
+  caixa.innerHTML = '<p class="sub">Buscando…</p>';
+  const q = `/cards?name=${encodeURIComponent(termo)}`;
+  const [a, b] = await Promise.all([api(q).catch(() => []), estado.config.idioma === 'en' ? [] : api(q, { idioma: 'en' }).catch(() => [])]);
+  const vistas = new Set();
+  const cartas = [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]
+    .filter((c) => c?.id && !vistas.has(c.id) && vistas.add(c.id) && !estado.infoSets.get(setDaCarta(c.id))?.digital);
+  const ordem = (c) => estado.ordemSet.get(setDaCarta(c.id)) ?? 1e9; // coleções mais novas primeiro
+  cartas.sort((x, y) => ordem(x) - ordem(y));
+  caixa.replaceChildren();
+  if (!cartas.length) { caixa.innerHTML = '<p class="sub">Nada com esse nome.</p>'; return; }
+  for (const c of cartas.slice(0, 30)) caixa.appendChild(botaoRevisar(c, p));
+}
+
+async function escolherNaRevisao(p, c) {
+  cartasConhecidas.set(c.id, c);
+  const nova = qtdDe(c.id) === 0;
+  if (nova) definirQtd(c.id, 1, c);
+  const corrigidas = (await revisar.get('corrigidas')) ?? [];
+  corrigidas.unshift({ ...p, certa: c.id, corrigidaEm: Date.now() });
+  await revisar.set('corrigidas', corrigidas.slice(0, CORRIGIDAS_MAX));
+  await tirarDaRevisao(p.id);
+  vibrar(nova ? [30, 40, 30] : 20);
+  avisar(nova ? `✓ ${c.name} entrou na coleção` : `👍 ${c.name}: você já tinha`);
+}
+
+async function tirarDaRevisao(id) {
+  await revisar.set('pendentes', ((await revisar.get('pendentes')) ?? []).filter((x) => x.id !== id));
+  await atualizarRevisar();
+  await desenharRevisar();
+}
+
+async function exportarRevisar() {
+  const dados = { app: 'PokéColeção', versao: VERSAO, exportadoEm: new Date().toISOString(),
+    pendentes: (await revisar.get('pendentes')) ?? [], corrigidas: (await revisar.get('corrigidas')) ?? [] };
+  if (!dados.pendentes.length && !dados.corrigidas.length) { avisar('Ainda não tem nenhuma foto guardada.'); return; }
+  baixarArquivo(`pokecolecao-revisar-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(dados));
+  avisar('Fotos exportadas! 📋');
+}
+
+$('#escRevisar').onclick = abrirRevisar;
+$('#btnRevisar').onclick = abrirRevisar;
+$('#btnExportarRevisar').onclick = exportarRevisar;
+atualizarRevisar();
 
 // ---------- Eventos gerais ----------
 $('.marca').onclick = (e) => { e.preventDefault(); irPara(''); };
