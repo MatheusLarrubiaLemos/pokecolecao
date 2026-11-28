@@ -2,6 +2,23 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## v1.14.1 — Escâner mais rápido e sem energia trocada (28/11/2026)
+
+- **Energia trocada**: com a foto desbotada, o desempate por cor podia tirar da disputa a energia certa (Metal, que é cinza) e marcar outra (Água ou Raios). Agora:
+  - a cor só tira da disputa uma energia que não tem como ser a da foto: cores fortes e bem diferentes, ou uma bem colorida contra uma cinza;
+  - a cor nunca dá certeza sozinha. Energias quase empatadas (Fogo × Luta, Metal × Metal holo) aparecem em amarelo, com a de cor mais parecida em 1º.
+- **Nome confere o desenho**: a Energia Telepática saía como Cyclone Energy, uma energia antiga com um redemoinho parecido em tons de cinza. Agora:
+  - quando a certeza do desenho é apertada, o escâner lê o nome antes de marcar;
+  - o nome lido vale para qualquer carta que o desenho achou parecida, não só as 8 primeiras;
+  - a comparação é pelas palavras que distinguem o nome. "Telepatica" sem acento bate com "Energia Psychic Telepática".
+- **2 a 4 vezes mais rápido**:
+  - a comparação do desenho deixou de usar uma estrutura lenta;
+  - o escâner busca na internet só os dados das 4 cartas mais parecidas;
+  - as coleções que só existem em inglês não são mais pedidas em português (dava erro toda vez);
+  - o leitor de texto não roda mais nas cartas pequenas de uma página, onde não lia nada.
+
+  Exemplos no computador: página de energias de 9–13 s para ~3 s; Telepática de 4,9 s para 2,1 s.
+
 ## v1.14.0 — Todas as coleções e cartas para revisar (28/11/2026)
 
 - **Todas as coleções**: o catálogo em português do TCGdex não tem 95 coleções que existem em inglês, e elas nem apareciam no site. Agora aparecem todas, com o nome em inglês, por exemplo:

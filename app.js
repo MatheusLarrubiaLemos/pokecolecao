@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSAO = '1.14.0'; // atualize também o CHANGELOG.md
+const VERSAO = '1.14.1'; // atualize também o CHANGELOG.md
 const API = 'https://api.tcgdex.net/v2';
 const ASSETS = 'https://assets.tcgdex.net';
 const CHAVE_COLECAO = 'pokecolecao:colecao';
@@ -187,9 +187,9 @@ async function api(caminho, { idioma = estado.config.idioma, usarCache = true } 
 
 // ---------- Catálogo ----------
 // A lista de coleções (~20 KB) fica no localStorage: lê na hora, e o site abre já com ela desenhada.
-// v2: com as coleções que só existem no catálogo em inglês (a chave antiga é apagada na abertura)
-const chaveCatalogo = () => `pokecolecao:catalogo2:${estado.config.idioma}`;
-try { for (const l of ['pt', 'en']) localStorage.removeItem(`pokecolecao:catalogo:${l}`); } catch { /* sem acesso */ }
+// v3: com as coleções que só existem no catálogo em inglês, marcadas (as chaves antigas são apagadas na abertura)
+const chaveCatalogo = () => `pokecolecao:catalogo3:${estado.config.idioma}`;
+try { for (const v of ['catalogo', 'catalogo2']) for (const l of ['pt', 'en']) localStorage.removeItem(`pokecolecao:${v}:${l}`); } catch { /* sem acesso */ }
 function lerCatalogoSalvo() {
   try { return JSON.parse(localStorage.getItem(chaveCatalogo())); } catch { return null; }
 }
@@ -213,17 +213,18 @@ async function baixarSeries(usarCache = false) {
   for (const en of doEn) {
     if (!en?.sets) continue;
     const local = porId.get(en.id);
-    if (!local) { porId.set(en.id, en); continue; }
+    const soIngles = (x) => ({ ...x, soIngles: true }); // carregarSet nem pede em português (daria 404 toda vez)
+    if (!local) { porId.set(en.id, { ...en, sets: en.sets.map(soIngles) }); continue; }
     const sets = new Map(local.sets.map((x) => [x.id, x]));
     const doIngles = new Set(en.sets.map((x) => x.id));
-    porId.set(en.id, { ...local, sets: [...en.sets.map((x) => sets.get(x.id) ?? x), ...local.sets.filter((x) => !doIngles.has(x.id))] });
+    porId.set(en.id, { ...local, sets: [...en.sets.map((x) => sets.get(x.id) ?? soIngles(x)), ...local.sets.filter((x) => !doIngles.has(x.id))] });
   }
   const series = [...porId.values()].filter((s) => s.sets.length).map((s) => ({
     id: s.id,
     name: s.name,
     releaseDate: s.releaseDate ?? '',
     digital: SERIES_DIGITAIS.has(s.id),
-    sets: s.sets.map(({ id, name, logo, cardCount }) => ({ id, name, logo, cardCount })),
+    sets: s.sets.map(({ id, name, logo, cardCount, soIngles }) => ({ id, name, logo, cardCount, ...(soIngles ? { soIngles } : {}) })),
   }));
   if (!series.length) throw new Error('Catálogo vazio');
   if (!completas.includes(null) && !doEn.includes(null)) salvarCatalogo(series);
@@ -267,7 +268,8 @@ function carregarSeries() {
 async function carregarSet(setId) {
   const caminho = `/sets/${encodeURIComponent(setId)}`;
   if (estado.config.idioma === 'en') { const set = await api(caminho); return { ...set, cards: set.cards ?? [] }; }
-  const [set, en] = await Promise.all([api(caminho).catch(() => null), api(caminho, { idioma: 'en' }).catch(() => null)]);
+  const soIngles = estado.infoSets.get(setId)?.soIngles;
+  const [set, en] = await Promise.all([soIngles ? null : api(caminho).catch(() => null), api(caminho, { idioma: 'en' }).catch(() => null)]);
   const semImagem = (c) => (c.image ? c : { ...c, semImagem: true });
   if (!set && !en) throw new Error('Coleção indisponível');
   if (!set) return { ...en, emIngles: true, cards: (en.cards ?? []).map(semImagem) }; // só existe no catálogo em inglês
@@ -1303,7 +1305,10 @@ function comemorar(msg) {
 const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 const PALAVRAS_IGNORADAS = new Set(['basico', 'basic', 'estagio', 'stage', 'evolui', 'evolves', 'from', 'pokemon',
   'treinador', 'trainer', 'item', 'apoiador', 'supporter', 'estadio', 'stadium', 'energia', 'energy', 'ferramenta',
-  'tool', 'the', 'ex', 'gx', 'vmax', 'vstar', 'de', 'do', 'da', 'and']);
+  'tool', 'the', 'ex', 'gx', 'vmax', 'vstar', 'de', 'do', 'da', 'and',
+  // tipos (o TCGdex mistura: "Energia Psychic Telepática"): não distinguem uma carta da outra
+  'grass', 'fire', 'water', 'lightning', 'psychic', 'fighting', 'darkness', 'metal', 'fairy', 'dragon', 'colorless',
+  'planta', 'fogo', 'agua', 'eletrica', 'eletrico', 'psiquica', 'psiquico', 'luta', 'escuridao', 'fada', 'dragao', 'incolor', 'basica', 'especial']);
 
 let ocrPromessa = null;
 let aoProgredirOCR = null;
@@ -1352,6 +1357,15 @@ function semelhancaNome(nome, palavrasTexto) {
     }
   }
   return melhor;
+}
+
+// Pelas palavras que distinguem o nome (sem "Energia", tipos, "ex"…), cada uma comparada com a palavra lida
+// mais parecida: "Energia Psychic Telepática" bate com o "Telepatica" lido mesmo sem as outras palavras.
+function semelhancaPalavras(nome, palavrasTexto) {
+  const alvo = normalizar(nome).split(' ').filter((w) => w.length >= 5 && !PALAVRAS_IGNORADAS.has(w));
+  if (!alvo.length || !palavrasTexto.length) return 0;
+  const soma = alvo.reduce((t, w) => t + Math.max(...palavrasTexto.map((p) => parecido(w, p))), 0);
+  return (soma / alvo.length) * 0.95;
 }
 
 // Procura o nome "escondido" no meio de outras letras: o OCR costuma grudar lixo antes e depois
@@ -1555,16 +1569,16 @@ function matiz(hex) {
   const h = !c ? 0 : max === r ? ((g - b) / c + 6) % 6 : max === g ? (b - r) / c + 2 : (r - g) / c + 4;
   return { h: h * 60, s: max ? c / max : 0, v: max };
 }
-// Quão diferentes são duas cores para o olho (graus de matiz; sem cor × com cor conta como bem diferente).
-// A foto pelo plástico do fichário fica desbotada: por isso a régua de "tem cor" é baixa.
-function distanciaCor(a, b) {
-  const corA = a.s >= 0.08, corB = b.s >= 0.08;
-  if (!corA && !corB) return Math.abs(a.v - b.v) * 40;
-  if (corA !== corB) return Math.max(a.s, b.s) >= 0.2 ? 90 : 30;
-  const dh = Math.abs(a.h - b.h);
-  return Math.min(dh, 360 - dh);
+// A cor só tira da disputa quando não tem como ser a mesma carta: as duas cores fortes e de matiz bem
+// diferente (Fogo × Água), ou uma bem colorida e a outra cinza (Água × Metal). A foto pelo plástico do
+// fichário sai desbotada e com o tom da lâmpada, e o holográfico muda a matiz: na dúvida, não tira.
+function corIncompativel(foto, banco) {
+  const fotoForte = foto.s >= 0.2, bancoForte = banco.s >= 0.35;
+  if (fotoForte && bancoForte) { const dh = Math.abs(foto.h - banco.h); return Math.min(dh, 360 - dh) >= 50; }
+  if (foto.s < 0.08 && banco.s >= 0.35) return true; // foto cinza, carta bem colorida
+  if (foto.s >= 0.3 && banco.s < 0.12) return true;  // foto bem colorida, carta cinza
+  return false;
 }
-const COR_OUTRO_TIPO = 35; // graus a mais que a melhor: é energia de outro tipo
 
 const bits = (v) => { v -= (v >>> 1) & 0x55555555; v = (v & 0x33333333) + ((v >>> 2) & 0x33333333); return (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
 const distanciaArte = (a, b, i = 0) => bits(a[0] ^ b[i]) + bits(a[1] ^ b[i + 1]) + bits(a[2] ^ b[i + 2]) + bits(a[3] ^ b[i + 3]);
@@ -1589,7 +1603,9 @@ function carregarAssinaturas() {
       for (let k = 0; k < 4; k++) hashes[i * 4 + k] = parseInt(h.slice(k * 8, k * 8 + 8), 16);
       if (cor) cores.set(id, cor); // energias básicas: cor média da arte
     });
-    return { ids, hashes, indice: new Map(ids.map((id, i) => [id, i])), cores };
+    const primeiro = new Uint32Array(linhas.length); // 1ª palavra de cada impressão, contígua: o filtro rápido lê só ela
+    for (let i = 0; i < linhas.length; i++) primeiro[i] = hashes[i * 4];
+    return { ids, hashes, primeiro, indice: new Map(ids.map((id, i) => [id, i])), cores };
   }).catch((e) => { assinaturasPromessa = null; throw e; });
 }
 
@@ -1601,8 +1617,8 @@ function carregarAssinaturas() {
 async function acharPorDesenho(fonteOriginal, carta, { amplo = false, procurarTamanho = false } = {}) {
   let fonte = fonteOriginal;
   const banco = await carregarAssinaturas();
-  const n = banco.ids.length;
-  const melhor = new Map(); // índice da carta -> menor distância
+  const n = banco.ids.length, primeiro = banco.primeiro, hashes = banco.hashes;
+  const melhor = new Uint8Array(n).fill(99); // menor distância de cada carta (vetor: um Map aqui deixava tudo lento)
   // usa sempre um retângulo no formato exato de carta (63×88), centralizado no espaço dado
   if (carta.w / carta.h > 63 / 88) { const w = carta.h * 63 / 88; carta = { ...carta, x: carta.x + (carta.w - w) / 2, w }; }
   else { const h = carta.w * 88 / 63; carta = { ...carta, y: carta.y + (carta.h - h) / 2, h }; }
@@ -1628,12 +1644,16 @@ async function acharPorDesenho(fonteOriginal, carta, { amplo = false, procurarTa
     const sx = cx + ax * cw, sy = cy + ay * ch, sw = aw * cw, sh = ah * ch;
     if (sx < -2 || sy < -2 || sx + sw > W + 2 || sy + sh > H + 2) return 99;
     const h = assinaturaArte(fonte, sx, sy, sw, sh);
+    const h0 = h[0];
     let menor = 99;
     for (let i = 0; i < n; i++) {
-      if (bits(h[0] ^ banco.hashes[i * 4]) > 11) continue; // filtro rápido: 32 bits mais estáveis
-      const d = distanciaArte(h, banco.hashes, i * 4);
+      // filtro rápido: 32 bits mais estáveis (contagem de bits na mão: é o laço mais quente do site)
+      let v = h0 ^ primeiro[i];
+      v -= (v >>> 1) & 0x55555555; v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
+      if (((((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24) > 11) continue;
+      const d = distanciaArte(h, hashes, i * 4);
       if (d < menor) menor = d;
-      if (d < 46 && d < (melhor.get(i) ?? 99)) melhor.set(i, d);
+      if (d < melhor[i]) melhor[i] = d;
     }
     if (menor < melhorAlinhamento.d) melhorAlinhamento = { d: menor, x: cx, y: cy, w: cw, h: ch };
     return menor;
@@ -1655,9 +1675,12 @@ async function acharPorDesenho(fonteOriginal, carta, { amplo = false, procurarTa
       }
     }
   }
-  const lista = [...melhor].sort((a, b) => a[1] - b[1]).slice(0, 8).map(([i, dist]) => ({ id: banco.ids[i], dist }));
+  const achadas = [];
+  for (let i = 0; i < n; i++) if (melhor[i] < 46) achadas.push(i);
+  const lista = achadas.sort((a, b) => melhor[a] - melhor[b]).slice(0, 8).map((i) => ({ id: banco.ids[i], dist: melhor[i] }));
   const m = melhorAlinhamento;
   lista.retangulo = m.d < 99 ? { d: m.d, x: ex + m.x / k, y: ey + m.y / k, w: m.w / k, h: m.h / k } : { d: 99, ...original }; // onde a carta está de verdade
+  lista.distDe = (id) => { const d = melhor[banco.indice.get(id)]; return d < 46 ? d : undefined; }; // de qualquer carta, não só das 8 primeiras
   return lista;
 }
 
@@ -1683,28 +1706,41 @@ function gemeasDoTopo(visto, banco) {
 // Devolve { certeza, notas } — notas no mesmo formato de acharCandidatas.
 // visto: resultado de uma busca anterior do desenho (para não refazer a busca quando só falta ler o texto).
 // Energias: o desenho em cinza é quase igual entre os tipos de uma série. Entre as parecidas pelo desenho,
-// as de cor bem diferente da foto (outro tipo) saem da lista e as outras ganham na distância um terço da
-// diferença de cor para a mais parecida (Fogo × Luta têm cor perto: aí decide mais o símbolo).
-// Se na frente ficarem só energias do mesmo tipo (cor parecida), vale como palpite: amarelo, o Mestre escolhe.
+// as de cor incompatível com a foto (outro tipo, sem dúvida) saem da lista; a ordem e as distâncias continuam
+// as do desenho (a cor nunca dá certeza sozinha). Se na frente ficarem só energias de cor compatível, vale
+// como palpite: amarelo, o Mestre escolhe.
 function desempatarPelaCor(fonte, visto, banco) {
   const r = visto.retangulo, topo = visto[0];
-  if (!topo || !banco.cores.has(topo.id) || !r || r.d >= 99) return visto;
+  if (!topo || !r || r.d >= 99 || !banco.cores.has(topo.id)) return visto; // só quando a 1ª é uma energia básica
   const perto = visto.filter((v) => banco.cores.has(v.id) && v.dist <= topo.dist + DESENHO_FOLGA + 2);
-  if (perto.length < 2) return visto;
   const [ax, ay, aw, ah] = AREA_ARTE;
   const daFoto = matiz(corDaArte(fonte, r.x + ax * r.w, r.y + ay * r.h, aw * r.w, ah * r.h));
-  const difCor = new Map(perto.map((v) => [v, distanciaCor(daFoto, matiz(banco.cores.get(v.id)))]));
-  const menor = Math.min(...difCor.values());
-  const novo = visto.filter((v) => !(difCor.get(v) - menor >= COR_OUTRO_TIPO))
-    .map((v) => (difCor.has(v) ? { ...v, dist: Math.round(v.dist + (difCor.get(v) - menor) / 3), cor: difCor.get(v) - menor } : v))
-    .sort((a, b) => a.dist - b.dist);
+  const fora = new Set(perto.filter((v) => corIncompativel(daFoto, matiz(banco.cores.get(v.id)))));
+  const novo = visto.filter((v) => !fora.has(v));
   novo.retangulo = r;
-  const rivais = novo.filter((v) => v !== novo[0] && v.dist - novo[0].dist < DESENHO_FOLGA);
-  novo.energia = novo[0].cor != null && rivais.every((v) => v.cor != null && v.cor < 15); // só energias do mesmo tipo na frente
+  novo.distDe = visto.distDe;
+  const frente = novo.filter((v) => novo[0] && v.dist - novo[0].dist < DESENHO_FOLGA);
+  novo.energia = frente.length > 0 && frente.every((v) => banco.cores.has(v.id));
+  // Quase empatadas no desenho (Fogo × Luta…): a de cor mais parecida vai para a frente, com a mesma
+  // distância da 1ª — assim fica sem folga (palpite, nunca certeza), mas com a sugestão certa em 1º.
+  if (novo.energia && frente.length > 1) {
+    const longe = (v) => {
+      const m = matiz(banco.cores.get(v.id));
+      if (daFoto.s < 0.15) return m.s; // foto quase cinza: a menos colorida
+      const dh = Math.abs(m.h - daFoto.h);
+      return m.s < 0.15 ? 1 : Math.min(dh, 360 - dh) / 180;
+    };
+    const melhor = frente.reduce((a, b) => (longe(b) < longe(a) ? b : a));
+    if (melhor !== novo[0]) {
+      novo.splice(novo.indexOf(melhor), 1);
+      novo.unshift({ ...melhor, dist: novo[0].dist });
+    }
+  }
   return novo;
 }
 
-async function identificar(fonte, carta, { lerTexto = null, procurarTamanho = false, visto = null } = {}) {
+// conferir: mesmo com o desenho certo, lê o nome (certeza apertada: o nome pode apontar outra carta parecida)
+async function identificar(fonte, carta, { lerTexto = null, procurarTamanho = false, visto = null, conferir = false } = {}) {
   visto ??= desempatarPelaCor(fonte, await acharPorDesenho(fonte, carta, { amplo: true, procurarTamanho }), await carregarAssinaturas());
   const base = { retangulo: visto.retangulo, visto };
   if (visto[0]?.id === 'verso') return { ...base, certeza: false, notas: [], verso: true }; // carta virada
@@ -1714,33 +1750,52 @@ async function identificar(fonte, carta, { lerTexto = null, procurarTamanho = fa
   const grupoCerto = !!visto[0] && visto[0].dist <= DESENHO_CERTO && (outra?.dist ?? 99) - visto[0].dist >= DESENHO_FOLGA;
   const extra = { ...(gemeas.length > 1 ? { gemeas, grupoCerto } : {}), ...(visto.energia ? { energia: true } : {}) };
   const porId = new Map();
-  for (const v of visto.filter((x) => x.dist <= DESENHO_MAX && x.id !== 'verso')) {
+  // nome/número/imagem só das 4 primeiras (cada coleção nova é um pedido à internet)
+  for (const v of visto.filter((x) => x.dist <= DESENHO_MAX && x.id !== 'verso').slice(0, 4)) {
     const c = await cartaPorId(v.id);
     if (c) porId.set(v.id, { carta: c, set: estado.infoSets.get(setDaCarta(v.id)), nome: 0, bateNumero: false, bateTotal: false, dist: v.dist, nota: 0.7 * (40 - v.dist) / 40 });
   }
   const ordenar = () => [...porId.values()].sort((a, b) => b.nota - a.nota || (a.dist ?? 99) - (b.dist ?? 99));
-  if (grupoCerto && gemeas.length === 1 && porId.has(visto[0].id)) return { ...base, certeza: true, notas: ordenar() };
+  const certoPeloDesenho = grupoCerto && gemeas.length === 1 && porId.has(visto[0].id);
+  if (certoPeloDesenho && !(conferir && lerTexto)) return { ...base, certeza: true, notas: ordenar() };
   if (!lerTexto) return { ...base, ...extra, certeza: false, notas: ordenar().slice(0, 6) };
   // Dúvida: o número impresso separa, por exemplo, reimpressões com o mesmo desenho
   const leitura = await lerTexto();
   const notasTexto = leitura ? await acharCandidatas(leitura) : [];
   for (const n of notasTexto) {
     const ja = porId.get(n.carta.id);
-    if (ja) { ja.nota += n.nota; ja.nome = n.nome; ja.bateNumero = n.bateNumero; ja.bateTotal = n.bateTotal; }
-    else porId.set(n.carta.id, { ...n });
+    if (ja) { ja.nota += n.nota; ja.nome = n.nome; ja.bateNumero = n.bateNumero; ja.bateTotal = n.bateTotal; continue; }
+    // achada pelo nome: o desenho também a viu (mesmo fora das 8 primeiras)? então ganha a distância dela
+    const d = visto.distDe?.(n.carta.id);
+    porId.set(n.carta.id, d != null && d <= DESENHO_MAX ? { ...n, dist: d, nota: n.nota + 0.7 * (40 - d) / 40 } : { ...n });
   }
-  // O desenho põe uma carta na frente, mas sem folga (foto inclinada, bolso com reflexo)? Se o nome lido é o
-  // dela — e não o de outra carta que o desenho achou parecida —, as duas pistas juntas dão certeza.
-  // (O número pequeno e borrado o OCR quase nunca lê; o nome, grande, ele lê bem.)
-  const doTopo = visto[0] && porId.get(visto[0].id);
-  const nomeConfirma = !!doTopo && doTopo.dist <= DESENHO_NOME && doTopo.nome >= 0.85
-    && ![...porId.values()].some((n) => n.dist != null && !gemeas.includes(n.carta.id) && n.nome >= 0.6);
-  if (nomeConfirma && gemeas.length > 1) extra.grupoCerto = true; // gêmeas: a versão sai pelo número ou pela coleção
+  // As cartas que o desenho achou também são comparadas com o nome lido (a busca por nome do TCGdex
+  // não acha "telepatica" sem o acento, nem nomes em inglês no catálogo em português)
+  if (leitura) {
+    const p = palavrasDaLeitura(leitura);
+    for (const n of porId.values()) {
+      if (n.nome) continue;
+      n.nome = nomeNaLeitura(n.carta.name, p);
+      n.nota += n.nome * 0.5;
+    }
+  }
+  // O nome lido aponta uma carta que o desenho também acha parecida (até DESENHO_NOME), e nenhuma outra com esse
+  // nome chega perto no desenho: as duas pistas juntas dão certeza — mesmo sem folga no desenho (foto inclinada,
+  // reflexo) e mesmo que o 1º do desenho seja outra carta (ex.: Cyclone Energy × Energia Telepática, redemoinhos
+  // parecidos em cinza). O número pequeno e borrado o OCR quase nunca lê; o nome, grande, ele lê bem.
+  const peloNome = [...porId.values()].filter((n) => n.nome >= 0.7 && n.dist != null && n.dist <= DESENHO_NOME).sort((a, b) => a.dist - b.dist);
+  const doNome = peloNome[0];
+  const nomeConfirma = !!doNome && doNome.dist <= (visto[0]?.dist ?? 0) + 8
+    && peloNome.slice(1).every((n) => n.dist - doNome.dist >= DESENHO_FOLGA || gemeas.includes(n.carta.id));
+  if (nomeConfirma) doNome.nota += 1; // vai para a frente
+  const grupoDoNome = nomeConfirma && gemeas.length > 1 && gemeas.includes(doNome.carta.id);
+  if (grupoDoNome) extra.grupoCerto = true; // gêmeas: a versão sai pelo número ou pela coleção
   const notas = ordenar();
   const topo = notas[0];
   const certeza = !!topo && (
     (topo.dist <= 28 && topo.bateNumero && topo.bateTotal) // desenho parecido + número e total batem
-    || (nomeConfirma && gemeas.length <= 1 && topo === doTopo)
+    || (nomeConfirma && !grupoDoNome && topo === doNome)
+    || (!nomeConfirma && certoPeloDesenho && topo.carta.id === visto[0].id) // conferido: o nome não apontou outra
     || (temCerteza(notasTexto) && notasTexto[0].carta.id === topo.carta.id));
   return { ...base, ...extra, certeza, notas: notas.slice(0, 6) };
 }
@@ -1767,10 +1822,22 @@ function setsPorTotal() {
 }
 
 // Junta candidatas pelo número impresso e pelo nome, e dá uma nota para cada
+// Palavras lidas pelo OCR: do topo da carta (onde fica o nome) e de tudo
+function palavrasDaLeitura(leitura) {
+  const topo = normalizar(leitura.textoTopo).split(' ').filter(Boolean);
+  const tudo = normalizar(leitura.textoTopo + ' ' + leitura.textoInteiro).split(' ').filter(Boolean);
+  return { topo, tudo, juntoTopo: topo.join(''), juntoTudo: tudo.join('') };
+}
+// Quão bem o nome de uma carta aparece no que o OCR leu (0 a 1)
+function nomeNaLeitura(nome, p) {
+  return Math.max(semelhancaNome(nome, p.topo), semelhancaNome(nome, p.tudo) * 0.9,
+    semelhancaPalavras(nome, p.topo), semelhancaPalavras(nome, p.tudo) * 0.9,
+    semelhancaDentro(nome, p.juntoTopo), semelhancaDentro(nome, p.juntoTudo) * 0.9);
+}
+
 async function acharCandidatas(leitura) {
   const porTotal = setsPorTotal();
-  const palavrasTopo = normalizar(leitura.textoTopo).split(' ').filter(Boolean);
-  const palavrasTudo = normalizar(leitura.textoTopo + ' ' + leitura.textoInteiro).split(' ').filter(Boolean);
+  const { topo: palavrasTopo, tudo: palavrasTudo } = palavrasDaLeitura(leitura);
   const candidatas = new Map();
   const add = (c) => { if (c?.id && !candidatas.has(c.id) && !estado.infoSets.get(setDaCarta(c.id))?.digital) candidatas.set(c.id, c); };
 
@@ -1791,7 +1858,8 @@ async function acharCandidatas(leitura) {
 
   const notas = [...candidatas.values()].map((c) => {
     const set = estado.infoSets.get(setDaCarta(c.id));
-    const nome = Math.max(semelhancaNome(c.name, palavrasTopo), semelhancaNome(c.name, palavrasTudo) * 0.9);
+    const nome = Math.max(semelhancaNome(c.name, palavrasTopo), semelhancaNome(c.name, palavrasTudo) * 0.9,
+      semelhancaPalavras(c.name, palavrasTopo), semelhancaPalavras(c.name, palavrasTudo) * 0.9);
     const num = leitura.numeros.find((n) => n.numero === normalizarNumero(c.localId));
     const bateNumero = !!num;
     const bateTotal = !!num && set?.cardCount?.official === num.total;
@@ -1898,9 +1966,16 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
   const regioes = unicaBoa && sozinha ? null
     : (unicaBoa ? await acharPagina3x3(fonte, r) : null) ?? await acharPagina3x3(fonte);
   // uma carta solta: gêmeas pelas cartas da coleção; se ainda ficar dúvida, lê o número para desempatar
-  const cartaSolta = async () => {
+  // lerTexto: false quando a imagem é uma página (o OCR da imagem inteira não acharia uma carta só)
+  const cartaSolta = async ({ lerTexto = true } = {}) => {
     let res = escolherGemea(unica, pontosDasColecoes());
-    if (!res.certeza && res.notas.length) {
+    // certeza apertada (desenho não tão perto, ou pouca folga): confere pelo nome antes de marcar
+    const v = unica.visto, outra = v.find((x) => x.id !== 'verso' && !(unica.gemeas ?? [v[0]?.id]).includes(x.id));
+    const apertada = res.certeza && !unica.gemeas && v[0] && (v[0].dist >= 19 || (outra?.dist ?? 99) - v[0].dist < 8);
+    if (apertada && lerTexto) {
+      aoAvisar('🔎 Conferindo o nome da carta…');
+      res = await identificar(fonte, grande, { procurarTamanho: true, visto: v, lerTexto: () => ocr(FOTO_INTEIRA), conferir: true });
+    } else if (!res.certeza && res.notas.length && lerTexto) {
       aoAvisar('🔎 Lendo o número da carta…');
       const lida = await identificar(fonte, grande, { procurarTamanho: true, visto: unica.visto, lerTexto: () => ocr(FOTO_INTEIRA) });
       res = lida.certeza ? lida : escolherGemea(lida, pontosDasColecoes());
@@ -1921,8 +1996,10 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
     if (variacao(amostra(fonte, carta)) < 12) continue; // bolso vazio
     let res = await identificar(fonte, carta);
     if (res.verso) { versos.push(reg); continue; } // carta virada: pula
-    // gêmeas: primeiro tenta pelas outras cartas; desenho longe demais: ler o texto só atrasaria
-    const leu = !res.certeza && !res.grupoCerto && res.notas.length > 0 && res.notas[0].dist <= DESENHO_NOME;
+    // gêmeas: primeiro tenta pelas outras cartas; desenho longe demais ou carta pequena na imagem (página
+    // inteira): o OCR não lê nada e só atrasaria
+    const grandeNaImagem = reg.w >= 0.4;
+    const leu = grandeNaImagem && !res.certeza && !res.grupoCerto && res.notas.length > 0 && res.notas[0].dist <= DESENHO_NOME;
     if (leu) res = await identificar(fonte, carta, { visto: res.visto, lerTexto: () => ocr(reg) });
     if (res.notas.length) lidas.push({ res, reg, carta, leu });
   }
@@ -1931,7 +2008,7 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
   for (const x of lidas) {
     if (!x.res.gemeas || x.res.certeza) continue;
     x.res = escolherGemea(x.res, pontos);
-    if (!x.res.certeza && !x.leu) {
+    if (!x.res.certeza && !x.leu && x.reg.w >= 0.4) {
       const lida = await identificar(fonte, x.carta, { visto: x.res.visto, lerTexto: () => ocr(x.reg) });
       x.res = lida.certeza ? lida : escolherGemea(lida, pontos);
     }
@@ -1941,7 +2018,7 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
   const confirmadas = lidas.filter((x) => x.res.certeza || palpiteBom(x.res)).length + versos.length;
   if (regioes.length > 1 && confirmadas < 2) {
     const certas = lidas.filter((x) => x.res.certeza);
-    if (!certas.length) return cartaSolta();
+    if (!certas.length) return cartaSolta({ lerTexto: regioes.length < 4 }); // página de verdade: não lê o texto
     return Object.assign(certas.map((x) => ({ ...registrarResultado(x.res), regiao: x.reg })), { versos: [], semReconhecer: 0 });
   }
   const resultados = lidas.map((x) => ({ ...registrarResultado(x.res), regiao: x.reg }));
