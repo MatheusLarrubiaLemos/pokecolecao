@@ -1,3 +1,169 @@
+2011bw-1	1	Snivy	
+2011bw-10	10	Klink	
+2011bw-11	11	Pidove	
+2011bw-12	12	Audino	
+2011bw-2	2	Maractus	
+2011bw-3	3	Tepig	
+2011bw-4	4	Oshawott	
+2011bw-5	5	Alomomola	
+2011bw-6	6	Blitzle	
+2011bw-7	7	Munna	
+2011bw-8	8	Sandile	
+2011bw-9	9	Zorua	
+2012bw-1	1	Servine	
+2012bw-10	10	Scraggy	
+2012bw-11	11	Klang	
+2012bw-12	12	Axew	
+2012bw-2	2	Pansage	
+2012bw-3	3	Dwebble	
+2012bw-4	4	Pignite	
+2012bw-5	5	Dewott	
+2012bw-6	6	Emolga	
+2012bw-7	7	Woobat	
+2012bw-8	8	Drilbur	
+2012bw-9	9	Purrloin	
+2014xy-1	1	Weedle	
+2014xy-10	10	Bunnelby	
+2014xy-11	11	Fletchling	
+2014xy-12	12	Furfrou	
+2014xy-2	2	Chespin	
+2014xy-3	3	Fennekin	
+2014xy-4	4	Froakie	
+2014xy-5	5	Pikachu	
+2014xy-6	6	Inkay	
+2014xy-7	7	Honedge	
+2014xy-8	8	Snubbull	
+2014xy-9	9	Swirlix	
+2015xy-1	1	Treecko	
+2015xy-10	10	Marill	
+2015xy-11	11	Zigzagoon	
+2015xy-12	12	Skitty	
+2015xy-2	2	Lotad	
+2015xy-3	3	Torchic	
+2015xy-4	4	Staryu	
+2015xy-5	5	Mudkip	
+2015xy-6	6	Pikachu	
+2015xy-7	7	Electrike	
+2015xy-8	8	Rhyhorn	
+2015xy-9	9	Meditite	
+2016xy-1	1	Vulpix	
+2016xy-10	10	Dedenne	
+2016xy-11	11	Meowth	
+2016xy-12	12	Eevee	
+2016xy-2	2	Torchic	
+2016xy-3	3	Fennekin	
+2016xy-4	4	Magikarp	
+2016xy-5	5	Totodile	
+2016xy-6	6	Pikachu	
+2016xy-7	7	Scraggy	
+2016xy-8	8	Jigglypuff	
+2016xy-9	9	Togepi	
+2017sm-1	1	Rowlet	
+2017sm-10	10	Cutiefly	
+2017sm-11	11	Pikipek	
+2017sm-12	12	Yungoos	
+2017sm-2	2	Grubbin	
+2017sm-3	3	Litten	
+2017sm-4	4	Popplio	
+2017sm-5	5	Pikachu	
+2017sm-6	6	Cosmog	
+2017sm-7	7	Crabrawler	
+2017sm-8	8	Alolan Meowth	
+2017sm-9	9	Alolan Diglett	
+2018sm-1	1	Growlithe	
+2018sm-10	10	Chansey	
+2018sm-11	11	Eevee	
+2018sm-12	12	Porygon	
+2018sm-2	2	Psyduck	
+2018sm-3	3	Horsea	
+2018sm-4	4	Pikachu	
+2018sm-5	5	Slowpoke	
+2018sm-6	6	Machop	
+2018sm-7	7	Cubone	
+2018sm-8	8	Magnemite	
+2018sm-9	9	Dratini	
+2019sm-1	1	Caterpie	
+2019sm-10	10	Alolan Meowth	
+2019sm-11	11	Alolan Dugtrio	
+2019sm-12	12	Eevee	
+2019sm-2	2	Alolan Exeggutor	
+2019sm-3	3	Magmar	
+2019sm-4	4	Alolan Sandshrew	
+2019sm-5	5	Lapras	
+2019sm-6	6	Pikachu	
+2019sm-7	7	Gastly	
+2019sm-8	8	Mankey	
+2019sm-9	9	Onix	
+2021swsh-1	1	Bulbasaur	
+2021swsh-10	10	Cyndaquil	
+2021swsh-11	11	Torchic	
+2021swsh-12	12	Chimchar	
+2021swsh-13	13	Tepig	
+2021swsh-14	14	Fennekin	
+2021swsh-15	15	Litten	
+2021swsh-16	16	Scorbunny	
+2021swsh-17	17	Squirtle	
+2021swsh-18	18	Totodile	
+2021swsh-19	19	Mudkip	
+2021swsh-2	2	Chikorita	
+2021swsh-20	20	Piplup	
+2021swsh-21	21	Oshawott	
+2021swsh-22	22	Froakie	
+2021swsh-23	23	Popplio	
+2021swsh-24	24	Sobble	
+2021swsh-25	25	Pikachu	
+2021swsh-3	3	Treecko	
+2021swsh-4	4	Turtwig	
+2021swsh-5	5	Snivy	
+2021swsh-6	6	Chespin	
+2021swsh-7	7	Rowlet	
+2021swsh-8	8	Grookey	
+2021swsh-9	9	Charmander	
+2022swsh-1	1	Ledyba	
+2022swsh-10	10	Tynamo	
+2022swsh-11	11	Cutiefly	
+2022swsh-12	12	Bewear	
+2022swsh-13	13	Pangoro	
+2022swsh-14	14	Drampa	
+2022swsh-15	15	Smeargle	
+2022swsh-2	2	Rowlet	
+2022swsh-3	3	Gossifleur	
+2022swsh-4	4	Growlithe	
+2022swsh-5	5	Victini	
+2022swsh-6	6	Lapras	
+2022swsh-7	7	Pikachu	
+2022swsh-8	8	Chinchou	
+2022swsh-9	9	Flaaffy	
+2023sv-1	1	Sprigatito	
+2023sv-10	10	Sandaconda	
+2023sv-11	11	Klawf	
+2023sv-12	12	Blissey	
+2023sv-13	13	Tandemaus	
+2023sv-14	14	Cyclizar	
+2023sv-15	15	Kirlia	
+2023sv-2	2	Fuecoco	
+2023sv-3	3	Quaxly	
+2023sv-4	4	Cetoddle	
+2023sv-5	5	Cetitan	
+2023sv-6	6	Pikachu	
+2023sv-7	7	Pawmi	
+2023sv-8	8	Kilowattrel	
+2023sv-9	9	Flittle	
+2024sv-1	1	Charizard	
+2024sv-10	10	Hydreigon	
+2024sv-11	11	Roaring Moon	
+2024sv-12	12	Dragonite	
+2024sv-13	13	Eevee	
+2024sv-14	14	Rayquaza	
+2024sv-15	15	Drampa	
+2024sv-2	2	Pikachu	
+2024sv-3	3	Miraidon	
+2024sv-4	4	Jigglypuff	
+2024sv-5	5	Hatenna	
+2024sv-6	6	Dragapult	
+2024sv-7	7	Quagsire	
+2024sv-8	8	Koraidon	
+2024sv-9	9	Umbreon	
 30th-001	001	Exeggcute	pt/me/30th/001
 30th-002	002	Exeggutor de Alola	pt/me/30th/002
 30th-003	003	Volbeat	pt/me/30th/003
@@ -417,6 +583,281 @@ base3-62	62	Mysterious Fossil	en/base/base3/62
 base3-7	7	Hitmonlee	en/base/base3/7
 base3-8	8	Hypno	en/base/base3/8
 base3-9	9	Kabutops	en/base/base3/9
+base4-1	1	Alakazam	en/base/base4/1
+base4-10	10	Mewtwo	en/base/base4/10
+base4-100	100	Weedle	en/base/base4/100
+base4-101	101	Computer Search	en/base/base4/101
+base4-102	102	Impostor Professor Oak	en/base/base4/102
+base4-103	103	Item Finder	en/base/base4/103
+base4-104	104	Lass	en/base/base4/104
+base4-105	105	Pokémon Breeder	en/base/base4/105
+base4-106	106	Pokémon Trader	en/base/base4/106
+base4-107	107	Scoop Up	en/base/base4/107
+base4-108	108	Super Energy Removal	en/base/base4/108
+base4-109	109	Defender	en/base/base4/109
+base4-11	11	Nidoking	en/base/base4/11
+base4-110	110	Energy Retrieval	en/base/base4/110
+base4-111	111	Full Heal	en/base/base4/111
+base4-112	112	Maintenance	en/base/base4/112
+base4-113	113	PlusPower	en/base/base4/113
+base4-114	114	Pokémon Center	en/base/base4/114
+base4-115	115	Pokédex	en/base/base4/115
+base4-116	116	Professor Oak	en/base/base4/116
+base4-117	117	Super Potion	en/base/base4/117
+base4-118	118	Bill	en/base/base4/118
+base4-119	119	Energy Removal	en/base/base4/119
+base4-12	12	Nidoqueen	en/base/base4/12
+base4-120	120	Gust of Wind	en/base/base4/120
+base4-121	121	Poké Ball	en/base/base4/121
+base4-122	122	Potion	en/base/base4/122
+base4-123	123	Switch	en/base/base4/123
+base4-124	124	Double Colorless Energy	en/base/base4/124
+base4-125	125	Fighting Energy	en/base/base4/125
+base4-126	126	Fire Energy	en/base/base4/126
+base4-127	127	Grass Energy	en/base/base4/127
+base4-128	128	Lightning Energy	en/base/base4/128
+base4-129	129	Psychic Energy	en/base/base4/129
+base4-13	13	Ninetales	en/base/base4/13
+base4-130	130	Water Energy	en/base/base4/130
+base4-14	14	Pidgeot	en/base/base4/14
+base4-15	15	Poliwrath	en/base/base4/15
+base4-16	16	Raichu	en/base/base4/16
+base4-17	17	Scyther	en/base/base4/17
+base4-18	18	Venusaur	en/base/base4/18
+base4-19	19	Wigglytuff	en/base/base4/19
+base4-2	2	Blastoise	en/base/base4/2
+base4-20	20	Zapdos	en/base/base4/20
+base4-21	21	Beedrill	en/base/base4/21
+base4-22	22	Dragonair	en/base/base4/22
+base4-23	23	Dugtrio	en/base/base4/23
+base4-24	24	Electabuzz	en/base/base4/24
+base4-25	25	Electrode	en/base/base4/25
+base4-26	26	Kangaskhan	en/base/base4/26
+base4-27	27	Mr. Mime	en/base/base4/27
+base4-28	28	Pidgeotto	en/base/base4/28
+base4-29	29	Pinsir	en/base/base4/29
+base4-3	3	Chansey	en/base/base4/3
+base4-30	30	Snorlax	en/base/base4/30
+base4-31	31	Venomoth	en/base/base4/31
+base4-32	32	Victreebel	en/base/base4/32
+base4-33	33	Arcanine	en/base/base4/33
+base4-34	34	Butterfree	en/base/base4/34
+base4-35	35	Charmeleon	en/base/base4/35
+base4-36	36	Dewgong	en/base/base4/36
+base4-37	37	Dodrio	en/base/base4/37
+base4-38	38	Dratini	en/base/base4/38
+base4-39	39	Exeggutor	en/base/base4/39
+base4-4	4	Charizard	en/base/base4/4
+base4-40	40	Farfetch'd	en/base/base4/40
+base4-41	41	Fearow	en/base/base4/41
+base4-42	42	Growlithe	en/base/base4/42
+base4-43	43	Haunter	en/base/base4/43
+base4-44	44	Ivysaur	en/base/base4/44
+base4-45	45	Jynx	en/base/base4/45
+base4-46	46	Kadabra	en/base/base4/46
+base4-47	47	Kakuna	en/base/base4/47
+base4-48	48	Lickitung	en/base/base4/48
+base4-49	49	Machoke	en/base/base4/49
+base4-5	5	Clefable	en/base/base4/5
+base4-50	50	Magikarp	en/base/base4/50
+base4-51	51	Magmar	en/base/base4/51
+base4-52	52	Marowak	en/base/base4/52
+base4-53	53	Nidorina	en/base/base4/53
+base4-54	54	Nidorino	en/base/base4/54
+base4-55	55	Parasect	en/base/base4/55
+base4-56	56	Persian	en/base/base4/56
+base4-57	57	Poliwhirl	en/base/base4/57
+base4-58	58	Raticate	en/base/base4/58
+base4-59	59	Rhydon	en/base/base4/59
+base4-6	6	Clefairy	en/base/base4/6
+base4-60	60	Seaking	en/base/base4/60
+base4-61	61	Seel	en/base/base4/61
+base4-62	62	Tauros	en/base/base4/62
+base4-63	63	Wartortle	en/base/base4/63
+base4-64	64	Weepinbell	en/base/base4/64
+base4-65	65	Abra	en/base/base4/65
+base4-66	66	Bellsprout	en/base/base4/66
+base4-67	67	Bulbasaur	en/base/base4/67
+base4-68	68	Caterpie	en/base/base4/68
+base4-69	69	Charmander	en/base/base4/69
+base4-7	7	Gyarados	en/base/base4/7
+base4-70	70	Cubone	en/base/base4/70
+base4-71	71	Diglett	en/base/base4/71
+base4-72	72	Doduo	en/base/base4/72
+base4-73	73	Drowzee	en/base/base4/73
+base4-74	74	Exeggcute	en/base/base4/74
+base4-75	75	Gastly	en/base/base4/75
+base4-76	76	Goldeen	en/base/base4/76
+base4-77	77	Jigglypuff	en/base/base4/77
+base4-78	78	Machop	en/base/base4/78
+base4-79	79	Magnemite	en/base/base4/79
+base4-8	8	Hitmonchan	en/base/base4/8
+base4-80	80	Meowth	en/base/base4/80
+base4-81	81	Metapod	en/base/base4/81
+base4-82	82	Nidoran♀	en/base/base4/82
+base4-83	83	Nidoran♂	en/base/base4/83
+base4-84	84	Onix	en/base/base4/84
+base4-85	85	Paras	en/base/base4/85
+base4-86	86	Pidgey	en/base/base4/86
+base4-87	87	Pikachu	en/base/base4/87
+base4-88	88	Poliwag	en/base/base4/88
+base4-89	89	Rattata	en/base/base4/89
+base4-9	9	Magneton	en/base/base4/9
+base4-90	90	Rhyhorn	en/base/base4/90
+base4-91	91	Sandshrew	en/base/base4/91
+base4-92	92	Spearow	en/base/base4/92
+base4-93	93	Squirtle	en/base/base4/93
+base4-94	94	Starmie	en/base/base4/94
+base4-95	95	Staryu	en/base/base4/95
+base4-96	96	Tangela	en/base/base4/96
+base4-97	97	Venonat	en/base/base4/97
+base4-98	98	Voltorb	en/base/base4/98
+base4-99	99	Vulpix	en/base/base4/99
+base5-1	1	Dark Alakazam	en/base/base5/1
+base5-10	10	Dark Machamp	en/base/base5/10
+base5-11	11	Dark Magneton	en/base/base5/11
+base5-12	12	Dark Slowbro	en/base/base5/12
+base5-13	13	Dark Vileplume	en/base/base5/13
+base5-14	14	Dark Weezing	en/base/base5/14
+base5-15	15	Here Comes Team Rocket!	en/base/base5/15
+base5-16	16	Rocket's Sneak Attack	en/base/base5/16
+base5-17	17	Rainbow Energy	en/base/base5/17
+base5-18	18	Dark Alakazam	en/base/base5/18
+base5-19	19	Dark Arbok	en/base/base5/19
+base5-2	2	Dark Arbok	en/base/base5/2
+base5-20	20	Dark Blastoise	en/base/base5/20
+base5-21	21	Dark Charizard	en/base/base5/21
+base5-22	22	Dark Dragonite	en/base/base5/22
+base5-23	23	Dark Dugtrio	en/base/base5/23
+base5-24	24	Dark Golbat	en/base/base5/24
+base5-25	25	Dark Gyarados	en/base/base5/25
+base5-26	26	Dark Hypno	en/base/base5/26
+base5-27	27	Dark Machamp	en/base/base5/27
+base5-28	28	Dark Magneton	en/base/base5/28
+base5-29	29	Dark Slowbro	en/base/base5/29
+base5-3	3	Dark Blastoise	en/base/base5/3
+base5-30	30	Dark Vileplume	en/base/base5/30
+base5-31	31	Dark Weezing	en/base/base5/31
+base5-32	32	Dark Charmeleon	en/base/base5/32
+base5-33	33	Dark Dragonair	en/base/base5/33
+base5-34	34	Dark Electrode	en/base/base5/34
+base5-35	35	Dark Flareon	en/base/base5/35
+base5-36	36	Dark Gloom	en/base/base5/36
+base5-37	37	Dark Golduck	en/base/base5/37
+base5-38	38	Dark Jolteon	en/base/base5/38
+base5-39	39	Dark Kadabra	en/base/base5/39
+base5-4	4	Dark Charizard	en/base/base5/4
+base5-40	40	Dark Machoke	en/base/base5/40
+base5-41	41	Dark Muk	en/base/base5/41
+base5-42	42	Dark Persian	en/base/base5/42
+base5-43	43	Dark Primeape	en/base/base5/43
+base5-44	44	Dark Rapidash	en/base/base5/44
+base5-45	45	Dark Vaporeon	en/base/base5/45
+base5-46	46	Dark Wartortle	en/base/base5/46
+base5-47	47	Magikarp	en/base/base5/47
+base5-48	48	Porygon	en/base/base5/48
+base5-49	49	Abra	en/base/base5/49
+base5-5	5	Dark Dragonite	en/base/base5/5
+base5-50	50	Charmander	en/base/base5/50
+base5-51	51	Dark Raticate	en/base/base5/51
+base5-52	52	Diglett	en/base/base5/52
+base5-53	53	Dratini	en/base/base5/53
+base5-54	54	Drowzee	en/base/base5/54
+base5-55	55	Eevee	en/base/base5/55
+base5-56	56	Ekans	en/base/base5/56
+base5-57	57	Grimer	en/base/base5/57
+base5-58	58	Koffing	en/base/base5/58
+base5-59	59	Machop	en/base/base5/59
+base5-6	6	Dark Dugtrio	en/base/base5/6
+base5-60	60	Magnemite	en/base/base5/60
+base5-61	61	Mankey	en/base/base5/61
+base5-62	62	Meowth	en/base/base5/62
+base5-63	63	Oddish	en/base/base5/63
+base5-64	64	Ponyta	en/base/base5/64
+base5-65	65	Psyduck	en/base/base5/65
+base5-66	66	Rattata	en/base/base5/66
+base5-67	67	Slowpoke	en/base/base5/67
+base5-68	68	Squirtle	en/base/base5/68
+base5-69	69	Voltorb	en/base/base5/69
+base5-7	7	Dark Golbat	en/base/base5/7
+base5-70	70	Zubat	en/base/base5/70
+base5-71	71	Here Comes Team Rocket!	en/base/base5/71
+base5-72	72	Rocket's Sneak Attack	en/base/base5/72
+base5-73	73	The Boss's Way	en/base/base5/73
+base5-74	74	Challenge!	en/base/base5/74
+base5-75	75	Digger	en/base/base5/75
+base5-76	76	Imposter Oak's Revenge	en/base/base5/76
+base5-77	77	Nightly Garbage Run	en/base/base5/77
+base5-78	78	Goop Gas Attack	en/base/base5/78
+base5-79	79	Sleep!	en/base/base5/79
+base5-8	8	Dark Gyarados	en/base/base5/8
+base5-80	80	Rainbow Energy	en/base/base5/80
+base5-81	81	Full Heal Energy	en/base/base5/81
+base5-82	82	Potion Energy	en/base/base5/82
+base5-83	83	Dark Raichu	en/base/base5/83
+base5-9	9	Dark Hypno	en/base/base5/9
+basep-1	1	Pikachu	en/base/basep/1
+basep-10	10	Meowth	en/base/basep/10
+basep-11	11	Eevee	en/base/basep/11
+basep-12	12	Mewtwo	en/base/basep/12
+basep-13	13	Venusaur	en/base/basep/13
+basep-14	14	Mewtwo	en/base/basep/14
+basep-15	15	Cool Porygon	en/base/basep/15
+basep-16	16	Computer Error	en/base/basep/16
+basep-17	17	Dark Persian	en/base/basep/17
+basep-18	18	Team Rocket's Meowth	en/base/basep/18
+basep-19	19	Sabrina's Abra	en/base/basep/19
+basep-2	2	Electabuzz	en/base/basep/2
+basep-20	20	Psyduck	en/base/basep/20
+basep-21	21	Moltres	en/base/basep/21
+basep-22	22	Articuno	en/base/basep/22
+basep-23	23	Zapdos	en/base/basep/23
+basep-24	24	___________'s Pikachu	en/base/basep/24
+basep-25	25	Flying Pikachu	en/base/basep/25
+basep-26	26	Pikachu	en/base/basep/26
+basep-27	27	Pikachu	en/base/basep/27
+basep-28	28	Surfing Pikachu	en/base/basep/28
+basep-29	29	Marill	en/base/basep/29
+basep-3	3	Mewtwo	en/base/basep/3
+basep-30	30	Togepi	en/base/basep/30
+basep-31	31	Cleffa	en/base/basep/31
+basep-32	32	Smeargle	en/base/basep/32
+basep-33	33	Scizor	en/base/basep/33
+basep-34	34	Entei	en/base/basep/34
+basep-35	35	Pichu	en/base/basep/35
+basep-36	36	Igglybuff	en/base/basep/36
+basep-37	37	Hitmontop	en/base/basep/37
+basep-38	38	Unown [J]	en/base/basep/38
+basep-39	39	Misdreavus	en/base/basep/39
+basep-4	4	Pikachu	en/base/basep/4
+basep-40	40	Pokémon Center	en/base/basep/40
+basep-41	41	Lucky Stadium	en/base/basep/41
+basep-42	42	Pokémon Tower	en/base/basep/42
+basep-43	43	Machamp	en/base/basep/43
+basep-44	44	Magmar	en/base/basep/44
+basep-45	45	Scyther	en/base/basep/45
+basep-46	46	Electabuzz	en/base/basep/46
+basep-47	47	Mew	en/base/basep/47
+basep-48	48	Articuno	en/base/basep/48
+basep-49	49	Snorlax	en/base/basep/49
+basep-5	5	Dragonite	en/base/basep/5
+basep-50	50	Celebi	en/base/basep/50
+basep-51	51	Rapidash	en/base/basep/51
+basep-52	52	Ho-oh	en/base/basep/52
+basep-53	53	Suicune	en/base/basep/53
+basep-6	6	Arcanine	en/base/basep/6
+basep-7	7	Jigglypuff	en/base/basep/7
+basep-8	8	Mew	en/base/basep/8
+basep-9	9	Mew	en/base/basep/9
+bog-1	1	Electabuzz	
+bog-2	2	Hitmonchan	
+bog-3	3	Professor Elm	
+bog-4	4	Rocket’s Scizor	
+bog-5	5	Rocket’s Sneasel	
+bog-6	6	Dark Ivysaur	
+bog-7	7	Dark Venusaur	
+bog-8	8	Rocket’s Mewtwo	
+bog-9	9	Rocket’s Hitmonchan	
 bw1-1	1	Snivy	pt/bw/bw1/1
 bw1-10	10	Lilligant	pt/bw/bw1/10
 bw1-100	100	Poção	pt/bw/bw1/100
@@ -1732,6 +2173,107 @@ bw9-96	96	Staravia	pt/bw/bw9/96
 bw9-97	97	Staraptor	pt/bw/bw9/97
 bw9-98	98	Tornadus-EX	pt/bw/bw9/98
 bw9-99	99	Pedra Flutuante	pt/bw/bw9/99
+bwp-BW01	BW01	Snivy	en/bw/bwp/BW01
+bwp-BW02	BW02	Tepig	en/bw/bwp/BW02
+bwp-BW03	BW03	Oshawott	en/bw/bwp/BW03
+bwp-BW04	BW04	Reshiram	
+bwp-BW05	BW05	Zekrom	
+bwp-BW06	BW06	Snivy	en/bw/bwp/BW06
+bwp-BW07	BW07	Tepig	en/bw/bwp/BW07
+bwp-BW08	BW08	Oshawott	en/bw/bwp/BW08
+bwp-BW09	BW09	Zoroark	en/bw/bwp/BW09
+bwp-BW10	BW10	Axew	en/bw/bwp/BW10
+bwp-BW100	BW100	N	en/bw/bwp/BW100
+bwp-BW101	BW101	Genesect	en/bw/bwp/BW101
+bwp-BW11	BW11	Pansage	en/bw/bwp/BW11
+bwp-BW12	BW12	Zorua	en/bw/bwp/BW12
+bwp-BW13	BW13	Minccino	en/bw/bwp/BW13
+bwp-BW14	BW14	Pansage	en/bw/bwp/BW14
+bwp-BW15	BW15	Pidove	en/bw/bwp/BW15
+bwp-BW16	BW16	Axew	en/bw/bwp/BW16
+bwp-BW17	BW17	Ducklett	en/bw/bwp/BW17
+bwp-BW18	BW18	Darumaka	en/bw/bwp/BW18
+bwp-BW19	BW19	Zoroark	en/bw/bwp/BW19
+bwp-BW20	BW20	Serperior	en/bw/bwp/BW20
+bwp-BW21	BW21	Emboar	en/bw/bwp/BW21
+bwp-BW22	BW22	Samurott	en/bw/bwp/BW22
+bwp-BW23	BW23	Reshiram	en/bw/bwp/BW23
+bwp-BW24	BW24	Zekrom	en/bw/bwp/BW24
+bwp-BW25	BW25	Scraggy	en/bw/bwp/BW25
+bwp-BW26	BW26	Axew	en/bw/bwp/BW26
+bwp-BW27	BW27	Litwick	en/bw/bwp/BW27
+bwp-BW28	BW28	Tropical Beach	en/bw/bwp/BW28
+bwp-BW29	BW29	Victory Cup	en/bw/bwp/BW29
+bwp-BW30	BW30	Victory Cup	en/bw/bwp/BW30
+bwp-BW31	BW31	Victory Cup	en/bw/bwp/BW31
+bwp-BW32	BW32	Victini	en/bw/bwp/BW32
+bwp-BW33	BW33	Riolu	en/bw/bwp/BW33
+bwp-BW34	BW34	Luxio	en/bw/bwp/BW34
+bwp-BW35	BW35	Meowth	en/bw/bwp/BW35
+bwp-BW36	BW36	Reshiram-EX	en/bw/bwp/BW36
+bwp-BW37	BW37	Kyurem-EX	en/bw/bwp/BW37
+bwp-BW38	BW38	Zekrom-EX	en/bw/bwp/BW38
+bwp-BW39	BW39	Battle City	en/bw/bwp/BW39
+bwp-BW40	BW40	Volcarona	en/bw/bwp/BW40
+bwp-BW41	BW41	Thundurus	en/bw/bwp/BW41
+bwp-BW42	BW42	Tornadus	en/bw/bwp/BW42
+bwp-BW43	BW43	Landorus	en/bw/bwp/BW43
+bwp-BW44	BW44	Kyurem	en/bw/bwp/BW44
+bwp-BW45	BW45	Mewtwo-EX	en/bw/bwp/BW45
+bwp-BW46	BW46	Darkrai-EX	en/bw/bwp/BW46
+bwp-BW47	BW47	Rayquaza-EX	en/bw/bwp/BW47
+bwp-BW48	BW48	Altaria	en/bw/bwp/BW48
+bwp-BW49	BW49	Lilligant	en/bw/bwp/BW49
+bwp-BW50	BW50	Tropical Beach	en/bw/bwp/BW50
+bwp-BW51	BW51	Crobat	en/bw/bwp/BW51
+bwp-BW52	BW52	Lillipup	en/bw/bwp/BW52
+bwp-BW53	BW53	Flygon	en/bw/bwp/BW53
+bwp-BW54	BW54	Pikachu	en/bw/bwp/BW54
+bwp-BW55	BW55	Elgyem	en/bw/bwp/BW55
+bwp-BW56	BW56	Empoleon	en/bw/bwp/BW56
+bwp-BW57	BW57	Haxorus	en/bw/bwp/BW57
+bwp-BW58	BW58	Black Kyurem	en/bw/bwp/BW58
+bwp-BW59	BW59	White Kyurem	en/bw/bwp/BW59
+bwp-BW60	BW60	Keldeo	en/bw/bwp/BW60
+bwp-BW61	BW61	Keldeo-EX	en/bw/bwp/BW61
+bwp-BW62	BW62	Black Kyurem-EX	en/bw/bwp/BW62
+bwp-BW63	BW63	White Kyurem-EX	en/bw/bwp/BW63
+bwp-BW64	BW64	Drifblim	en/bw/bwp/BW64
+bwp-BW65	BW65	Jigglypuff	en/bw/bwp/BW65
+bwp-BW66	BW66	Ninetales	en/bw/bwp/BW66
+bwp-BW67	BW67	Ampharos	en/bw/bwp/BW67
+bwp-BW68	BW68	Meloetta	en/bw/bwp/BW68
+bwp-BW69	BW69	Meloetta	en/bw/bwp/BW69
+bwp-BW70	BW70	Virizion	en/bw/bwp/BW70
+bwp-BW71	BW71	Terrakion	en/bw/bwp/BW71
+bwp-BW72	BW72	Cobalion	en/bw/bwp/BW72
+bwp-BW73	BW73	Darkrai	en/bw/bwp/BW73
+bwp-BW74	BW74	Giratina	en/bw/bwp/BW74
+bwp-BW75	BW75	Metagross	en/bw/bwp/BW75
+bwp-BW76	BW76	Electrode	en/bw/bwp/BW76
+bwp-BW77	BW77	Pikachu	en/bw/bwp/BW77
+bwp-BW78	BW78	Raichu	en/bw/bwp/BW78
+bwp-BW79	BW79	Landorus	en/bw/bwp/BW79
+bwp-BW80	BW80	Druddigon	en/bw/bwp/BW80
+bwp-BW81	BW81	Thundurus-EX	en/bw/bwp/BW81
+bwp-BW82	BW82	Deoxys-EX	en/bw/bwp/BW82
+bwp-BW83	BW83	Lugia-EX	en/bw/bwp/BW83
+bwp-BW84	BW84	Porygon-Z	en/bw/bwp/BW84
+bwp-BW85	BW85	Lucario	en/bw/bwp/BW85
+bwp-BW86	BW86	Genesect	en/bw/bwp/BW86
+bwp-BW87	BW87	Leafeon	en/bw/bwp/BW87
+bwp-BW88	BW88	Flareon	en/bw/bwp/BW88
+bwp-BW89	BW89	Vaporeon	en/bw/bwp/BW89
+bwp-BW90	BW90	Glaceon	en/bw/bwp/BW90
+bwp-BW91	BW91	Jolteon	en/bw/bwp/BW91
+bwp-BW92	BW92	Espeon	en/bw/bwp/BW92
+bwp-BW93	BW93	Umbreon	en/bw/bwp/BW93
+bwp-BW94	BW94	Eevee	en/bw/bwp/BW94
+bwp-BW95	BW95	Champions Festival	en/bw/bwp/BW95
+bwp-BW96	BW96	Tornadus-EX	
+bwp-BW97	BW97	Eevee	en/bw/bwp/BW97
+bwp-BW98	BW98	Mew	en/bw/bwp/BW98
+bwp-BW99	BW99	Genesect	en/bw/bwp/BW99
 cel25-1	1	Ho-Oh	pt/swsh/cel25/1
 cel25-10	10	Zekrom	pt/swsh/cel25/10
 cel25-11	11	Mew	pt/swsh/cel25/11
@@ -1933,6 +2475,7 @@ det1-16	16	Lickitung	pt/sm/det1/16
 det1-17	17	Ditto	pt/sm/det1/17
 det1-18	18	Slaking	pt/sm/det1/18
 det1-2	2	Ludicolo	pt/sm/det1/2
+det1-25	25	Lt. Yoshida	
 det1-3	3	Morelull	pt/sm/det1/3
 det1-4	4	Charmander	pt/sm/det1/4
 det1-5	5	Charizard	pt/sm/det1/5
@@ -2326,6 +2869,520 @@ dp3-96	96	Natu	en/dp/dp3/96
 dp3-97	97	Nidoran♂	en/dp/dp3/97
 dp3-98	98	Phanpy	en/dp/dp3/98
 dp3-99	99	Pidgey	en/dp/dp3/99
+dp4-1	1	Blaziken	en/dp/dp4/1
+dp4-10	10	Tangrowth	en/dp/dp4/10
+dp4-100	100	Moonlight Stadium	en/dp/dp4/100
+dp4-101	101	Premier Ball	en/dp/dp4/101
+dp4-102	102	Rare Candy	en/dp/dp4/102
+dp4-103	103	Cresselia	en/dp/dp4/103
+dp4-104	104	Darkrai	en/dp/dp4/104
+dp4-105	105	Dialga	en/dp/dp4/105
+dp4-106	106	Palkia	en/dp/dp4/106
+dp4-11	11	Togekiss	en/dp/dp4/11
+dp4-12	12	Altaria	en/dp/dp4/12
+dp4-13	13	Beedrill	en/dp/dp4/13
+dp4-14	14	Butterfree	en/dp/dp4/14
+dp4-15	15	Claydol	en/dp/dp4/15
+dp4-16	16	Dialga	en/dp/dp4/16
+dp4-17	17	Exploud	en/dp/dp4/17
+dp4-18	18	Houndoom	en/dp/dp4/18
+dp4-19	19	Hypno	en/dp/dp4/19
+dp4-2	2	Cresselia	en/dp/dp4/2
+dp4-20	20	Kingler	en/dp/dp4/20
+dp4-21	21	Lapras	en/dp/dp4/21
+dp4-22	22	Latias	en/dp/dp4/22
+dp4-23	23	Latios	en/dp/dp4/23
+dp4-24	24	Mawile	en/dp/dp4/24
+dp4-25	25	Milotic	en/dp/dp4/25
+dp4-26	26	Palkia	en/dp/dp4/26
+dp4-27	27	Primeape	en/dp/dp4/27
+dp4-28	28	Slowking	en/dp/dp4/28
+dp4-29	29	Unown H	en/dp/dp4/29
+dp4-3	3	Darkrai	en/dp/dp4/3
+dp4-30	30	Wailord	en/dp/dp4/30
+dp4-31	31	Weezing	en/dp/dp4/31
+dp4-32	32	Wigglytuff	en/dp/dp4/32
+dp4-33	33	Arbok	en/dp/dp4/33
+dp4-34	34	Cacturne	en/dp/dp4/34
+dp4-35	35	Combusken	en/dp/dp4/35
+dp4-36	36	Delibird	en/dp/dp4/36
+dp4-37	37	Floatzel	en/dp/dp4/37
+dp4-38	38	Gorebyss	en/dp/dp4/38
+dp4-39	39	Granbull	en/dp/dp4/39
+dp4-4	4	Darkrai	en/dp/dp4/4
+dp4-40	40	Grovyle	en/dp/dp4/40
+dp4-41	41	Hariyama	en/dp/dp4/41
+dp4-42	42	Huntail	en/dp/dp4/42
+dp4-43	43	Linoone	en/dp/dp4/43
+dp4-44	44	Loudred	en/dp/dp4/44
+dp4-45	45	Magcargo	en/dp/dp4/45
+dp4-46	46	Marshtomp	en/dp/dp4/46
+dp4-47	47	Metapod	en/dp/dp4/47
+dp4-48	48	Pelipper	en/dp/dp4/48
+dp4-49	49	Porygon2	en/dp/dp4/49
+dp4-5	5	Pachirisu	en/dp/dp4/5
+dp4-50	50	Purugly	en/dp/dp4/50
+dp4-51	51	Relicanth	en/dp/dp4/51
+dp4-52	52	Seviper	en/dp/dp4/52
+dp4-53	53	Skarmory	en/dp/dp4/53
+dp4-54	54	Slowbro	en/dp/dp4/54
+dp4-55	55	Togetic	en/dp/dp4/55
+dp4-56	56	Unown F	en/dp/dp4/56
+dp4-57	57	Unown G	en/dp/dp4/57
+dp4-58	58	Wailmer	en/dp/dp4/58
+dp4-59	59	Zangoose	en/dp/dp4/59
+dp4-6	6	Porygon-Z	en/dp/dp4/6
+dp4-60	60	Baltoy	en/dp/dp4/60
+dp4-61	61	Buizel	en/dp/dp4/61
+dp4-62	62	Cacnea	en/dp/dp4/62
+dp4-63	63	Caterpie	en/dp/dp4/63
+dp4-64	64	Clamperl	en/dp/dp4/64
+dp4-65	65	Drowzee	en/dp/dp4/65
+dp4-66	66	Ekans	en/dp/dp4/66
+dp4-67	67	Feebas	en/dp/dp4/67
+dp4-68	68	Glameow	en/dp/dp4/68
+dp4-69	69	Houndour	en/dp/dp4/69
+dp4-7	7	Rotom	en/dp/dp4/7
+dp4-70	70	Igglybuff	en/dp/dp4/70
+dp4-71	71	Illumise	en/dp/dp4/71
+dp4-72	72	Jigglypuff	en/dp/dp4/72
+dp4-73	73	Kakuna	en/dp/dp4/73
+dp4-74	74	Koffing	en/dp/dp4/74
+dp4-75	75	Krabby	en/dp/dp4/75
+dp4-76	76	Lunatone	en/dp/dp4/76
+dp4-77	77	Luvdisc	en/dp/dp4/77
+dp4-78	78	Makuhita	en/dp/dp4/78
+dp4-79	79	Mankey	en/dp/dp4/79
+dp4-8	8	Sceptile	en/dp/dp4/8
+dp4-80	80	Mudkip	en/dp/dp4/80
+dp4-81	81	Porygon	en/dp/dp4/81
+dp4-82	82	Slowpoke	en/dp/dp4/82
+dp4-83	83	Slugma	en/dp/dp4/83
+dp4-84	84	Snubbull	en/dp/dp4/84
+dp4-85	85	Solrock	en/dp/dp4/85
+dp4-86	86	Swablu	en/dp/dp4/86
+dp4-87	87	Tangela	en/dp/dp4/87
+dp4-88	88	Togepi	en/dp/dp4/88
+dp4-89	89	Torchic	en/dp/dp4/89
+dp4-9	9	Swampert	en/dp/dp4/9
+dp4-90	90	Treecko	en/dp/dp4/90
+dp4-91	91	Unown L	en/dp/dp4/91
+dp4-92	92	Volbeat	en/dp/dp4/92
+dp4-93	93	Weedle	en/dp/dp4/93
+dp4-94	94	Whismur	en/dp/dp4/94
+dp4-95	95	Wingull	en/dp/dp4/95
+dp4-96	96	Zigzagoon	en/dp/dp4/96
+dp4-97	97	Amulet Coin	en/dp/dp4/97
+dp4-98	98	Felicity's Drawing	en/dp/dp4/98
+dp4-99	99	Leftovers	en/dp/dp4/99
+dp5-1	1	Articuno	en/dp/dp5/1
+dp5-10	10	Moltres	en/dp/dp5/10
+dp5-100	100	Porygon-Z	en/dp/dp5/100
+dp5-11	11	Palkia	en/dp/dp5/11
+dp5-12	12	Phione	en/dp/dp5/12
+dp5-13	13	Rotom	en/dp/dp5/13
+dp5-14	14	Zapdos	en/dp/dp5/14
+dp5-15	15	Aerodactyl	en/dp/dp5/15
+dp5-16	16	Bronzong	en/dp/dp5/16
+dp5-17	17	Empoleon	en/dp/dp5/17
+dp5-18	18	Espeon	en/dp/dp5/18
+dp5-19	19	Flareon	en/dp/dp5/19
+dp5-2	2	Cresselia	en/dp/dp5/2
+dp5-20	20	Glaceon	en/dp/dp5/20
+dp5-21	21	Hippowdon	en/dp/dp5/21
+dp5-22	22	Infernape	en/dp/dp5/22
+dp5-23	23	Jolteon	en/dp/dp5/23
+dp5-24	24	Leafeon	en/dp/dp5/24
+dp5-25	25	Minun	en/dp/dp5/25
+dp5-26	26	Omastar	en/dp/dp5/26
+dp5-27	27	Phione	en/dp/dp5/27
+dp5-28	28	Plusle	en/dp/dp5/28
+dp5-29	29	Scizor	en/dp/dp5/29
+dp5-3	3	Darkrai	en/dp/dp5/3
+dp5-30	30	Torterra	en/dp/dp5/30
+dp5-31	31	Toxicroak	en/dp/dp5/31
+dp5-32	32	Umbreon	en/dp/dp5/32
+dp5-33	33	Unown P	en/dp/dp5/33
+dp5-34	34	Vaporeon	en/dp/dp5/34
+dp5-35	35	Ambipom	en/dp/dp5/35
+dp5-36	36	Fearow	en/dp/dp5/36
+dp5-37	37	Grotle	en/dp/dp5/37
+dp5-38	38	Kangaskhan	en/dp/dp5/38
+dp5-39	39	Lickitung	en/dp/dp5/39
+dp5-4	4	Dialga	en/dp/dp5/4
+dp5-40	40	Manectric	en/dp/dp5/40
+dp5-41	41	Monferno	en/dp/dp5/41
+dp5-42	42	Mothim	en/dp/dp5/42
+dp5-43	43	Pachirisu	en/dp/dp5/43
+dp5-44	44	Prinplup	en/dp/dp5/44
+dp5-45	45	Raichu	en/dp/dp5/45
+dp5-46	46	Scyther	en/dp/dp5/46
+dp5-47	47	Staravia	en/dp/dp5/47
+dp5-48	48	Sudowoodo	en/dp/dp5/48
+dp5-49	49	Unown Q	en/dp/dp5/49
+dp5-5	5	Glaceon	en/dp/dp5/5
+dp5-50	50	Aipom	en/dp/dp5/50
+dp5-51	51	Aipom	en/dp/dp5/51
+dp5-52	52	Bronzor	en/dp/dp5/52
+dp5-53	53	Buneary	en/dp/dp5/53
+dp5-54	54	Burmy Sandy Cloak	en/dp/dp5/54
+dp5-55	55	Chatot	en/dp/dp5/55
+dp5-56	56	Chimchar	en/dp/dp5/56
+dp5-57	57	Chimchar	en/dp/dp5/57
+dp5-58	58	Chingling	en/dp/dp5/58
+dp5-59	59	Combee	en/dp/dp5/59
+dp5-6	6	Kabutops	en/dp/dp5/6
+dp5-60	60	Croagunk	en/dp/dp5/60
+dp5-61	61	Drifloon	en/dp/dp5/61
+dp5-62	62	Eevee	en/dp/dp5/62
+dp5-63	63	Eevee	en/dp/dp5/63
+dp5-64	64	Electrike	en/dp/dp5/64
+dp5-65	65	Glameow	en/dp/dp5/65
+dp5-66	66	Hippopotas	en/dp/dp5/66
+dp5-67	67	Kabuto	en/dp/dp5/67
+dp5-68	68	Munchlax	en/dp/dp5/68
+dp5-69	69	Omanyte	en/dp/dp5/69
+dp5-7	7	Leafeon	en/dp/dp5/7
+dp5-70	70	Pikachu	en/dp/dp5/70
+dp5-71	71	Piplup	en/dp/dp5/71
+dp5-72	72	Piplup	en/dp/dp5/72
+dp5-73	73	Shellos East Sea	en/dp/dp5/73
+dp5-74	74	Spearow	en/dp/dp5/74
+dp5-75	75	Starly	en/dp/dp5/75
+dp5-76	76	Stunky	en/dp/dp5/76
+dp5-77	77	Turtwig	en/dp/dp5/77
+dp5-78	78	Turtwig	en/dp/dp5/78
+dp5-79	79	Dawn Stadium	en/dp/dp5/79
+dp5-8	8	Manaphy	en/dp/dp5/8
+dp5-80	80	Dusk Ball	en/dp/dp5/80
+dp5-81	81	Energy Restore	en/dp/dp5/81
+dp5-82	82	Fossil Excavator	en/dp/dp5/82
+dp5-83	83	Mom's Kindness	en/dp/dp5/83
+dp5-84	84	Old Amber	en/dp/dp5/84
+dp5-85	85	Poké Ball	en/dp/dp5/85
+dp5-86	86	Quick Ball	en/dp/dp5/86
+dp5-87	87	Super Scoop Up	en/dp/dp5/87
+dp5-88	88	Warp Point	en/dp/dp5/88
+dp5-89	89	Dome Fossil	en/dp/dp5/89
+dp5-9	9	Mewtwo	en/dp/dp5/9
+dp5-90	90	Energy Search	en/dp/dp5/90
+dp5-91	91	Helix Fossil	en/dp/dp5/91
+dp5-92	92	Call Energy	en/dp/dp5/92
+dp5-93	93	Darkness Energy	en/dp/dp5/93
+dp5-94	94	Health Energy	en/dp/dp5/94
+dp5-95	95	Metal Energy	en/dp/dp5/95
+dp5-96	96	Recover Energy	en/dp/dp5/96
+dp5-97	97	Garchomp	en/dp/dp5/97
+dp5-98	98	Glaceon	en/dp/dp5/98
+dp5-99	99	Leafeon	en/dp/dp5/99
+dp6-1	1	Deoxys Normal Forme	en/dp/dp6/1
+dp6-10	10	Metagross	en/dp/dp6/10
+dp6-100	100	Hitmonlee	en/dp/dp6/100
+dp6-101	101	Hitmontop	en/dp/dp6/101
+dp6-102	102	Horsea	en/dp/dp6/102
+dp6-103	103	Houndour	en/dp/dp6/103
+dp6-104	104	Ledyba	en/dp/dp6/104
+dp6-105	105	Lileep	en/dp/dp6/105
+dp6-106	106	Meowth	en/dp/dp6/106
+dp6-107	107	Misdreavus	en/dp/dp6/107
+dp6-108	108	Nincada	en/dp/dp6/108
+dp6-109	109	Nosepass	en/dp/dp6/109
+dp6-11	11	Mewtwo	en/dp/dp6/11
+dp6-110	110	Numel	en/dp/dp6/110
+dp6-111	111	Oddish	en/dp/dp6/111
+dp6-112	112	Oddish	en/dp/dp6/112
+dp6-113	113	Pineco	en/dp/dp6/113
+dp6-114	114	Poliwag	en/dp/dp6/114
+dp6-115	115	Poliwhirl	en/dp/dp6/115
+dp6-116	116	Poochyena	en/dp/dp6/116
+dp6-117	117	Riolu	en/dp/dp6/117
+dp6-118	118	Shinx	en/dp/dp6/118
+dp6-119	119	Skitty	en/dp/dp6/119
+dp6-12	12	Politoed	en/dp/dp6/12
+dp6-120	120	Sneasel	en/dp/dp6/120
+dp6-121	121	Spoink	en/dp/dp6/121
+dp6-122	122	Staryu	en/dp/dp6/122
+dp6-123	123	Swinub	en/dp/dp6/123
+dp6-124	124	Taillow	en/dp/dp6/124
+dp6-125	125	Tentacool	en/dp/dp6/125
+dp6-126	126	Tyrogue	en/dp/dp6/126
+dp6-127	127	Weepinbell	en/dp/dp6/127
+dp6-128	128	Yanma	en/dp/dp6/128
+dp6-129	129	Bubble Coat	en/dp/dp6/129
+dp6-13	13	Probopass	en/dp/dp6/13
+dp6-130	130	Buck's Training	en/dp/dp6/130
+dp6-131	131	Cynthia's Feelings	en/dp/dp6/131
+dp6-132	132	Energy Pickup	en/dp/dp6/132
+dp6-133	133	Poké Radar	en/dp/dp6/133
+dp6-134	134	Snowpoint Temple	en/dp/dp6/134
+dp6-135	135	Stark Mountain	en/dp/dp6/135
+dp6-136	136	Technical Machine TS-1	en/dp/dp6/136
+dp6-137	137	Technical Machine TS-2	en/dp/dp6/137
+dp6-138	138	Claw Fossil	en/dp/dp6/138
+dp6-139	139	Root Fossil	en/dp/dp6/139
+dp6-14	14	Rayquaza	en/dp/dp6/14
+dp6-140	140	Azelf	en/dp/dp6/140
+dp6-141	141	Gliscor	en/dp/dp6/141
+dp6-142	142	Magnezone	en/dp/dp6/142
+dp6-143	143	Mesprit	en/dp/dp6/143
+dp6-144	144	Mewtwo	en/dp/dp6/144
+dp6-145	145	Rhyperior	en/dp/dp6/145
+dp6-146	146	Uxie	en/dp/dp6/146
+dp6-15	15	Regigigas	en/dp/dp6/15
+dp6-16	16	Spiritomb	en/dp/dp6/16
+dp6-17	17	Yanmega	en/dp/dp6/17
+dp6-18	18	Armaldo	en/dp/dp6/18
+dp6-19	19	Azelf	en/dp/dp6/19
+dp6-2	2	Dragonite	en/dp/dp6/2
+dp6-20	20	Bellossom	en/dp/dp6/20
+dp6-21	21	Cradily	en/dp/dp6/21
+dp6-22	22	Crawdaunt	en/dp/dp6/22
+dp6-23	23	Delcatty	en/dp/dp6/23
+dp6-24	24	Deoxys Attack Forme	en/dp/dp6/24
+dp6-25	25	Deoxys Defense Forme	en/dp/dp6/25
+dp6-26	26	Deoxys Speed Forme	en/dp/dp6/26
+dp6-27	27	Ditto	en/dp/dp6/27
+dp6-28	28	Forretress	en/dp/dp6/28
+dp6-29	29	Groudon	en/dp/dp6/29
+dp6-3	3	Froslass	en/dp/dp6/3
+dp6-30	30	Heatran	en/dp/dp6/30
+dp6-31	31	Jirachi	en/dp/dp6/31
+dp6-32	32	Kyogre	en/dp/dp6/32
+dp6-33	33	Lopunny	en/dp/dp6/33
+dp6-34	34	Mesprit	en/dp/dp6/34
+dp6-35	35	Poliwrath	en/dp/dp6/35
+dp6-36	36	Regice	en/dp/dp6/36
+dp6-37	37	Regigigas	en/dp/dp6/37
+dp6-38	38	Regirock	en/dp/dp6/38
+dp6-39	39	Registeel	en/dp/dp6/39
+dp6-4	4	Giratina	en/dp/dp6/4
+dp6-40	40	Shedinja	en/dp/dp6/40
+dp6-41	41	Torkoal	en/dp/dp6/41
+dp6-42	42	Unown !	en/dp/dp6/42
+dp6-43	43	Uxie	en/dp/dp6/43
+dp6-44	44	Victreebel	en/dp/dp6/44
+dp6-45	45	Vileplume	en/dp/dp6/45
+dp6-46	46	Anorith	en/dp/dp6/46
+dp6-47	47	Camerupt	en/dp/dp6/47
+dp6-48	48	Castform	en/dp/dp6/48
+dp6-49	49	Castform Rain Form	en/dp/dp6/49
+dp6-5	5	Gliscor	en/dp/dp6/5
+dp6-50	50	Castform Snow-cloud Form	en/dp/dp6/50
+dp6-51	51	Castform Sunny Form	en/dp/dp6/51
+dp6-52	52	Dragonair	en/dp/dp6/52
+dp6-53	53	Drifblim	en/dp/dp6/53
+dp6-54	54	Exeggutor	en/dp/dp6/54
+dp6-55	55	Gliscor	en/dp/dp6/55
+dp6-56	56	Grumpig	en/dp/dp6/56
+dp6-57	57	Houndoom	en/dp/dp6/57
+dp6-58	58	Lanturn	en/dp/dp6/58
+dp6-59	59	Lanturn	en/dp/dp6/59
+dp6-6	6	Heatran	en/dp/dp6/6
+dp6-60	60	Ledian	en/dp/dp6/60
+dp6-61	61	Lucario	en/dp/dp6/61
+dp6-62	62	Luxio	en/dp/dp6/62
+dp6-63	63	Marowak	en/dp/dp6/63
+dp6-64	64	Metang	en/dp/dp6/64
+dp6-65	65	Metang	en/dp/dp6/65
+dp6-66	66	Mightyena	en/dp/dp6/66
+dp6-67	67	Ninjask	en/dp/dp6/67
+dp6-68	68	Persian	en/dp/dp6/68
+dp6-69	69	Piloswine	en/dp/dp6/69
+dp6-7	7	Kingdra	en/dp/dp6/7
+dp6-70	70	Seadra	en/dp/dp6/70
+dp6-71	71	Starmie	en/dp/dp6/71
+dp6-72	72	Swalot	en/dp/dp6/72
+dp6-73	73	Swellow	en/dp/dp6/73
+dp6-74	74	Tauros	en/dp/dp6/74
+dp6-75	75	Tentacruel	en/dp/dp6/75
+dp6-76	76	Unown J	en/dp/dp6/76
+dp6-77	77	Unown R	en/dp/dp6/77
+dp6-78	78	Unown U	en/dp/dp6/78
+dp6-79	79	Unown V	en/dp/dp6/79
+dp6-8	8	Luxray	en/dp/dp6/8
+dp6-80	80	Unown W	en/dp/dp6/80
+dp6-81	81	Unown Y	en/dp/dp6/81
+dp6-82	82	Unown ?	en/dp/dp6/82
+dp6-83	83	Beldum	en/dp/dp6/83
+dp6-84	84	Beldum	en/dp/dp6/84
+dp6-85	85	Bellsprout	en/dp/dp6/85
+dp6-86	86	Buneary	en/dp/dp6/86
+dp6-87	87	Chinchou	en/dp/dp6/87
+dp6-88	88	Chinchou	en/dp/dp6/88
+dp6-89	89	Corphish	en/dp/dp6/89
+dp6-9	9	Mamoswine	en/dp/dp6/9
+dp6-90	90	Cubone	en/dp/dp6/90
+dp6-91	91	Dratini	en/dp/dp6/91
+dp6-92	92	Drifloon	en/dp/dp6/92
+dp6-93	93	Exeggcute	en/dp/dp6/93
+dp6-94	94	Gligar	en/dp/dp6/94
+dp6-95	95	Gligar	en/dp/dp6/95
+dp6-96	96	Gloom	en/dp/dp6/96
+dp6-97	97	Gloom	en/dp/dp6/97
+dp6-98	98	Gulpin	en/dp/dp6/98
+dp6-99	99	Hitmonchan	en/dp/dp6/99
+dp7-1	1	Dusknoir	en/dp/dp7/1
+dp7-10	10	Sceptile	en/dp/dp7/10
+dp7-100	100	Regigigas	en/dp/dp7/100
+dp7-101	101	Charmander	en/dp/dp7/101
+dp7-102	102	Charmeleon	en/dp/dp7/102
+dp7-103	103	Charizard	en/dp/dp7/103
+dp7-11	11	Torterra	en/dp/dp7/11
+dp7-12	12	Abomasnow	en/dp/dp7/12
+dp7-13	13	Bronzong	en/dp/dp7/13
+dp7-14	14	Cherrim	en/dp/dp7/14
+dp7-15	15	Drapion	en/dp/dp7/15
+dp7-16	16	Drifblim	en/dp/dp7/16
+dp7-17	17	Dusknoir	en/dp/dp7/17
+dp7-18	18	Gengar	en/dp/dp7/18
+dp7-19	19	Gyarados	en/dp/dp7/19
+dp7-2	2	Empoleon	en/dp/dp7/2
+dp7-20	20	Machamp	en/dp/dp7/20
+dp7-21	21	Mamoswine	en/dp/dp7/21
+dp7-22	22	Rapidash	en/dp/dp7/22
+dp7-23	23	Roserade	en/dp/dp7/23
+dp7-24	24	Salamence	en/dp/dp7/24
+dp7-25	25	Scizor	en/dp/dp7/25
+dp7-26	26	Skuntank	en/dp/dp7/26
+dp7-27	27	Staraptor	en/dp/dp7/27
+dp7-28	28	Steelix	en/dp/dp7/28
+dp7-29	29	Tangrowth	en/dp/dp7/29
+dp7-3	3	Infernape	en/dp/dp7/3
+dp7-30	30	Tyranitar	en/dp/dp7/30
+dp7-31	31	Vespiquen	en/dp/dp7/31
+dp7-32	32	Bibarel	en/dp/dp7/32
+dp7-33	33	Budew	en/dp/dp7/33
+dp7-34	34	Dusclops	en/dp/dp7/34
+dp7-35	35	Dusclops	en/dp/dp7/35
+dp7-36	36	Electrode	en/dp/dp7/36
+dp7-37	37	Electrode	en/dp/dp7/37
+dp7-38	38	Farfetch'd	en/dp/dp7/38
+dp7-39	39	Grovyle	en/dp/dp7/39
+dp7-4	4	Lumineon	en/dp/dp7/4
+dp7-40	40	Haunter	en/dp/dp7/40
+dp7-41	41	Machoke	en/dp/dp7/41
+dp7-42	42	Magneton	en/dp/dp7/42
+dp7-43	43	Magneton	en/dp/dp7/43
+dp7-44	44	Miltank	en/dp/dp7/44
+dp7-45	45	Pichu	en/dp/dp7/45
+dp7-46	46	Piloswine	en/dp/dp7/46
+dp7-47	47	Pupitar	en/dp/dp7/47
+dp7-48	48	Sableye	en/dp/dp7/48
+dp7-49	49	Scyther	en/dp/dp7/49
+dp7-5	5	Magnezone	en/dp/dp7/5
+dp7-50	50	Shelgon	en/dp/dp7/50
+dp7-51	51	Skarmory	en/dp/dp7/51
+dp7-52	52	Staravia	en/dp/dp7/52
+dp7-53	53	Bagon	en/dp/dp7/53
+dp7-54	54	Bidoof	en/dp/dp7/54
+dp7-55	55	Bronzor	en/dp/dp7/55
+dp7-56	56	Cherubi	en/dp/dp7/56
+dp7-57	57	Combee	en/dp/dp7/57
+dp7-58	58	Drifloon	en/dp/dp7/58
+dp7-59	59	Duskull	en/dp/dp7/59
+dp7-6	6	Magnezone	en/dp/dp7/6
+dp7-60	60	Duskull	en/dp/dp7/60
+dp7-61	61	Finneon	en/dp/dp7/61
+dp7-62	62	Gastly	en/dp/dp7/62
+dp7-63	63	Larvitar	en/dp/dp7/63
+dp7-64	64	Machop	en/dp/dp7/64
+dp7-65	65	Magikarp	en/dp/dp7/65
+dp7-66	66	Magnemite	en/dp/dp7/66
+dp7-67	67	Magnemite	en/dp/dp7/67
+dp7-68	68	Misdreavus	en/dp/dp7/68
+dp7-69	69	Onix	en/dp/dp7/69
+dp7-7	7	Mismagius	en/dp/dp7/7
+dp7-70	70	Pikachu	en/dp/dp7/70
+dp7-71	71	Ponyta	en/dp/dp7/71
+dp7-72	72	Roselia	en/dp/dp7/72
+dp7-73	73	Skorupi	en/dp/dp7/73
+dp7-74	74	Snover	en/dp/dp7/74
+dp7-75	75	Starly	en/dp/dp7/75
+dp7-76	76	Stunky	en/dp/dp7/76
+dp7-77	77	Swinub	en/dp/dp7/77
+dp7-78	78	Tangela	en/dp/dp7/78
+dp7-79	79	Treecko	en/dp/dp7/79
+dp7-8	8	Raichu	en/dp/dp7/8
+dp7-80	80	Voltorb	en/dp/dp7/80
+dp7-81	81	Voltorb	en/dp/dp7/81
+dp7-82	82	Conductive Quarry	en/dp/dp7/82
+dp7-83	83	Energy Link	en/dp/dp7/83
+dp7-84	84	Energy Switch	en/dp/dp7/84
+dp7-85	85	Great Ball	en/dp/dp7/85
+dp7-86	86	Luxury Ball	en/dp/dp7/86
+dp7-87	87	Marley's Request	en/dp/dp7/87
+dp7-88	88	Poké Blower +	en/dp/dp7/88
+dp7-89	89	Poké Drawer +	en/dp/dp7/89
+dp7-9	9	Regigigas	en/dp/dp7/9
+dp7-90	90	Poké Healer +	en/dp/dp7/90
+dp7-91	91	Premier Ball	en/dp/dp7/91
+dp7-92	92	Potion	en/dp/dp7/92
+dp7-93	93	Switch	en/dp/dp7/93
+dp7-94	94	Cyclone Energy	en/dp/dp7/94
+dp7-95	95	Warp Energy	en/dp/dp7/95
+dp7-96	96	Dusknoir	en/dp/dp7/96
+dp7-97	97	Heatran	en/dp/dp7/97
+dp7-98	98	Machamp	en/dp/dp7/98
+dp7-99	99	Raichu	en/dp/dp7/99
+dp7-SH1	SH1	Drifloon	en/dp/dp7/SH1
+dp7-SH2	SH2	Duskull	en/dp/dp7/SH2
+dp7-SH3	SH3	Voltorb	en/dp/dp7/SH3
+dpp-DP01	DP01	Turtwig	en/dp/dpp/DP01
+dpp-DP02	DP02	Chimchar	en/dp/dpp/DP02
+dpp-DP03	DP03	Piplup	en/dp/dpp/DP03
+dpp-DP04	DP04	Pachirisu	en/dp/dpp/DP04
+dpp-DP05	DP05	Tropical Wind	en/dp/dpp/DP05
+dpp-DP06	DP06	Buneary	en/dp/dpp/DP06
+dpp-DP07	DP07	Cranidos	en/dp/dpp/DP07
+dpp-DP08	DP08	Shieldon	en/dp/dpp/DP08
+dpp-DP09	DP09	Torterra	en/dp/dpp/DP09
+dpp-DP10	DP10	Infernape	en/dp/dpp/DP10
+dpp-DP11	DP11	Empoleon	en/dp/dpp/DP11
+dpp-DP12	DP12	Lucario	en/dp/dpp/DP12
+dpp-DP13	DP13	Buizel	en/dp/dpp/DP13
+dpp-DP14	DP14	Chatot	en/dp/dpp/DP14
+dpp-DP15	DP15	Shinx	en/dp/dpp/DP15
+dpp-DP16	DP16	Pikachu	en/dp/dpp/DP16
+dpp-DP17	DP17	Dialga	en/dp/dpp/DP17
+dpp-DP18	DP18	Palkia	en/dp/dpp/DP18
+dpp-DP19	DP19	Darkrai	en/dp/dpp/DP19
+dpp-DP20	DP20	Magmortar	en/dp/dpp/DP20
+dpp-DP21	DP21	Raichu	en/dp/dpp/DP21
+dpp-DP22	DP22	Mime Jr.	en/dp/dpp/DP22
+dpp-DP23	DP23	Glameow	en/dp/dpp/DP23
+dpp-DP24	DP24	Darkrai	en/dp/dpp/DP24
+dpp-DP25	DP25	Tropical Wind	en/dp/dpp/DP25
+dpp-DP26	DP26	Dialga	en/dp/dpp/DP26
+dpp-DP27	DP27	Palkia	en/dp/dpp/DP27
+dpp-DP28	DP28	Mewtwo	en/dp/dpp/DP28
+dpp-DP29	DP29	Rhyperior	en/dp/dpp/DP29
+dpp-DP30	DP30	Regigigas	en/dp/dpp/DP30
+dpp-DP31	DP31	Heatran	en/dp/dpp/DP31
+dpp-DP32	DP32	Magnezone	en/dp/dpp/DP32
+dpp-DP33	DP33	Dusknoir	en/dp/dpp/DP33
+dpp-DP34	DP34	Drifblim	en/dp/dpp/DP34
+dpp-DP35	DP35	Porygon-Z	en/dp/dpp/DP35
+dpp-DP36	DP36	Gliscor	en/dp/dpp/DP36
+dpp-DP37	DP37	Dialga	en/dp/dpp/DP37
+dpp-DP38	DP38	Giratina	en/dp/dpp/DP38
+dpp-DP39	DP39	Shaymin	en/dp/dpp/DP39
+dpp-DP40	DP40	Regigigas	en/dp/dpp/DP40
+dpp-DP41	DP41	Toxicroak G	en/dp/dpp/DP41
+dpp-DP42	DP42	Carnivine G	en/dp/dpp/DP42
+dpp-DP43	DP43	Probopass G	en/dp/dpp/DP43
+dpp-DP44	DP44	Magnezone	en/dp/dpp/DP44
+dpp-DP45	DP45	Charizard G	en/dp/dpp/DP45
+dpp-DP46	DP46	Garchomp C	en/dp/dpp/DP46
+dpp-DP47	DP47	Rayquaza C	en/dp/dpp/DP47
+dpp-DP48	DP48	Tropical Wind	en/dp/dpp/DP48
+dpp-DP49	DP49	Dialga	en/dp/dpp/DP49
+dpp-DP50	DP50	Arceus	en/dp/dpp/DP50
+dpp-DP51	DP51	Cresselia	en/dp/dpp/DP51
+dpp-DP52	DP52	Darkrai	en/dp/dpp/DP52
+dpp-DP53	DP53	Arceus	en/dp/dpp/DP53
+dpp-DP54	DP54	Beginning Door	en/dp/dpp/DP54
+dpp-DP55	DP55	Ultimate Zone	en/dp/dpp/DP55
+dpp-DP56	DP56	Arceus	en/dp/dpp/DP56
 dv1-1	1	Dratini	en/bw/dv1/1
 dv1-10	10	Latios	en/bw/dv1/10
 dv1-11	11	Rayquaza	en/bw/dv1/11
@@ -2347,6 +3404,539 @@ dv1-6	6	Bagon	en/bw/dv1/6
 dv1-7	7	Shelgon	en/bw/dv1/7
 dv1-8	8	Salamence	en/bw/dv1/8
 dv1-9	9	Latias	en/bw/dv1/9
+ecard1-1	1	Alakazam	en/ecard/ecard1/1
+ecard1-10	10	Dugtrio	en/ecard/ecard1/10
+ecard1-100	100	Chikorita	en/ecard/ecard1/100
+ecard1-101	101	Clefairy	en/ecard/ecard1/101
+ecard1-102	102	Corsola	en/ecard/ecard1/102
+ecard1-103	103	Cubone	en/ecard/ecard1/103
+ecard1-104	104	Cyndaquil	en/ecard/ecard1/104
+ecard1-105	105	Cyndaquil	en/ecard/ecard1/105
+ecard1-106	106	Diglett	en/ecard/ecard1/106
+ecard1-107	107	Dratini	en/ecard/ecard1/107
+ecard1-108	108	Ekans	en/ecard/ecard1/108
+ecard1-109	109	Gastly	en/ecard/ecard1/109
+ecard1-11	11	Fearow	en/ecard/ecard1/11
+ecard1-110	110	Geodude	en/ecard/ecard1/110
+ecard1-111	111	Goldeen	en/ecard/ecard1/111
+ecard1-112	112	Hoppip	en/ecard/ecard1/112
+ecard1-113	113	Houndour	en/ecard/ecard1/113
+ecard1-114	114	Koffing	en/ecard/ecard1/114
+ecard1-115	115	Krabby	en/ecard/ecard1/115
+ecard1-116	116	Larvitar	en/ecard/ecard1/116
+ecard1-117	117	Machop	en/ecard/ecard1/117
+ecard1-118	118	Magikarp	en/ecard/ecard1/118
+ecard1-119	119	Mareep	en/ecard/ecard1/119
+ecard1-12	12	Feraligatr	en/ecard/ecard1/12
+ecard1-120	120	Marill	en/ecard/ecard1/120
+ecard1-121	121	Meowth	en/ecard/ecard1/121
+ecard1-122	122	Oddish	en/ecard/ecard1/122
+ecard1-123	123	Pidgey	en/ecard/ecard1/123
+ecard1-124	124	Pikachu	en/ecard/ecard1/124
+ecard1-125	125	Poliwag	en/ecard/ecard1/125
+ecard1-126	126	Ponyta	en/ecard/ecard1/126
+ecard1-127	127	Qwilfish	en/ecard/ecard1/127
+ecard1-128	128	Rattata	en/ecard/ecard1/128
+ecard1-129	129	Shellder	en/ecard/ecard1/129
+ecard1-13	13	Gengar	en/ecard/ecard1/13
+ecard1-130	130	Spearow	en/ecard/ecard1/130
+ecard1-131	131	Squirtle	en/ecard/ecard1/131
+ecard1-132	132	Squirtle	en/ecard/ecard1/132
+ecard1-133	133	Tauros	en/ecard/ecard1/133
+ecard1-134	134	Totodile	en/ecard/ecard1/134
+ecard1-135	135	Totodile	en/ecard/ecard1/135
+ecard1-136	136	Vulpix	en/ecard/ecard1/136
+ecard1-137	137	Bill's Maintenance	en/ecard/ecard1/137
+ecard1-138	138	Copycat	en/ecard/ecard1/138
+ecard1-139	139	Dual Ball	en/ecard/ecard1/139
+ecard1-14	14	Golem	en/ecard/ecard1/14
+ecard1-140	140	Energy Removal 2	en/ecard/ecard1/140
+ecard1-141	141	Energy Restore	en/ecard/ecard1/141
+ecard1-142	142	Mary's Impulse	en/ecard/ecard1/142
+ecard1-143	143	Master Ball	en/ecard/ecard1/143
+ecard1-144	144	Multi Technical Machine 01	en/ecard/ecard1/144
+ecard1-145	145	Pokémon Nurse	en/ecard/ecard1/145
+ecard1-146	146	Pokémon Reversal	en/ecard/ecard1/146
+ecard1-147	147	Power Charge	en/ecard/ecard1/147
+ecard1-148	148	Professor Elm's Training Method	en/ecard/ecard1/148
+ecard1-149	149	Professor Oak's Research	en/ecard/ecard1/149
+ecard1-15	15	Kingler	en/ecard/ecard1/15
+ecard1-150	150	Strength Charm	en/ecard/ecard1/150
+ecard1-151	151	Super Scoop Up	en/ecard/ecard1/151
+ecard1-152	152	Warp Point	en/ecard/ecard1/152
+ecard1-153	153	Energy Search	en/ecard/ecard1/153
+ecard1-154	154	Full Heal	en/ecard/ecard1/154
+ecard1-155	155	Moo-Moo Milk	en/ecard/ecard1/155
+ecard1-156	156	Potion	en/ecard/ecard1/156
+ecard1-157	157	Switch	en/ecard/ecard1/157
+ecard1-158	158	Darkness Energy	en/ecard/ecard1/158
+ecard1-159	159	Metal Energy	en/ecard/ecard1/159
+ecard1-16	16	Machamp	en/ecard/ecard1/16
+ecard1-160	160	Fighting Energy	en/ecard/ecard1/160
+ecard1-161	161	Fire Energy	en/ecard/ecard1/161
+ecard1-162	162	Grass Energy	en/ecard/ecard1/162
+ecard1-163	163	Lightning Energy	en/ecard/ecard1/163
+ecard1-164	164	Psychic Energy	en/ecard/ecard1/164
+ecard1-165	165	Water Energy	en/ecard/ecard1/165
+ecard1-17	17	Magby	en/ecard/ecard1/17
+ecard1-18	18	Meganium	en/ecard/ecard1/18
+ecard1-19	19	Mew	en/ecard/ecard1/19
+ecard1-2	2	Ampharos	en/ecard/ecard1/2
+ecard1-20	20	Mewtwo	en/ecard/ecard1/20
+ecard1-21	21	Ninetales	en/ecard/ecard1/21
+ecard1-22	22	Pichu	en/ecard/ecard1/22
+ecard1-23	23	Pidgeot	en/ecard/ecard1/23
+ecard1-24	24	Poliwrath	en/ecard/ecard1/24
+ecard1-25	25	Raichu	en/ecard/ecard1/25
+ecard1-26	26	Rapidash	en/ecard/ecard1/26
+ecard1-27	27	Skarmory	en/ecard/ecard1/27
+ecard1-28	28	Typhlosion	en/ecard/ecard1/28
+ecard1-29	29	Tyranitar	en/ecard/ecard1/29
+ecard1-3	3	Arbok	en/ecard/ecard1/3
+ecard1-30	30	Venusaur	en/ecard/ecard1/30
+ecard1-31	31	Vileplume	en/ecard/ecard1/31
+ecard1-32	32	Weezing	en/ecard/ecard1/32
+ecard1-33	33	Alakazam	en/ecard/ecard1/33
+ecard1-34	34	Ampharos	en/ecard/ecard1/34
+ecard1-35	35	Arbok	en/ecard/ecard1/35
+ecard1-36	36	Blastoise	en/ecard/ecard1/36
+ecard1-37	37	Blastoise	en/ecard/ecard1/37
+ecard1-38	38	Butterfree	en/ecard/ecard1/38
+ecard1-39	39	Charizard	en/ecard/ecard1/39
+ecard1-4	4	Blastoise	en/ecard/ecard1/4
+ecard1-40	40	Charizard	en/ecard/ecard1/40
+ecard1-41	41	Clefable	en/ecard/ecard1/41
+ecard1-42	42	Cloyster	en/ecard/ecard1/42
+ecard1-43	43	Dragonite	en/ecard/ecard1/43
+ecard1-44	44	Dugtrio	en/ecard/ecard1/44
+ecard1-45	45	Fearow	en/ecard/ecard1/45
+ecard1-46	46	Feraligatr	en/ecard/ecard1/46
+ecard1-47	47	Feraligatr	en/ecard/ecard1/47
+ecard1-48	48	Gengar	en/ecard/ecard1/48
+ecard1-49	49	Golem	en/ecard/ecard1/49
+ecard1-5	5	Butterfree	en/ecard/ecard1/5
+ecard1-50	50	Kingler	en/ecard/ecard1/50
+ecard1-51	51	Machamp	en/ecard/ecard1/51
+ecard1-52	52	Magby	en/ecard/ecard1/52
+ecard1-53	53	Meganium	en/ecard/ecard1/53
+ecard1-54	54	Meganium	en/ecard/ecard1/54
+ecard1-55	55	Mew	en/ecard/ecard1/55
+ecard1-56	56	Mewtwo	en/ecard/ecard1/56
+ecard1-57	57	Ninetales	en/ecard/ecard1/57
+ecard1-58	58	Pichu	en/ecard/ecard1/58
+ecard1-59	59	Pidgeot	en/ecard/ecard1/59
+ecard1-6	6	Charizard	en/ecard/ecard1/6
+ecard1-60	60	Poliwrath	en/ecard/ecard1/60
+ecard1-61	61	Raichu	en/ecard/ecard1/61
+ecard1-62	62	Rapidash	en/ecard/ecard1/62
+ecard1-63	63	Skarmory	en/ecard/ecard1/63
+ecard1-64	64	Typhlosion	en/ecard/ecard1/64
+ecard1-65	65	Typhlosion	en/ecard/ecard1/65
+ecard1-66	66	Tyranitar	en/ecard/ecard1/66
+ecard1-67	67	Venusaur	en/ecard/ecard1/67
+ecard1-68	68	Venusaur	en/ecard/ecard1/68
+ecard1-69	69	Vileplume	en/ecard/ecard1/69
+ecard1-7	7	Clefable	en/ecard/ecard1/7
+ecard1-70	70	Weezing	en/ecard/ecard1/70
+ecard1-71	71	Bayleef	en/ecard/ecard1/71
+ecard1-72	72	Chansey	en/ecard/ecard1/72
+ecard1-73	73	Charmeleon	en/ecard/ecard1/73
+ecard1-74	74	Croconaw	en/ecard/ecard1/74
+ecard1-75	75	Dragonair	en/ecard/ecard1/75
+ecard1-76	76	Electabuzz	en/ecard/ecard1/76
+ecard1-77	77	Flaaffy	en/ecard/ecard1/77
+ecard1-78	78	Gloom	en/ecard/ecard1/78
+ecard1-79	79	Graveler	en/ecard/ecard1/79
+ecard1-8	8	Cloyster	en/ecard/ecard1/8
+ecard1-80	80	Haunter	en/ecard/ecard1/80
+ecard1-81	81	Hitmonlee	en/ecard/ecard1/81
+ecard1-82	82	Ivysaur	en/ecard/ecard1/82
+ecard1-83	83	Jynx	en/ecard/ecard1/83
+ecard1-84	84	Kadabra	en/ecard/ecard1/84
+ecard1-85	85	Machoke	en/ecard/ecard1/85
+ecard1-86	86	Magmar	en/ecard/ecard1/86
+ecard1-87	87	Metapod	en/ecard/ecard1/87
+ecard1-88	88	Pidgeotto	en/ecard/ecard1/88
+ecard1-89	89	Poliwhirl	en/ecard/ecard1/89
+ecard1-9	9	Dragonite	en/ecard/ecard1/9
+ecard1-90	90	Pupitar	en/ecard/ecard1/90
+ecard1-91	91	Quilava	en/ecard/ecard1/91
+ecard1-92	92	Wartortle	en/ecard/ecard1/92
+ecard1-93	93	Abra	en/ecard/ecard1/93
+ecard1-94	94	Bulbasaur	en/ecard/ecard1/94
+ecard1-95	95	Bulbasaur	en/ecard/ecard1/95
+ecard1-96	96	Caterpie	en/ecard/ecard1/96
+ecard1-97	97	Charmander	en/ecard/ecard1/97
+ecard1-98	98	Charmander	en/ecard/ecard1/98
+ecard1-99	99	Chikorita	en/ecard/ecard1/99
+ecard2-1	1	Ampharos	en/ecard/ecard2/1
+ecard2-10	10	Entei	en/ecard/ecard2/10
+ecard2-100	100	Phanpy	en/ecard/ecard2/100
+ecard2-101	101	Pinsir	en/ecard/ecard2/101
+ecard2-102	102	Ponyta	en/ecard/ecard2/102
+ecard2-103a	103a	Porygon	
+ecard2-103b	103b	Porygon	
+ecard2-104	104	Psyduck	en/ecard/ecard2/104
+ecard2-105	105	Remoraid	en/ecard/ecard2/105
+ecard2-106	106	Scyther	en/ecard/ecard2/106
+ecard2-107	107	Sentret	en/ecard/ecard2/107
+ecard2-108	108	Slowpoke	en/ecard/ecard2/108
+ecard2-109	109	Smeargle	en/ecard/ecard2/109
+ecard2-11	11	Espeon	en/ecard/ecard2/11
+ecard2-110	110	Sneasel	en/ecard/ecard2/110
+ecard2-111	111	Spinarak	en/ecard/ecard2/111
+ecard2-112	112	Tangela	en/ecard/ecard2/112
+ecard2-113	113	Tentacool	en/ecard/ecard2/113
+ecard2-114	114	Togepi	en/ecard/ecard2/114
+ecard2-115	115	Voltorb	en/ecard/ecard2/115
+ecard2-116	116	Vulpix	en/ecard/ecard2/116
+ecard2-117	117	Wooper	en/ecard/ecard2/117
+ecard2-118	118	Apricorn Forest	en/ecard/ecard2/118
+ecard2-119	119	Darkness Cube 01	en/ecard/ecard2/119
+ecard2-12	12	Exeggutor	en/ecard/ecard2/12
+ecard2-120	120	Energy Switch	en/ecard/ecard2/120
+ecard2-121	121	Fighting Cube 01	en/ecard/ecard2/121
+ecard2-122	122	Fire Cube 01	en/ecard/ecard2/122
+ecard2-123	123	Forest Guardian	en/ecard/ecard2/123
+ecard2-124	124	Grass Cube 01	en/ecard/ecard2/124
+ecard2-125	125	Healing Berry	en/ecard/ecard2/125
+ecard2-126	126	Juggler	en/ecard/ecard2/126
+ecard2-127	127	Lightning Cube 01	en/ecard/ecard2/127
+ecard2-128	128	Memory Berry	en/ecard/ecard2/128
+ecard2-129	129	Metal Cube 01	en/ecard/ecard2/129
+ecard2-13	13	Exeggutor	en/ecard/ecard2/13
+ecard2-130	130	Pokémon Fan Club	en/ecard/ecard2/130
+ecard2-131	131	Pokémon Park	en/ecard/ecard2/131
+ecard2-132	132	Psychic Cube 01	en/ecard/ecard2/132
+ecard2-133	133	Seer	en/ecard/ecard2/133
+ecard2-134	134	Super Energy Removal 2	en/ecard/ecard2/134
+ecard2-135	135	Time Shard	en/ecard/ecard2/135
+ecard2-136	136	Town Volunteers	en/ecard/ecard2/136
+ecard2-137	137	Traveling Salesman	en/ecard/ecard2/137
+ecard2-138	138	Undersea Ruins	en/ecard/ecard2/138
+ecard2-139	139	Power Plant	en/ecard/ecard2/139
+ecard2-14	14	Houndoom	en/ecard/ecard2/14
+ecard2-140	140	Water Cube 01	en/ecard/ecard2/140
+ecard2-141	141	Weakness Guard	en/ecard/ecard2/141
+ecard2-142	142	Darkness Energy	en/ecard/ecard2/142
+ecard2-143	143	Metal Energy	en/ecard/ecard2/143
+ecard2-144	144	Rainbow Energy	en/ecard/ecard2/144
+ecard2-145	145	Boost Energy	en/ecard/ecard2/145
+ecard2-146	146	Crystal Energy	en/ecard/ecard2/146
+ecard2-147	147	Warp Energy	en/ecard/ecard2/147
+ecard2-148	148	Kingdra	en/ecard/ecard2/148
+ecard2-149	149	Lugia	en/ecard/ecard2/149
+ecard2-15	15	Houndoom	en/ecard/ecard2/15
+ecard2-150	150	Nidoking	en/ecard/ecard2/150
+ecard2-16	16	Hypno	en/ecard/ecard2/16
+ecard2-17	17	Jumpluff	en/ecard/ecard2/17
+ecard2-18	18	Jynx	en/ecard/ecard2/18
+ecard2-19	19	Kingdra	en/ecard/ecard2/19
+ecard2-2	2	Arcanine	en/ecard/ecard2/2
+ecard2-20	20	Lanturn	en/ecard/ecard2/20
+ecard2-21	21	Lanturn	en/ecard/ecard2/21
+ecard2-22	22	Magneton	en/ecard/ecard2/22
+ecard2-23	23	Muk	en/ecard/ecard2/23
+ecard2-24	24	Nidoking	en/ecard/ecard2/24
+ecard2-25	25	Ninetales	en/ecard/ecard2/25
+ecard2-26	26	Octillery	en/ecard/ecard2/26
+ecard2-27	27	Parasect	en/ecard/ecard2/27
+ecard2-28	28	Porygon2	en/ecard/ecard2/28
+ecard2-29	29	Primeape	en/ecard/ecard2/29
+ecard2-3	3	Ariados	en/ecard/ecard2/3
+ecard2-30	30	Quagsire	en/ecard/ecard2/30
+ecard2-31	31	Rapidash	en/ecard/ecard2/31
+ecard2-32	32	Scizor	en/ecard/ecard2/32
+ecard2-33	33	Slowbro	en/ecard/ecard2/33
+ecard2-34	34	Slowking	en/ecard/ecard2/34
+ecard2-35	35	Steelix	en/ecard/ecard2/35
+ecard2-36	36	Sudowoodo	en/ecard/ecard2/36
+ecard2-37	37	Suicune	en/ecard/ecard2/37
+ecard2-38	38	Tentacruel	en/ecard/ecard2/38
+ecard2-39	39	Togetic	en/ecard/ecard2/39
+ecard2-4	4	Azumarill	en/ecard/ecard2/4
+ecard2-40	40	Tyranitar	en/ecard/ecard2/40
+ecard2-41	41	Umbreon	en/ecard/ecard2/41
+ecard2-42	42	Victreebel	en/ecard/ecard2/42
+ecard2-43	43	Vileplume	en/ecard/ecard2/43
+ecard2-44	44	Zapdos	en/ecard/ecard2/44
+ecard2-45	45	Bellsprout	en/ecard/ecard2/45
+ecard2-46	46	Dodrio	en/ecard/ecard2/46
+ecard2-47	47	Flaaffy	en/ecard/ecard2/47
+ecard2-48	48	Furret	en/ecard/ecard2/48
+ecard2-49	49	Gloom	en/ecard/ecard2/49
+ecard2-5	5	Bellossom	en/ecard/ecard2/5
+ecard2-50a	50a	Golduck	
+ecard2-50b	50b	Golduck	
+ecard2-51	51	Growlithe	en/ecard/ecard2/51
+ecard2-52	52	Magnemite	en/ecard/ecard2/52
+ecard2-53	53	Marill	en/ecard/ecard2/53
+ecard2-54	54	Marowak	en/ecard/ecard2/54
+ecard2-55	55	Nidorino	en/ecard/ecard2/55
+ecard2-56	56	Pupitar	en/ecard/ecard2/56
+ecard2-57	57	Scyther	en/ecard/ecard2/57
+ecard2-58	58	Seadra	en/ecard/ecard2/58
+ecard2-59	59	Seaking	en/ecard/ecard2/59
+ecard2-6	6	Blissey	en/ecard/ecard2/6
+ecard2-60	60	Skiploom	en/ecard/ecard2/60
+ecard2-61	61	Smoochum	en/ecard/ecard2/61
+ecard2-62	62	Spinarak	en/ecard/ecard2/62
+ecard2-63	63	Tyrogue	en/ecard/ecard2/63
+ecard2-64	64	Voltorb	en/ecard/ecard2/64
+ecard2-65	65	Weepinbell	en/ecard/ecard2/65
+ecard2-66	66	Wooper	en/ecard/ecard2/66
+ecard2-67	67	Aipom	en/ecard/ecard2/67
+ecard2-68	68	Bellsprout	en/ecard/ecard2/68
+ecard2-69	69	Chansey	en/ecard/ecard2/69
+ecard2-7	7	Donphan	en/ecard/ecard2/7
+ecard2-70	70	Chinchou	en/ecard/ecard2/70
+ecard2-71	71	Chinchou	en/ecard/ecard2/71
+ecard2-72	72	Cubone	en/ecard/ecard2/72
+ecard2-73	73	Doduo	en/ecard/ecard2/73
+ecard2-74a	74a	Drowzee	
+ecard2-74b	74b	Drowzee	
+ecard2-75	75	Eevee	en/ecard/ecard2/75
+ecard2-76	76	Exeggcute	en/ecard/ecard2/76
+ecard2-77	77	Exeggcute	en/ecard/ecard2/77
+ecard2-78	78	Goldeen	en/ecard/ecard2/78
+ecard2-79	79	Grimer	en/ecard/ecard2/79
+ecard2-8	8	Electrode	en/ecard/ecard2/8
+ecard2-80	80	Growlithe	en/ecard/ecard2/80
+ecard2-81	81	Hitmonchan	en/ecard/ecard2/81
+ecard2-82	82	Hitmontop	en/ecard/ecard2/82
+ecard2-83	83	Hoppip	en/ecard/ecard2/83
+ecard2-84	84	Horsea	en/ecard/ecard2/84
+ecard2-85	85	Horsea	en/ecard/ecard2/85
+ecard2-86	86	Houndour	en/ecard/ecard2/86
+ecard2-87	87	Houndour	en/ecard/ecard2/87
+ecard2-88	88	Kangaskhan	en/ecard/ecard2/88
+ecard2-89	89	Larvitar	en/ecard/ecard2/89
+ecard2-9	9	Elekid	en/ecard/ecard2/9
+ecard2-90	90	Lickitung	en/ecard/ecard2/90
+ecard2-91	91	Magnemite	en/ecard/ecard2/91
+ecard2-92	92	Mankey	en/ecard/ecard2/92
+ecard2-93	93	Mareep	en/ecard/ecard2/93
+ecard2-94	94	Miltank	en/ecard/ecard2/94
+ecard2-95a	95a	Mr. Mime	
+ecard2-95b	95b	Mr. Mime	
+ecard2-96	96	Nidoran ♂	en/ecard/ecard2/96
+ecard2-97	97	Oddish	en/ecard/ecard2/97
+ecard2-98	98	Onix	en/ecard/ecard2/98
+ecard2-99	99	Paras	en/ecard/ecard2/99
+ecard2-H01	H01	Ampharos	
+ecard2-H02	H02	Arcanine	
+ecard2-H03	H03	Ariados	
+ecard2-H04	H04	Azumarill	
+ecard2-H05	H05	Bellossom	
+ecard2-H06	H06	Blissey	
+ecard2-H07	H07	Electrode	
+ecard2-H08	H08	Entei	
+ecard2-H09	H09	Espeon	
+ecard2-H10	H10	Exeggutor	
+ecard2-H11	H11	Houndoom	
+ecard2-H12	H12	Hypno	
+ecard2-H13	H13	Jumpluff	
+ecard2-H14	H14	Kingdra	
+ecard2-H15	H15	Lanturn	
+ecard2-H16	H16	Magneton	
+ecard2-H17	H17	Muk	
+ecard2-H18	H18	Nidoking	
+ecard2-H19	H19	Ninetales	
+ecard2-H20	H20	Octillery	
+ecard2-H21	H21	Scizor	
+ecard2-H22	H22	Slowking	
+ecard2-H23	H23	Steelix	
+ecard2-H24	H24	Sudowoodo	
+ecard2-H25	H25	Suicune	
+ecard2-H26	H26	Tentacruel	
+ecard2-H27	H27	Togetic	
+ecard2-H28	H28	Tyranitar	
+ecard2-H29	H29	Umbreon	
+ecard2-H30	H30	Victreebel	
+ecard2-H31	H31	Vileplume	
+ecard2-H32	H32	Zapdos	
+ecard3-1	1	Aerodactyl	en/ecard/ecard3/1
+ecard3-10	10	Gengar	en/ecard/ecard3/10
+ecard3-100	100	Snorlax	en/ecard/ecard3/100
+ecard3-101	101	Snubbull	en/ecard/ecard3/101
+ecard3-102	102	Stantler	en/ecard/ecard3/102
+ecard3-103	103	Staryu	en/ecard/ecard3/103
+ecard3-104	104	Staryu	en/ecard/ecard3/104
+ecard3-105	105	Sunflora	en/ecard/ecard3/105
+ecard3-106	106	Sunkern	en/ecard/ecard3/106
+ecard3-107	107	Swinub	en/ecard/ecard3/107
+ecard3-108	108	Swinub	en/ecard/ecard3/108
+ecard3-109	109	Teddiursa	en/ecard/ecard3/109
+ecard3-11	11	Gyarados	en/ecard/ecard3/11
+ecard3-110	110	Ursaring	en/ecard/ecard3/110
+ecard3-111	111	Venomoth	en/ecard/ecard3/111
+ecard3-112	112	Venonat	en/ecard/ecard3/112
+ecard3-113	113	Voltorb	en/ecard/ecard3/113
+ecard3-114	114	Weedle	en/ecard/ecard3/114
+ecard3-115	115	Weedle	en/ecard/ecard3/115
+ecard3-116	116	Yanma	en/ecard/ecard3/116
+ecard3-117	117	Zubat	en/ecard/ecard3/117
+ecard3-118	118	Zubat	en/ecard/ecard3/118
+ecard3-119	119	Ancient Ruins	en/ecard/ecard3/119
+ecard3-12	12	Houndoom	en/ecard/ecard3/12
+ecard3-120	120	Relic Hunter	en/ecard/ecard3/120
+ecard3-121	121	Apricorn Maker	en/ecard/ecard3/121
+ecard3-122	122	Crystal Shard	en/ecard/ecard3/122
+ecard3-123	123	Desert Shaman	en/ecard/ecard3/123
+ecard3-124	124	Fast Ball	en/ecard/ecard3/124
+ecard3-125	125	Fisherman	en/ecard/ecard3/125
+ecard3-126	126	Friend Ball	en/ecard/ecard3/126
+ecard3-127	127	Hyper Potion	en/ecard/ecard3/127
+ecard3-128	128	Lure Ball	en/ecard/ecard3/128
+ecard3-129	129	Miracle Sphere α	en/ecard/ecard3/129
+ecard3-13	13	Jolteon	en/ecard/ecard3/13
+ecard3-130	130	Miracle Sphere β	en/ecard/ecard3/130
+ecard3-131	131	Miracle Sphere γ	en/ecard/ecard3/131
+ecard3-132	132	Mirage Stadium	en/ecard/ecard3/132
+ecard3-133	133	Mystery Plate α	en/ecard/ecard3/133
+ecard3-134	134	Mystery Plate β	en/ecard/ecard3/134
+ecard3-135	135	Mystery Plate γ	en/ecard/ecard3/135
+ecard3-136	136	Mystery Plate δ	en/ecard/ecard3/136
+ecard3-137	137	Mystery Zone	en/ecard/ecard3/137
+ecard3-138	138	Oracle	en/ecard/ecard3/138
+ecard3-139	139	Star Piece	en/ecard/ecard3/139
+ecard3-14	14	Kabutops	en/ecard/ecard3/14
+ecard3-140	140	Underground Expedition	en/ecard/ecard3/140
+ecard3-141	141	Underground Lake	en/ecard/ecard3/141
+ecard3-142	142	Bounce Energy	en/ecard/ecard3/142
+ecard3-143	143	Cyclone Energy	en/ecard/ecard3/143
+ecard3-144	144	Retro Energy	en/ecard/ecard3/144
+ecard3-145	145	Celebi	en/ecard/ecard3/145
+ecard3-146	146	Charizard	en/ecard/ecard3/146
+ecard3-147	147	Crobat	en/ecard/ecard3/147
+ecard3-148	148	Golem	en/ecard/ecard3/148
+ecard3-149	149	Ho-oh	en/ecard/ecard3/149
+ecard3-15	15	Ledian	en/ecard/ecard3/15
+ecard3-150	150	Kabutops	en/ecard/ecard3/150
+ecard3-16	16	Machamp	en/ecard/ecard3/16
+ecard3-17	17	Magcargo	en/ecard/ecard3/17
+ecard3-18	18	Magcargo	en/ecard/ecard3/18
+ecard3-19	19	Magneton	en/ecard/ecard3/19
+ecard3-2	2	Alakazam	en/ecard/ecard3/2
+ecard3-20	20	Magneton	en/ecard/ecard3/20
+ecard3-21	21	Moltres	en/ecard/ecard3/21
+ecard3-22	22	Nidoqueen	en/ecard/ecard3/22
+ecard3-23	23	Omastar	en/ecard/ecard3/23
+ecard3-24	24	Piloswine	en/ecard/ecard3/24
+ecard3-25	25	Politoed	en/ecard/ecard3/25
+ecard3-26	26	Poliwrath	en/ecard/ecard3/26
+ecard3-27	27	Raichu	en/ecard/ecard3/27
+ecard3-28	28	Raikou	en/ecard/ecard3/28
+ecard3-29	29	Rhydon	en/ecard/ecard3/29
+ecard3-3	3	Arcanine	en/ecard/ecard3/3
+ecard3-30	30	Starmie	en/ecard/ecard3/30
+ecard3-31	31	Steelix	en/ecard/ecard3/31
+ecard3-32	32	Umbreon	en/ecard/ecard3/32
+ecard3-33	33	Vaporeon	en/ecard/ecard3/33
+ecard3-34	34	Wigglytuff	en/ecard/ecard3/34
+ecard3-35	35	Xatu	en/ecard/ecard3/35
+ecard3-36	36	Electrode	en/ecard/ecard3/36
+ecard3-37	37	Kabuto	en/ecard/ecard3/37
+ecard3-38	38	Machoke	en/ecard/ecard3/38
+ecard3-39	39	Misdreavus	en/ecard/ecard3/39
+ecard3-4	4	Articuno	en/ecard/ecard3/4
+ecard3-40	40	Noctowl	en/ecard/ecard3/40
+ecard3-41	41	Omanyte	en/ecard/ecard3/41
+ecard3-42	42	Persian	en/ecard/ecard3/42
+ecard3-43	43	Piloswine	en/ecard/ecard3/43
+ecard3-44	44	Starmie	en/ecard/ecard3/44
+ecard3-45	45	Wobbuffet	en/ecard/ecard3/45
+ecard3-46	46	Abra	en/ecard/ecard3/46
+ecard3-47	47	Buried Fossil	en/ecard/ecard3/47
+ecard3-48	48	Cleffa	en/ecard/ecard3/48
+ecard3-49	49	Delibird	en/ecard/ecard3/49
+ecard3-5	5	Beedrill	en/ecard/ecard3/5
+ecard3-50	50	Diglett	en/ecard/ecard3/50
+ecard3-51	51	Ditto	en/ecard/ecard3/51
+ecard3-52	52	Dugtrio	en/ecard/ecard3/52
+ecard3-53	53	Dunsparce	en/ecard/ecard3/53
+ecard3-54	54	Eevee	en/ecard/ecard3/54
+ecard3-55	55	Farfetch'd	en/ecard/ecard3/55
+ecard3-56	56	Forretress	en/ecard/ecard3/56
+ecard3-57	57	Gastly	en/ecard/ecard3/57
+ecard3-58	58	Girafarig	en/ecard/ecard3/58
+ecard3-59	59	Gligar	en/ecard/ecard3/59
+ecard3-6	6	Crobat	en/ecard/ecard3/6
+ecard3-60	60	Golbat	en/ecard/ecard3/60
+ecard3-61	61	Granbull	en/ecard/ecard3/61
+ecard3-62	62	Growlithe	en/ecard/ecard3/62
+ecard3-63	63	Haunter	en/ecard/ecard3/63
+ecard3-64	64	Heracross	en/ecard/ecard3/64
+ecard3-65	65	Hoothoot	en/ecard/ecard3/65
+ecard3-66	66	Houndour	en/ecard/ecard3/66
+ecard3-67	67	Igglybuff	en/ecard/ecard3/67
+ecard3-68	68	Jigglypuff	en/ecard/ecard3/68
+ecard3-69	69	Kadabra	en/ecard/ecard3/69
+ecard3-7	7	Dewgong	en/ecard/ecard3/7
+ecard3-70	70	Kakuna	en/ecard/ecard3/70
+ecard3-71	71	Lapras	en/ecard/ecard3/71
+ecard3-72	72	Ledyba	en/ecard/ecard3/72
+ecard3-73	73	Ledyba	en/ecard/ecard3/73
+ecard3-74	74	Machop	en/ecard/ecard3/74
+ecard3-75	75	Magikarp	en/ecard/ecard3/75
+ecard3-76	76	Magnemite	en/ecard/ecard3/76
+ecard3-77	77	Mantine	en/ecard/ecard3/77
+ecard3-78	78	Meowth	en/ecard/ecard3/78
+ecard3-79	79	Murkrow	en/ecard/ecard3/79
+ecard3-8	8	Flareon	en/ecard/ecard3/8
+ecard3-80	80	Natu	en/ecard/ecard3/80
+ecard3-81	81	Nidoran ♀	en/ecard/ecard3/81
+ecard3-82	82	Nidoran ♀	en/ecard/ecard3/82
+ecard3-83	83	Nidorina	en/ecard/ecard3/83
+ecard3-84	84	Pikachu	en/ecard/ecard3/84
+ecard3-85	85	Pineco	en/ecard/ecard3/85
+ecard3-86	86	Pineco	en/ecard/ecard3/86
+ecard3-87	87	Poliwag	en/ecard/ecard3/87
+ecard3-88	88	Poliwhirl	en/ecard/ecard3/88
+ecard3-89	89	Raticate	en/ecard/ecard3/89
+ecard3-9	9	Forretress	en/ecard/ecard3/9
+ecard3-90	90	Rattata	en/ecard/ecard3/90
+ecard3-91	91	Rhyhorn	en/ecard/ecard3/91
+ecard3-92	92	Sandshrew	en/ecard/ecard3/92
+ecard3-93	93	Sandslash	en/ecard/ecard3/93
+ecard3-94	94	Seel	en/ecard/ecard3/94
+ecard3-95	95	Seel	en/ecard/ecard3/95
+ecard3-96	96	Shuckle	en/ecard/ecard3/96
+ecard3-97	97	Skarmory	en/ecard/ecard3/97
+ecard3-98	98	Slugma	en/ecard/ecard3/98
+ecard3-99	99	Slugma	en/ecard/ecard3/99
+ecard3-H01	H01	Alakazam	
+ecard3-H02	H02	Arcanine	
+ecard3-H03	H03	Articuno	
+ecard3-H04	H04	Beedrill	
+ecard3-H05	H05	Crobat	
+ecard3-H06	H06	Dewgong	
+ecard3-H07	H07	Flareon	
+ecard3-H08	H08	Forretress	
+ecard3-H09	H09	Gengar	
+ecard3-H10	H10	Gyarados	
+ecard3-H11	H11	Houndoom	
+ecard3-H12	H12	Jolteon	
+ecard3-H13	H13	Kabutops	
+ecard3-H14	H14	Ledian	
+ecard3-H15	H15	Machamp	
+ecard3-H16	H16	Magcargo	
+ecard3-H17	H17	Magcargo	
+ecard3-H18	H18	Magneton	
+ecard3-H19	H19	Magneton	
+ecard3-H20	H20	Moltres	
+ecard3-H21	H21	Nidoqueen	
+ecard3-H22	H22	Piloswine	
+ecard3-H23	H23	Politoed	
+ecard3-H24	H24	Poliwrath	
+ecard3-H25	H25	Raichu	
+ecard3-H26	H26	Raikou	
+ecard3-H27	H27	Rhydon	
+ecard3-H28	H28	Starmie	
+ecard3-H29	H29	Steelix	
+ecard3-H30	H30	Umbreon	
+ecard3-H31	H31	Vaporeon	
+ecard3-H32	H32	Xatu	
 ex1-1	1	Aggron	en/ex/ex1/1
 ex1-10	10	Mightyena	en/ex/ex1/10
 ex1-100	100	Magmar ex	en/ex/ex1/100
@@ -2573,6 +4163,1153 @@ ex10-96	96	Darkness Energy	en/ex/ex10/96
 ex10-97	97	Metal Energy	en/ex/ex10/97
 ex10-98	98	Boost Energy	en/ex/ex10/98
 ex10-99	99	Cyclone Energy	en/ex/ex10/99
+ex11-1	1	Beedrill δ	en/ex/ex11/1
+ex11-10	10	Marowak δ	en/ex/ex11/10
+ex11-100	100	Super Scoop Up	en/ex/ex11/100
+ex11-101	101	Potion	en/ex/ex11/101
+ex11-102	102	Switch	en/ex/ex11/102
+ex11-103	103	Darkness Energy	en/ex/ex11/103
+ex11-104	104	Holon Energy FF	en/ex/ex11/104
+ex11-105	105	Holon Energy GL	en/ex/ex11/105
+ex11-106	106	Holon Energy WP	en/ex/ex11/106
+ex11-107	107	Metal Energy	en/ex/ex11/107
+ex11-108	108	Flareon ex	en/ex/ex11/108
+ex11-109	109	Jolteon ex	en/ex/ex11/109
+ex11-11	11	Metagross δ	en/ex/ex11/11
+ex11-110	110	Vaporeon ex	en/ex/ex11/110
+ex11-111	111	Groudon Star	en/ex/ex11/111
+ex11-112	112	Kyogre Star	en/ex/ex11/112
+ex11-113	113	Metagross Star	en/ex/ex11/113
+ex11-114	114	Azumarill	en/ex/ex11/114
+ex11-12	12	Mewtwo δ	en/ex/ex11/12
+ex11-13	13	Rayquaza δ	en/ex/ex11/13
+ex11-14	14	Salamence δ	en/ex/ex11/14
+ex11-15	15	Starmie δ	en/ex/ex11/15
+ex11-16	16	Tyranitar δ	en/ex/ex11/16
+ex11-17	17	Umbreon δ	en/ex/ex11/17
+ex11-18	18	Vaporeon δ	en/ex/ex11/18
+ex11-19	19	Azumarill δ	en/ex/ex11/19
+ex11-2	2	Crobat δ	en/ex/ex11/2
+ex11-20	20	Azurill	en/ex/ex11/20
+ex11-21	21	Holon's Electrode	en/ex/ex11/21
+ex11-22	22	Holon's Magneton	en/ex/ex11/22
+ex11-23	23	Hypno	en/ex/ex11/23
+ex11-24	24	Mightyena δ	en/ex/ex11/24
+ex11-25	25	Porygon2	en/ex/ex11/25
+ex11-26	26	Rain Castform	en/ex/ex11/26
+ex11-27	27	Sandslash δ	en/ex/ex11/27
+ex11-28	28	Slowking	en/ex/ex11/28
+ex11-29	29	Snow-cloud Castform	en/ex/ex11/29
+ex11-3	3	Dragonite δ	en/ex/ex11/3
+ex11-30	30	Starmie δ	en/ex/ex11/30
+ex11-31	31	Sunny Castform	en/ex/ex11/31
+ex11-32	32	Swellow	en/ex/ex11/32
+ex11-33	33	Weezing	en/ex/ex11/33
+ex11-34	34	Castform	en/ex/ex11/34
+ex11-35	35	Ditto	en/ex/ex11/35
+ex11-36	36	Ditto	en/ex/ex11/36
+ex11-37	37	Ditto	en/ex/ex11/37
+ex11-38	38	Ditto	en/ex/ex11/38
+ex11-39	39	Ditto	en/ex/ex11/39
+ex11-4	4	Espeon δ	en/ex/ex11/4
+ex11-40	40	Ditto	en/ex/ex11/40
+ex11-41	41	Dragonair δ	en/ex/ex11/41
+ex11-42	42	Dragonair δ	en/ex/ex11/42
+ex11-43	43	Golbat	en/ex/ex11/43
+ex11-44	44	Hariyama	en/ex/ex11/44
+ex11-45	45	Illumise	en/ex/ex11/45
+ex11-46	46	Kakuna	en/ex/ex11/46
+ex11-47	47	Kirlia	en/ex/ex11/47
+ex11-48	48	Magneton	en/ex/ex11/48
+ex11-49	49	Metang δ	en/ex/ex11/49
+ex11-5	5	Flareon δ	en/ex/ex11/5
+ex11-50	50	Persian	en/ex/ex11/50
+ex11-51	51	Pupitar δ	en/ex/ex11/51
+ex11-52	52	Rapidash	en/ex/ex11/52
+ex11-53	53	Shelgon δ	en/ex/ex11/53
+ex11-54	54	Shelgon δ	en/ex/ex11/54
+ex11-55	55	Skarmory	en/ex/ex11/55
+ex11-56	56	Volbeat	en/ex/ex11/56
+ex11-57	57	Bagon δ	en/ex/ex11/57
+ex11-58	58	Bagon δ	en/ex/ex11/58
+ex11-59	59	Beldum δ	en/ex/ex11/59
+ex11-6	6	Gardevoir δ	en/ex/ex11/6
+ex11-60	60	Cubone	en/ex/ex11/60
+ex11-61	61	Ditto	en/ex/ex11/61
+ex11-62	62	Ditto	en/ex/ex11/62
+ex11-63	63	Ditto	en/ex/ex11/63
+ex11-64	64	Ditto	en/ex/ex11/64
+ex11-65	65	Dratini δ	en/ex/ex11/65
+ex11-66	66	Dratini δ	en/ex/ex11/66
+ex11-67	67	Drowzee	en/ex/ex11/67
+ex11-68	68	Eevee δ	en/ex/ex11/68
+ex11-69	69	Eevee	en/ex/ex11/69
+ex11-7	7	Jolteon δ	en/ex/ex11/7
+ex11-70	70	Holon's Magnemite	en/ex/ex11/70
+ex11-71	71	Holon's Voltorb	en/ex/ex11/71
+ex11-72	72	Koffing	en/ex/ex11/72
+ex11-73	73	Larvitar δ	en/ex/ex11/73
+ex11-74	74	Magnemite	en/ex/ex11/74
+ex11-75	75	Makuhita	en/ex/ex11/75
+ex11-76	76	Marill	en/ex/ex11/76
+ex11-77	77	Meowth	en/ex/ex11/77
+ex11-78	78	Ponyta	en/ex/ex11/78
+ex11-79	79	Poochyena	en/ex/ex11/79
+ex11-8	8	Latias δ	en/ex/ex11/8
+ex11-80	80	Porygon	en/ex/ex11/80
+ex11-81	81	Ralts	en/ex/ex11/81
+ex11-82	82	Sandshrew	en/ex/ex11/82
+ex11-83	83	Slowpoke	en/ex/ex11/83
+ex11-84	84	Staryu	en/ex/ex11/84
+ex11-85	85	Staryu	en/ex/ex11/85
+ex11-86	86	Taillow	en/ex/ex11/86
+ex11-87	87	Weedle	en/ex/ex11/87
+ex11-88	88	Zubat	en/ex/ex11/88
+ex11-89	89	Dual Ball	en/ex/ex11/89
+ex11-9	9	Latios δ	en/ex/ex11/9
+ex11-90	90	Great Ball	en/ex/ex11/90
+ex11-91	91	Holon Farmer	en/ex/ex11/91
+ex11-92	92	Holon Lass	en/ex/ex11/92
+ex11-93	93	Holon Mentor	en/ex/ex11/93
+ex11-94	94	Holon Research Tower	en/ex/ex11/94
+ex11-95	95	Holon Researcher	en/ex/ex11/95
+ex11-96	96	Holon Ruins	en/ex/ex11/96
+ex11-97	97	Holon Scientist	en/ex/ex11/97
+ex11-98	98	Holon Transceiver	en/ex/ex11/98
+ex11-99	99	Master Ball	en/ex/ex11/99
+ex12-1	1	Aerodactyl	en/ex/ex12/1
+ex12-10	10	Mew	en/ex/ex12/10
+ex12-11	11	Muk	en/ex/ex12/11
+ex12-12	12	Shiftry	en/ex/ex12/12
+ex12-13	13	Victreebel	en/ex/ex12/13
+ex12-14	14	Wailord	en/ex/ex12/14
+ex12-15	15	Absol	en/ex/ex12/15
+ex12-16	16	Girafarig	en/ex/ex12/16
+ex12-17	17	Gorebyss	en/ex/ex12/17
+ex12-18	18	Huntail	en/ex/ex12/18
+ex12-19	19	Lanturn	en/ex/ex12/19
+ex12-2	2	Aggron	en/ex/ex12/2
+ex12-20	20	Lunatone	en/ex/ex12/20
+ex12-21	21	Magmar	en/ex/ex12/21
+ex12-22	22	Magneton	en/ex/ex12/22
+ex12-23	23	Omastar	en/ex/ex12/23
+ex12-24	24	Pinsir	en/ex/ex12/24
+ex12-25	25	Solrock	en/ex/ex12/25
+ex12-26	26	Spinda	en/ex/ex12/26
+ex12-27	27	Torkoal	en/ex/ex12/27
+ex12-28	28	Wobbuffet	en/ex/ex12/28
+ex12-29	29	Anorith	en/ex/ex12/29
+ex12-3	3	Cradily	en/ex/ex12/3
+ex12-30	30	Cascoon	en/ex/ex12/30
+ex12-31	31	Dunsparce	en/ex/ex12/31
+ex12-32	32	Electrode	en/ex/ex12/32
+ex12-33	33	Furret	en/ex/ex12/33
+ex12-34	34	Graveler	en/ex/ex12/34
+ex12-35	35	Haunter	en/ex/ex12/35
+ex12-36	36	Kabuto	en/ex/ex12/36
+ex12-37	37	Kecleon	en/ex/ex12/37
+ex12-38	38	Lairon	en/ex/ex12/38
+ex12-39	39	Machoke	en/ex/ex12/39
+ex12-4	4	Delcatty	en/ex/ex12/4
+ex12-40	40	Misdreavus	en/ex/ex12/40
+ex12-41	41	Nuzleaf	en/ex/ex12/41
+ex12-42	42	Roselia	en/ex/ex12/42
+ex12-43	43	Sealeo	en/ex/ex12/43
+ex12-44	44	Tangela	en/ex/ex12/44
+ex12-45	45	Tentacruel	en/ex/ex12/45
+ex12-46	46	Vibrava	en/ex/ex12/46
+ex12-47	47	Weepinbell	en/ex/ex12/47
+ex12-48	48	Aron	en/ex/ex12/48
+ex12-49	49	Bellsprout	en/ex/ex12/49
+ex12-5	5	Gengar	en/ex/ex12/5
+ex12-50	50	Chinchou	en/ex/ex12/50
+ex12-51	51	Clamperl	en/ex/ex12/51
+ex12-52	52	Gastly	en/ex/ex12/52
+ex12-53	53	Geodude	en/ex/ex12/53
+ex12-54	54	Grimer	en/ex/ex12/54
+ex12-55	55	Growlithe	en/ex/ex12/55
+ex12-56	56	Lileep	en/ex/ex12/56
+ex12-57	57	Machop	en/ex/ex12/57
+ex12-58	58	Magby	en/ex/ex12/58
+ex12-59	59	Magnemite	en/ex/ex12/59
+ex12-6	6	Golem	en/ex/ex12/6
+ex12-60	60	Omanyte	en/ex/ex12/60
+ex12-61	61	Seedot	en/ex/ex12/61
+ex12-62	62	Sentret	en/ex/ex12/62
+ex12-63	63	Shuppet	en/ex/ex12/63
+ex12-64	64	Skitty	en/ex/ex12/64
+ex12-65	65	Spheal	en/ex/ex12/65
+ex12-66	66	Tentacool	en/ex/ex12/66
+ex12-67	67	Trapinch	en/ex/ex12/67
+ex12-68	68	Voltorb	en/ex/ex12/68
+ex12-69	69	Wailmer	en/ex/ex12/69
+ex12-7	7	Kabutops	en/ex/ex12/7
+ex12-70	70	Wurmple	en/ex/ex12/70
+ex12-71	71	Wynaut	en/ex/ex12/71
+ex12-72	72	Cursed Stone	en/ex/ex12/72
+ex12-73	73	Fieldworker	en/ex/ex12/73
+ex12-74	74	Full Flame	en/ex/ex12/74
+ex12-75	75	Giant Stump	en/ex/ex12/75
+ex12-76	76	Power Tree	en/ex/ex12/76
+ex12-77	77	Strange Cave	en/ex/ex12/77
+ex12-78	78	Claw Fossil	en/ex/ex12/78
+ex12-79	79	Mysterious Fossil	en/ex/ex12/79
+ex12-8	8	Lapras	en/ex/ex12/8
+ex12-80	80	Root Fossil	en/ex/ex12/80
+ex12-81	81	Rainbow Energy	en/ex/ex12/81
+ex12-82	82	React Energy	en/ex/ex12/82
+ex12-83	83	Arcanine ex	en/ex/ex12/83
+ex12-84	84	Armaldo ex	en/ex/ex12/84
+ex12-85	85	Banette ex	en/ex/ex12/85
+ex12-86	86	Dustox ex	en/ex/ex12/86
+ex12-87	87	Flygon ex	en/ex/ex12/87
+ex12-88	88	Mew ex	en/ex/ex12/88
+ex12-89	89	Walrein ex	en/ex/ex12/89
+ex12-9	9	Machamp	en/ex/ex12/9
+ex12-90	90	Regice ☆	en/ex/ex12/90
+ex12-91	91	Regirock ☆	en/ex/ex12/91
+ex12-92	92	Registeel ☆	en/ex/ex12/92
+ex12-93	93	Pikachu δ	en/ex/ex12/93
+ex13-1	1	Armaldo δ	en/ex/ex13/1
+ex13-10	10	Kingdra δ	en/ex/ex13/10
+ex13-100	100	Mew ex	en/ex/ex13/100
+ex13-101	101	Mightyena ex	en/ex/ex13/101
+ex13-102	102	Gyarados ☆ δ	en/ex/ex13/102
+ex13-103	103	Mewtwo Star	en/ex/ex13/103
+ex13-104	104	Pikachu Star	en/ex/ex13/104
+ex13-105	105	Grass Energy	en/ex/ex13/105
+ex13-106	106	Fire Energy	en/ex/ex13/106
+ex13-107	107	Water Energy	en/ex/ex13/107
+ex13-108	108	Lightning Energy	en/ex/ex13/108
+ex13-109	109	Psychic Energy	en/ex/ex13/109
+ex13-11	11	Latias δ	en/ex/ex13/11
+ex13-110	110	Fighting Energy	en/ex/ex13/110
+ex13-111	111	Mew	en/ex/ex13/111
+ex13-12	12	Latios δ	en/ex/ex13/12
+ex13-13	13	Omastar δ	en/ex/ex13/13
+ex13-14	14	Pidgeot δ	en/ex/ex13/14
+ex13-15	15	Raichu δ	en/ex/ex13/15
+ex13-16	16	Rayquaza δ	en/ex/ex13/16
+ex13-17	17	Vileplume δ	en/ex/ex13/17
+ex13-18	18	Absol	en/ex/ex13/18
+ex13-19	19	Bellossom δ	en/ex/ex13/19
+ex13-2	2	Cradily δ	en/ex/ex13/2
+ex13-20	20	Blaziken	en/ex/ex13/20
+ex13-21	21	Latias δ	en/ex/ex13/21
+ex13-22	22	Latios δ	en/ex/ex13/22
+ex13-23	23	Mawile	en/ex/ex13/23
+ex13-24	24	Mewtwo δ	en/ex/ex13/24
+ex13-25	25	Nosepass	en/ex/ex13/25
+ex13-26	26	Rayquaza δ	en/ex/ex13/26
+ex13-27	27	Regice	en/ex/ex13/27
+ex13-28	28	Regirock	en/ex/ex13/28
+ex13-29	29	Registeel	en/ex/ex13/29
+ex13-3	3	Deoxys δ	en/ex/ex13/3
+ex13-30	30	Relicanth	en/ex/ex13/30
+ex13-31	31	Sableye	en/ex/ex13/31
+ex13-32	32	Seviper	en/ex/ex13/32
+ex13-33	33	Torkoal	en/ex/ex13/33
+ex13-34	34	Zangoose	en/ex/ex13/34
+ex13-35	35	Aerodactyl δ	en/ex/ex13/35
+ex13-36	36	Camerupt	en/ex/ex13/36
+ex13-37	37	Chimecho δ	en/ex/ex13/37
+ex13-38	38	Claydol	en/ex/ex13/38
+ex13-39	39	Combusken	en/ex/ex13/39
+ex13-4	4	Deoxys δ	en/ex/ex13/4
+ex13-40	40	Donphan	en/ex/ex13/40
+ex13-41	41	Exeggutor δ	en/ex/ex13/41
+ex13-42	42	Gloom δ	en/ex/ex13/42
+ex13-43	43	Golduck δ	en/ex/ex13/43
+ex13-44	44	Holon's Castform	en/ex/ex13/44
+ex13-45	45	Lairon	en/ex/ex13/45
+ex13-46	46	Manectric	en/ex/ex13/46
+ex13-47	47	Masquerain	en/ex/ex13/47
+ex13-48	48	Persian δ	en/ex/ex13/48
+ex13-49	49	Pidgeotto δ	en/ex/ex13/49
+ex13-5	5	Deoxys δ	en/ex/ex13/5
+ex13-50	50	Primeape δ	en/ex/ex13/50
+ex13-51	51	Raichu	en/ex/ex13/51
+ex13-52	52	Seadra δ	en/ex/ex13/52
+ex13-53	53	Sharpedo δ	en/ex/ex13/53
+ex13-54	54	Vibrava δ	en/ex/ex13/54
+ex13-55	55	Whiscash	en/ex/ex13/55
+ex13-56	56	Wobbuffet	en/ex/ex13/56
+ex13-57	57	Anorith δ	en/ex/ex13/57
+ex13-58	58	Aron	en/ex/ex13/58
+ex13-59	59	Baltoy	en/ex/ex13/59
+ex13-6	6	Deoxys δ	en/ex/ex13/6
+ex13-60	60	Barboach	en/ex/ex13/60
+ex13-61	61	Carvanha δ	en/ex/ex13/61
+ex13-62	62	Corphish	en/ex/ex13/62
+ex13-63	63	Corphish	en/ex/ex13/63
+ex13-64	64	Electrike	en/ex/ex13/64
+ex13-65	65	Exeggcute δ	en/ex/ex13/65
+ex13-66	66	Horsea δ	en/ex/ex13/66
+ex13-67	67	Kabuto δ	en/ex/ex13/67
+ex13-68	68	Lileep δ	en/ex/ex13/68
+ex13-69	69	Magikarp δ	en/ex/ex13/69
+ex13-7	7	Flygon δ	en/ex/ex13/7
+ex13-70	70	Mankey δ	en/ex/ex13/70
+ex13-71	71	Meowth δ	en/ex/ex13/71
+ex13-72	72	Numel	en/ex/ex13/72
+ex13-73	73	Oddish δ	en/ex/ex13/73
+ex13-74	74	Omanyte δ	en/ex/ex13/74
+ex13-75	75	Phanpy	en/ex/ex13/75
+ex13-76	76	Pichu δ	en/ex/ex13/76
+ex13-77	77	Pidgey δ	en/ex/ex13/77
+ex13-78	78	Pikachu	en/ex/ex13/78
+ex13-79	79	Pikachu δ	en/ex/ex13/79
+ex13-8	8	Gyarados δ	en/ex/ex13/8
+ex13-80	80	Poochyena	en/ex/ex13/80
+ex13-81	81	Psyduck δ	en/ex/ex13/81
+ex13-82	82	Surskit	en/ex/ex13/82
+ex13-83	83	Torchic	en/ex/ex13/83
+ex13-84	84	Trapinch δ	en/ex/ex13/84
+ex13-85	85	Holon Adventurer	en/ex/ex13/85
+ex13-86	86	Holon Fossil	en/ex/ex13/86
+ex13-87	87	Holon Lake	en/ex/ex13/87
+ex13-88	88	Mr. Stone's Project	en/ex/ex13/88
+ex13-89	89	Professor Cozmo's Discovery	en/ex/ex13/89
+ex13-9	9	Kabutops δ	en/ex/ex13/9
+ex13-90	90	Rare Candy	en/ex/ex13/90
+ex13-91	91	Claw Fossil	en/ex/ex13/91
+ex13-92	92	Mysterious Fossil	en/ex/ex13/92
+ex13-93	93	Root Fossil	en/ex/ex13/93
+ex13-94	94	Darkness Energy	en/ex/ex13/94
+ex13-95	95	Metal Energy	en/ex/ex13/95
+ex13-96	96	Multi Energy	en/ex/ex13/96
+ex13-97	97	Dark Metal Energy	en/ex/ex13/97
+ex13-98	98	δ Rainbow Energy	en/ex/ex13/98
+ex13-99	99	Crawdaunt ex	en/ex/ex13/99
+ex14-1	1	Banette	en/ex/ex14/1
+ex14-10	10	Sableye	en/ex/ex14/10
+ex14-100	100	Celebi ☆	en/ex/ex14/100
+ex14-11	11	Swalot	en/ex/ex14/11
+ex14-12	12	Tauros	en/ex/ex14/12
+ex14-13	13	Wigglytuff	en/ex/ex14/13
+ex14-14	14	Blastoise	en/ex/ex14/14
+ex14-15	15	Cacturne δ	en/ex/ex14/15
+ex14-16	16	Combusken	en/ex/ex14/16
+ex14-17	17	Dusclops	en/ex/ex14/17
+ex14-18	18	Fearow δ	en/ex/ex14/18
+ex14-19	19	Grovyle δ	en/ex/ex14/19
+ex14-2	2	Blastoise δ	en/ex/ex14/2
+ex14-20	20	Grumpig	en/ex/ex14/20
+ex14-21	21	Igglybuff	en/ex/ex14/21
+ex14-22	22	Kingler δ	en/ex/ex14/22
+ex14-23	23	Loudred	en/ex/ex14/23
+ex14-24	24	Marshtomp	en/ex/ex14/24
+ex14-25	25	Medicham	en/ex/ex14/25
+ex14-26	26	Pelipper δ	en/ex/ex14/26
+ex14-27	27	Swampert	en/ex/ex14/27
+ex14-28	28	Venusaur	en/ex/ex14/28
+ex14-29	29	Charmeleon	en/ex/ex14/29
+ex14-3	3	Camerupt	en/ex/ex14/3
+ex14-30	30	Charmeleon δ	en/ex/ex14/30
+ex14-31	31	Combusken	en/ex/ex14/31
+ex14-32	32	Grovyle	en/ex/ex14/32
+ex14-33	33	Gulpin	en/ex/ex14/33
+ex14-34	34	Ivysaur	en/ex/ex14/34
+ex14-35	35	Ivysaur	en/ex/ex14/35
+ex14-36	36	Lairon	en/ex/ex14/36
+ex14-37	37	Lombre	en/ex/ex14/37
+ex14-38	38	Marshtomp	en/ex/ex14/38
+ex14-39	39	Nuzleaf	en/ex/ex14/39
+ex14-4	4	Charizard δ	en/ex/ex14/4
+ex14-40	40	Shuppet	en/ex/ex14/40
+ex14-41	41	Skitty	en/ex/ex14/41
+ex14-42	42	Wartortle	en/ex/ex14/42
+ex14-43	43	Wartortle	en/ex/ex14/43
+ex14-44	44	Aron	en/ex/ex14/44
+ex14-45	45	Bulbasaur	en/ex/ex14/45
+ex14-46	46	Bulbasaur	en/ex/ex14/46
+ex14-47	47	Cacnea	en/ex/ex14/47
+ex14-48	48	Charmander	en/ex/ex14/48
+ex14-49	49	Charmander δ	en/ex/ex14/49
+ex14-5	5	Dugtrio	en/ex/ex14/5
+ex14-50	50	Diglett	en/ex/ex14/50
+ex14-51	51	Duskull	en/ex/ex14/51
+ex14-52	52	Electrike	en/ex/ex14/52
+ex14-53	53	Jigglypuff	en/ex/ex14/53
+ex14-54	54	Krabby	en/ex/ex14/54
+ex14-55	55	Lotad	en/ex/ex14/55
+ex14-56	56	Meditite	en/ex/ex14/56
+ex14-57	57	Mudkip	en/ex/ex14/57
+ex14-58	58	Mudkip	en/ex/ex14/58
+ex14-59	59	Numel	en/ex/ex14/59
+ex14-6	6	Ludicolo δ	en/ex/ex14/6
+ex14-60	60	Seedot	en/ex/ex14/60
+ex14-61	61	Spearow	en/ex/ex14/61
+ex14-62	62	Spoink	en/ex/ex14/62
+ex14-63	63	Squirtle	en/ex/ex14/63
+ex14-64	64	Squirtle	en/ex/ex14/64
+ex14-65	65	Torchic	en/ex/ex14/65
+ex14-66	66	Torchic	en/ex/ex14/66
+ex14-67	67	Treecko	en/ex/ex14/67
+ex14-68	68	Treecko δ	en/ex/ex14/68
+ex14-69	69	Whismur	en/ex/ex14/69
+ex14-7	7	Luvdisc	en/ex/ex14/7
+ex14-70	70	Wingull	en/ex/ex14/70
+ex14-71	71	Bill's Maintenance	en/ex/ex14/71
+ex14-72	72	Castaway	en/ex/ex14/72
+ex14-73	73	Celio's Network	en/ex/ex14/73
+ex14-74	74	Cessation Crystal	en/ex/ex14/74
+ex14-75	75	Crystal Beach	en/ex/ex14/75
+ex14-76	76	Crystal Shard	en/ex/ex14/76
+ex14-77	77	Double Full Heal	en/ex/ex14/77
+ex14-78	78	Dual Ball	en/ex/ex14/78
+ex14-79	79	Holon Circle	en/ex/ex14/79
+ex14-8	8	Manectric	en/ex/ex14/8
+ex14-80	80	Memory Berry	en/ex/ex14/80
+ex14-81	81	Mysterious Shard	en/ex/ex14/81
+ex14-82	82	Poké Ball	en/ex/ex14/82
+ex14-83	83	PokéNav	en/ex/ex14/83
+ex14-84	84	Warp Point	en/ex/ex14/84
+ex14-85	85	Windstorm	en/ex/ex14/85
+ex14-86	86	Energy Search	en/ex/ex14/86
+ex14-87	87	Potion	en/ex/ex14/87
+ex14-88	88	Double Rainbow Energy	en/ex/ex14/88
+ex14-89	89	Aggron ex	en/ex/ex14/89
+ex14-9	9	Mawile	en/ex/ex14/9
+ex14-90	90	Blaziken ex	en/ex/ex14/90
+ex14-91	91	Delcatty ex	en/ex/ex14/91
+ex14-92	92	Exploud ex	en/ex/ex14/92
+ex14-93	93	Groudon ex	en/ex/ex14/93
+ex14-94	94	Jirachi ex	en/ex/ex14/94
+ex14-95	95	Kyogre ex	en/ex/ex14/95
+ex14-96	96	Sceptile ex δ	en/ex/ex14/96
+ex14-97	97	Shiftry ex	en/ex/ex14/97
+ex14-98	98	Swampert ex	en/ex/ex14/98
+ex14-99	99	Alakazam ☆	en/ex/ex14/99
+ex15-1	1	Ampharos δ	en/ex/ex15/1
+ex15-10	10	Snorlax δ	en/ex/ex15/10
+ex15-100	100	Charizard ☆ δ	en/ex/ex15/100
+ex15-101	101	Mew ☆ δ	en/ex/ex15/101
+ex15-11	11	Togetic δ	en/ex/ex15/11
+ex15-12	12	Typhlosion δ	en/ex/ex15/12
+ex15-13	13	Arbok δ	en/ex/ex15/13
+ex15-14	14	Cloyster δ	en/ex/ex15/14
+ex15-15	15	Dewgong δ	en/ex/ex15/15
+ex15-16	16	Gligar δ	en/ex/ex15/16
+ex15-17	17	Jynx δ	en/ex/ex15/17
+ex15-18	18	Ledian δ	en/ex/ex15/18
+ex15-19	19	Lickitung δ	en/ex/ex15/19
+ex15-2	2	Feraligatr δ	en/ex/ex15/2
+ex15-20	20	Mantine δ	en/ex/ex15/20
+ex15-21	21	Quagsire δ	en/ex/ex15/21
+ex15-22	22	Seadra δ	en/ex/ex15/22
+ex15-23	23	Tropius δ	en/ex/ex15/23
+ex15-24	24	Vibrava δ	en/ex/ex15/24
+ex15-25	25	Xatu δ	en/ex/ex15/25
+ex15-26	26	Bayleef δ	en/ex/ex15/26
+ex15-27	27	Croconaw δ	en/ex/ex15/27
+ex15-28	28	Dragonair δ	en/ex/ex15/28
+ex15-29	29	Electabuzz δ	en/ex/ex15/29
+ex15-3	3	Heracross δ	en/ex/ex15/3
+ex15-30	30	Flaaffy δ	en/ex/ex15/30
+ex15-31	31	Horsea δ	en/ex/ex15/31
+ex15-32	32	Kirlia	en/ex/ex15/32
+ex15-33	33	Kirlia δ	en/ex/ex15/33
+ex15-34	34	Nidorina δ	en/ex/ex15/34
+ex15-35	35	Nidorino δ	en/ex/ex15/35
+ex15-36	36	Quilava δ	en/ex/ex15/36
+ex15-37	37	Seadra δ	en/ex/ex15/37
+ex15-38	38	Shelgon δ	en/ex/ex15/38
+ex15-39	39	Smeargle δ	en/ex/ex15/39
+ex15-4	4	Meganium δ	en/ex/ex15/4
+ex15-40	40	Swellow δ	en/ex/ex15/40
+ex15-41	41	Togepi δ	en/ex/ex15/41
+ex15-42	42	Vibrava δ	en/ex/ex15/42
+ex15-43	43	Bagon δ	en/ex/ex15/43
+ex15-44	44	Chikorita δ	en/ex/ex15/44
+ex15-45	45	Cyndaquil δ	en/ex/ex15/45
+ex15-46	46	Dratini δ	en/ex/ex15/46
+ex15-47	47	Ekans δ	en/ex/ex15/47
+ex15-48	48	Elekid δ	en/ex/ex15/48
+ex15-49	49	Feebas δ	en/ex/ex15/49
+ex15-5	5	Milotic δ	en/ex/ex15/5
+ex15-50	50	Horsea δ	en/ex/ex15/50
+ex15-51	51	Larvitar	en/ex/ex15/51
+ex15-52	52	Larvitar δ	en/ex/ex15/52
+ex15-53	53	Ledyba δ	en/ex/ex15/53
+ex15-54	54	Mareep δ	en/ex/ex15/54
+ex15-55	55	Natu δ	en/ex/ex15/55
+ex15-56	56	Nidoran♀ δ	en/ex/ex15/56
+ex15-57	57	Nidoran♂ δ	en/ex/ex15/57
+ex15-58	58	Pupitar	en/ex/ex15/58
+ex15-59	59	Pupitar δ	en/ex/ex15/59
+ex15-6	6	Nidoking δ	en/ex/ex15/6
+ex15-60	60	Ralts	en/ex/ex15/60
+ex15-61	61	Ralts δ	en/ex/ex15/61
+ex15-62	62	Seel δ	en/ex/ex15/62
+ex15-63	63	Shellder δ	en/ex/ex15/63
+ex15-64	64	Smoochum δ	en/ex/ex15/64
+ex15-65	65	Swablu δ	en/ex/ex15/65
+ex15-66	66	Taillow δ	en/ex/ex15/66
+ex15-67	67	Totodile δ	en/ex/ex15/67
+ex15-68	68	Trapinch δ	en/ex/ex15/68
+ex15-69	69	Trapinch δ	en/ex/ex15/69
+ex15-7	7	Nidoqueen δ	en/ex/ex15/7
+ex15-70	70	Vulpix δ	en/ex/ex15/70
+ex15-71	71	Wooper δ	en/ex/ex15/71
+ex15-72	72	Buffer Piece	en/ex/ex15/72
+ex15-73	73	Copycat	en/ex/ex15/73
+ex15-74	74	Holon Legacy	en/ex/ex15/74
+ex15-75	75	Holon Mentor	en/ex/ex15/75
+ex15-76	76	Island Hermit	en/ex/ex15/76
+ex15-77	77	Mr. Stone's Project	en/ex/ex15/77
+ex15-78	78	Old Rod	en/ex/ex15/78
+ex15-79	79	Professor Elm's Training Method	en/ex/ex15/79
+ex15-8	8	Ninetales δ	en/ex/ex15/8
+ex15-80	80	Professor Oak's Research	en/ex/ex15/80
+ex15-81	81	Strength Charm	en/ex/ex15/81
+ex15-82	82	TV Reporter	en/ex/ex15/82
+ex15-83	83	Switch	en/ex/ex15/83
+ex15-84	84	Holon Energy FF	en/ex/ex15/84
+ex15-85	85	Holon Energy GL	en/ex/ex15/85
+ex15-86	86	Holon Energy WP	en/ex/ex15/86
+ex15-87	87	Boost Energy	en/ex/ex15/87
+ex15-88	88	δ Rainbow Energy	en/ex/ex15/88
+ex15-89	89	Scramble Energy	en/ex/ex15/89
+ex15-9	9	Pinsir δ	en/ex/ex15/9
+ex15-90	90	Altaria ex δ	en/ex/ex15/90
+ex15-91	91	Dragonite ex δ	en/ex/ex15/91
+ex15-92	92	Flygon ex δ	en/ex/ex15/92
+ex15-93	93	Gardevoir ex δ	en/ex/ex15/93
+ex15-94	94	Kingdra ex δ	en/ex/ex15/94
+ex15-95	95	Latias ex δ	en/ex/ex15/95
+ex15-96	96	Latios ex δ	en/ex/ex15/96
+ex15-97	97	Rayquaza ex δ	en/ex/ex15/97
+ex15-98	98	Salamence ex δ	en/ex/ex15/98
+ex15-99	99	Tyranitar ex δ	en/ex/ex15/99
+ex16-1	1	Aggron	en/ex/ex16/1
+ex16-10	10	Kabutops	en/ex/ex16/10
+ex16-100	100	Flareon ☆	en/ex/ex16/100
+ex16-101	101	Jolteon ☆	en/ex/ex16/101
+ex16-102	102	Vaporeon ☆	en/ex/ex16/102
+ex16-103	103	Grass Energy	en/ex/ex16/103
+ex16-104	104	Fire Energy	en/ex/ex16/104
+ex16-105	105	Water Energy	en/ex/ex16/105
+ex16-106	106	Lightning Energy	en/ex/ex16/106
+ex16-107	107	Psychic Energy	en/ex/ex16/107
+ex16-108	108	Fighting Energy	en/ex/ex16/108
+ex16-11	11	Machamp	en/ex/ex16/11
+ex16-12	12	Raichu	en/ex/ex16/12
+ex16-13	13	Slaking	en/ex/ex16/13
+ex16-14	14	Dusclops	en/ex/ex16/14
+ex16-15	15	Lanturn	en/ex/ex16/15
+ex16-16	16	Magneton	en/ex/ex16/16
+ex16-17	17	Mawile	en/ex/ex16/17
+ex16-18	18	Mightyena	en/ex/ex16/18
+ex16-19	19	Ninetales	en/ex/ex16/19
+ex16-2	2	Altaria	en/ex/ex16/2
+ex16-20	20	Omastar	en/ex/ex16/20
+ex16-21	21	Pichu	en/ex/ex16/21
+ex16-22	22	Sableye	en/ex/ex16/22
+ex16-23	23	Seviper	en/ex/ex16/23
+ex16-24	24	Wobbuffet	en/ex/ex16/24
+ex16-25	25	Zangoose	en/ex/ex16/25
+ex16-26	26	Anorith	en/ex/ex16/26
+ex16-27	27	Cacturne	en/ex/ex16/27
+ex16-28	28	Charmeleon	en/ex/ex16/28
+ex16-29	29	Combusken	en/ex/ex16/29
+ex16-3	3	Armaldo	en/ex/ex16/3
+ex16-30	30	Glalie	en/ex/ex16/30
+ex16-31	31	Kirlia	en/ex/ex16/31
+ex16-32	32	Lairon	en/ex/ex16/32
+ex16-33	33	Machoke	en/ex/ex16/33
+ex16-34	34	Medicham	en/ex/ex16/34
+ex16-35	35	Metang	en/ex/ex16/35
+ex16-36	36	Nuzleaf	en/ex/ex16/36
+ex16-37	37	Sealeo	en/ex/ex16/37
+ex16-38	38	Sharpedo	en/ex/ex16/38
+ex16-39	39	Shelgon	en/ex/ex16/39
+ex16-4	4	Banette	en/ex/ex16/4
+ex16-40	40	Vibrava	en/ex/ex16/40
+ex16-41	41	Vigoroth	en/ex/ex16/41
+ex16-42	42	Aron	en/ex/ex16/42
+ex16-43	43	Bagon	en/ex/ex16/43
+ex16-44	44	Baltoy	en/ex/ex16/44
+ex16-45	45	Beldum	en/ex/ex16/45
+ex16-46	46	Cacnea	en/ex/ex16/46
+ex16-47	47	Carvanha	en/ex/ex16/47
+ex16-48	48	Charmander	en/ex/ex16/48
+ex16-49	49	Chinchou	en/ex/ex16/49
+ex16-5	5	Blaziken	en/ex/ex16/5
+ex16-50	50	Duskull	en/ex/ex16/50
+ex16-51	51	Kabuto	en/ex/ex16/51
+ex16-52	52	Lileep	en/ex/ex16/52
+ex16-53	53	Machop	en/ex/ex16/53
+ex16-54	54	Magnemite	en/ex/ex16/54
+ex16-55	55	Meditite	en/ex/ex16/55
+ex16-56	56	Omanyte	en/ex/ex16/56
+ex16-57	57	Pikachu	en/ex/ex16/57
+ex16-58	58	Poochyena	en/ex/ex16/58
+ex16-59	59	Ralts	en/ex/ex16/59
+ex16-6	6	Charizard	en/ex/ex16/6
+ex16-60	60	Seedot	en/ex/ex16/60
+ex16-61	61	Shuppet	en/ex/ex16/61
+ex16-62	62	Skitty	en/ex/ex16/62
+ex16-63	63	Slakoth	en/ex/ex16/63
+ex16-64	64	Snorunt	en/ex/ex16/64
+ex16-65	65	Spheal	en/ex/ex16/65
+ex16-66	66	Swablu	en/ex/ex16/66
+ex16-67	67	Torchic	en/ex/ex16/67
+ex16-68	68	Trapinch	en/ex/ex16/68
+ex16-69	69	Vulpix	en/ex/ex16/69
+ex16-7	7	Cradily	en/ex/ex16/7
+ex16-70	70	Wynaut	en/ex/ex16/70
+ex16-71	71	Battle Frontier	en/ex/ex16/71
+ex16-72	72	Drake's Stadium	en/ex/ex16/72
+ex16-73	73	Energy Recycle System	en/ex/ex16/73
+ex16-74	74	Energy Removal 2	en/ex/ex16/74
+ex16-75	75	Energy Switch	en/ex/ex16/75
+ex16-76	76	Glacia's Stadium	en/ex/ex16/76
+ex16-77	77	Great Ball	en/ex/ex16/77
+ex16-78	78	Master Ball	en/ex/ex16/78
+ex16-79	79	Phoebe's Stadium	en/ex/ex16/79
+ex16-8	8	Delcatty	en/ex/ex16/8
+ex16-80	80	Professor Birch	en/ex/ex16/80
+ex16-81	81	Scott	en/ex/ex16/81
+ex16-82	82	Sidney's Stadium	en/ex/ex16/82
+ex16-83	83	Steven's Advice	en/ex/ex16/83
+ex16-84	84	Claw Fossil	en/ex/ex16/84
+ex16-85	85	Mysterious Fossil	en/ex/ex16/85
+ex16-86	86	Root Fossil	en/ex/ex16/86
+ex16-87	87	Darkness Energy	en/ex/ex16/87
+ex16-88	88	Metal Energy	en/ex/ex16/88
+ex16-89	89	Multi Energy	en/ex/ex16/89
+ex16-9	9	Gardevoir	en/ex/ex16/9
+ex16-90	90	Cyclone Energy	en/ex/ex16/90
+ex16-91	91	Warp Energy	en/ex/ex16/91
+ex16-92	92	Absol ex	en/ex/ex16/92
+ex16-93	93	Claydol ex	en/ex/ex16/93
+ex16-94	94	Flygon ex	en/ex/ex16/94
+ex16-95	95	Metagross ex	en/ex/ex16/95
+ex16-96	96	Salamence ex	en/ex/ex16/96
+ex16-97	97	Shiftry ex	en/ex/ex16/97
+ex16-98	98	Skarmory ex	en/ex/ex16/98
+ex16-99	99	Walrein ex	en/ex/ex16/99
+ex2-1	1	Armaldo	en/ex/ex2/1
+ex2-10	10	Sableye	en/ex/ex2/10
+ex2-100	100	Wailord ex	en/ex/ex2/100
+ex2-11	11	Seviper	en/ex/ex2/11
+ex2-12	12	Shiftry	en/ex/ex2/12
+ex2-13	13	Solrock	en/ex/ex2/13
+ex2-14	14	Zangoose	en/ex/ex2/14
+ex2-15	15	Arcanine	en/ex/ex2/15
+ex2-16	16	Espeon	en/ex/ex2/16
+ex2-17	17	Golduck	en/ex/ex2/17
+ex2-18	18	Kecleon	en/ex/ex2/18
+ex2-19	19	Omastar	en/ex/ex2/19
+ex2-2	2	Cacturne	en/ex/ex2/2
+ex2-20	20	Pichu	en/ex/ex2/20
+ex2-21	21	Sandslash	en/ex/ex2/21
+ex2-22	22	Shiftry	en/ex/ex2/22
+ex2-23	23	Steelix	en/ex/ex2/23
+ex2-24	24	Umbreon	en/ex/ex2/24
+ex2-25	25	Vaporeon	en/ex/ex2/25
+ex2-26	26	Wobbuffet	en/ex/ex2/26
+ex2-27	27	Anorith	en/ex/ex2/27
+ex2-28	28	Anorith	en/ex/ex2/28
+ex2-29	29	Arbok	en/ex/ex2/29
+ex2-3	3	Cradily	en/ex/ex2/3
+ex2-30	30	Azumarill	en/ex/ex2/30
+ex2-31	31	Azurill	en/ex/ex2/31
+ex2-32	32	Baltoy	en/ex/ex2/32
+ex2-33	33	Breloom	en/ex/ex2/33
+ex2-34	34	Delcatty	en/ex/ex2/34
+ex2-35	35	Electabuzz	en/ex/ex2/35
+ex2-36	36	Elekid	en/ex/ex2/36
+ex2-37	37	Fearow	en/ex/ex2/37
+ex2-38	38	Illumise	en/ex/ex2/38
+ex2-39	39	Kabuto	en/ex/ex2/39
+ex2-4	4	Dusclops	en/ex/ex2/4
+ex2-40	40	Kirlia	en/ex/ex2/40
+ex2-41	41	Lairon	en/ex/ex2/41
+ex2-42	42	Lileep	en/ex/ex2/42
+ex2-43	43	Lileep	en/ex/ex2/43
+ex2-44	44	Linoone	en/ex/ex2/44
+ex2-45	45	Lombre	en/ex/ex2/45
+ex2-46	46	Lombre	en/ex/ex2/46
+ex2-47	47	Murkrow	en/ex/ex2/47
+ex2-48	48	Nuzleaf	en/ex/ex2/48
+ex2-49	49	Nuzleaf	en/ex/ex2/49
+ex2-5	5	Flareon	en/ex/ex2/5
+ex2-50	50	Pelipper	en/ex/ex2/50
+ex2-51	51	Quilava	en/ex/ex2/51
+ex2-52	52	Vigoroth	en/ex/ex2/52
+ex2-53	53	Volbeat	en/ex/ex2/53
+ex2-54	54	Wynaut	en/ex/ex2/54
+ex2-55	55	Xatu	en/ex/ex2/55
+ex2-56	56	Aron	en/ex/ex2/56
+ex2-57	57	Cacnea	en/ex/ex2/57
+ex2-58	58	Cacnea	en/ex/ex2/58
+ex2-59	59	Cyndaquil	en/ex/ex2/59
+ex2-6	6	Jolteon	en/ex/ex2/6
+ex2-60	60	Dunsparce	en/ex/ex2/60
+ex2-61	61	Duskull	en/ex/ex2/61
+ex2-62	62	Duskull	en/ex/ex2/62
+ex2-63	63	Eevee	en/ex/ex2/63
+ex2-64	64	Ekans	en/ex/ex2/64
+ex2-65	65	Growlithe	en/ex/ex2/65
+ex2-66	66	Lotad	en/ex/ex2/66
+ex2-67	67	Lotad	en/ex/ex2/67
+ex2-68	68	Marill	en/ex/ex2/68
+ex2-69	69	Natu	en/ex/ex2/69
+ex2-7	7	Ludicolo	en/ex/ex2/7
+ex2-70	70	Omanyte	en/ex/ex2/70
+ex2-71	71	Onix	en/ex/ex2/71
+ex2-72	72	Pikachu	en/ex/ex2/72
+ex2-73	73	Psyduck	en/ex/ex2/73
+ex2-74	74	Ralts	en/ex/ex2/74
+ex2-75	75	Sandshrew	en/ex/ex2/75
+ex2-76	76	Seedot	en/ex/ex2/76
+ex2-77	77	Seedot	en/ex/ex2/77
+ex2-78	78	Shroomish	en/ex/ex2/78
+ex2-79	79	Skitty	en/ex/ex2/79
+ex2-8	8	Lunatone	en/ex/ex2/8
+ex2-80	80	Slakoth	en/ex/ex2/80
+ex2-81	81	Spearow	en/ex/ex2/81
+ex2-82	82	Trapinch	en/ex/ex2/82
+ex2-83	83	Wailmer	en/ex/ex2/83
+ex2-84	84	Wingull	en/ex/ex2/84
+ex2-85	85	Zigzagoon	en/ex/ex2/85
+ex2-86	86	Double Full Heal	en/ex/ex2/86
+ex2-87	87	Lanette's Net Search	en/ex/ex2/87
+ex2-88	88	Rare Candy	en/ex/ex2/88
+ex2-89	89	Wally's Training	en/ex/ex2/89
+ex2-9	9	Mawile	en/ex/ex2/9
+ex2-90	90	Claw Fossil	en/ex/ex2/90
+ex2-91	91	Mysterious Fossil	en/ex/ex2/91
+ex2-92	92	Root Fossil	en/ex/ex2/92
+ex2-93	93	Multi Energy	en/ex/ex2/93
+ex2-94	94	Aerodactyl ex	en/ex/ex2/94
+ex2-95	95	Aggron ex	en/ex/ex2/95
+ex2-96	96	Gardevoir ex	en/ex/ex2/96
+ex2-97	97	Kabutops ex	en/ex/ex2/97
+ex2-98	98	Raichu ex	en/ex/ex2/98
+ex2-99	99	Typhlosion ex	en/ex/ex2/99
+ex3-1	1	Absol	en/ex/ex3/1
+ex3-10	10	Salamence	en/ex/ex3/10
+ex3-100	100	Charizard	en/ex/ex3/100
+ex3-11	11	Shedinja	en/ex/ex3/11
+ex3-12	12	Torkoal	en/ex/ex3/12
+ex3-13	13	Crawdaunt	en/ex/ex3/13
+ex3-14	14	Dragonair	en/ex/ex3/14
+ex3-15	15	Flygon	en/ex/ex3/15
+ex3-16	16	Girafarig	en/ex/ex3/16
+ex3-17	17	Magneton	en/ex/ex3/17
+ex3-18	18	Ninjask	en/ex/ex3/18
+ex3-19	19	Salamence	en/ex/ex3/19
+ex3-2	2	Altaria	en/ex/ex3/2
+ex3-20	20	Shelgon	en/ex/ex3/20
+ex3-21	21	Skarmory	en/ex/ex3/21
+ex3-22	22	Vibrava	en/ex/ex3/22
+ex3-23	23	Bagon	en/ex/ex3/23
+ex3-24	24	Camerupt	en/ex/ex3/24
+ex3-25	25	Combusken	en/ex/ex3/25
+ex3-26	26	Dratini	en/ex/ex3/26
+ex3-27	27	Flaaffy	en/ex/ex3/27
+ex3-28	28	Forretress	en/ex/ex3/28
+ex3-29	29	Graveler	en/ex/ex3/29
+ex3-3	3	Crawdaunt	en/ex/ex3/3
+ex3-30	30	Graveler	en/ex/ex3/30
+ex3-31	31	Grovyle	en/ex/ex3/31
+ex3-32	32	Gyarados	en/ex/ex3/32
+ex3-33	33	Horsea	en/ex/ex3/33
+ex3-34	34	Houndoom	en/ex/ex3/34
+ex3-35	35	Magneton	en/ex/ex3/35
+ex3-36	36	Marshtomp	en/ex/ex3/36
+ex3-37	37	Meditite	en/ex/ex3/37
+ex3-38	38	Ninjask	en/ex/ex3/38
+ex3-39	39	Seadra	en/ex/ex3/39
+ex3-4	4	Flygon	en/ex/ex3/4
+ex3-40	40	Seadra	en/ex/ex3/40
+ex3-41	41	Shelgon	en/ex/ex3/41
+ex3-42	42	Shelgon	en/ex/ex3/42
+ex3-43	43	Shuppet	en/ex/ex3/43
+ex3-44	44	Snorunt	en/ex/ex3/44
+ex3-45	45	Swellow	en/ex/ex3/45
+ex3-46	46	Vibrava	en/ex/ex3/46
+ex3-47	47	Vibrava	en/ex/ex3/47
+ex3-48	48	Whiscash	en/ex/ex3/48
+ex3-49	49	Bagon	en/ex/ex3/49
+ex3-5	5	Golem	en/ex/ex3/5
+ex3-50	50	Bagon	en/ex/ex3/50
+ex3-51	51	Barboach	en/ex/ex3/51
+ex3-52	52	Corphish	en/ex/ex3/52
+ex3-53	53	Corphish	en/ex/ex3/53
+ex3-54	54	Corphish	en/ex/ex3/54
+ex3-55	55	Geodude	en/ex/ex3/55
+ex3-56	56	Geodude	en/ex/ex3/56
+ex3-57	57	Grimer	en/ex/ex3/57
+ex3-58	58	Horsea	en/ex/ex3/58
+ex3-59	59	Houndour	en/ex/ex3/59
+ex3-6	6	Grumpig	en/ex/ex3/6
+ex3-60	60	Magikarp	en/ex/ex3/60
+ex3-61	61	Magnemite	en/ex/ex3/61
+ex3-62	62	Magnemite	en/ex/ex3/62
+ex3-63	63	Magnemite	en/ex/ex3/63
+ex3-64	64	Mareep	en/ex/ex3/64
+ex3-65	65	Mudkip	en/ex/ex3/65
+ex3-66	66	Nincada	en/ex/ex3/66
+ex3-67	67	Nincada	en/ex/ex3/67
+ex3-68	68	Nincada	en/ex/ex3/68
+ex3-69	69	Numel	en/ex/ex3/69
+ex3-7	7	Minun	en/ex/ex3/7
+ex3-70	70	Numel	en/ex/ex3/70
+ex3-71	71	Pineco	en/ex/ex3/71
+ex3-72	72	Slugma	en/ex/ex3/72
+ex3-73	73	Spoink	en/ex/ex3/73
+ex3-74	74	Spoink	en/ex/ex3/74
+ex3-75	75	Swablu	en/ex/ex3/75
+ex3-76	76	Taillow	en/ex/ex3/76
+ex3-77	77	Torchic	en/ex/ex3/77
+ex3-78	78	Trapinch	en/ex/ex3/78
+ex3-79	79	Trapinch	en/ex/ex3/79
+ex3-8	8	Plusle	en/ex/ex3/8
+ex3-80	80	Treecko	en/ex/ex3/80
+ex3-81	81	Wurmple	en/ex/ex3/81
+ex3-82	82	Balloon Berry	en/ex/ex3/82
+ex3-83	83	Buffer Piece	en/ex/ex3/83
+ex3-84	84	Energy Recycle System	en/ex/ex3/84
+ex3-85	85	High Pressure System	en/ex/ex3/85
+ex3-86	86	Low Pressure System	en/ex/ex3/86
+ex3-87	87	Mr. Briney's Compassion	en/ex/ex3/87
+ex3-88	88	TV Reporter	en/ex/ex3/88
+ex3-89	89	Ampharos ex	en/ex/ex3/89
+ex3-9	9	Roselia	en/ex/ex3/9
+ex3-90	90	Dragonite ex	en/ex/ex3/90
+ex3-91	91	Golem ex	en/ex/ex3/91
+ex3-92	92	Kingdra ex	en/ex/ex3/92
+ex3-93	93	Latias ex	en/ex/ex3/93
+ex3-94	94	Latios ex	en/ex/ex3/94
+ex3-95	95	Magcargo ex	en/ex/ex3/95
+ex3-96	96	Muk ex	en/ex/ex3/96
+ex3-97	97	Rayquaza ex	en/ex/ex3/97
+ex3-98	98	Charmander	en/ex/ex3/98
+ex3-99	99	Charmeleon	en/ex/ex3/99
+ex4-1	1	Team Aqua's Cacturne	en/ex/ex4/1
+ex4-10	10	Team Magma's Houndoom	en/ex/ex4/10
+ex4-11	11	Team Magma's Rhydon	en/ex/ex4/11
+ex4-12	12	Team Magma's Torkoal	en/ex/ex4/12
+ex4-13	13	Raichu	en/ex/ex4/13
+ex4-14	14	Team Aqua's Crawdaunt	en/ex/ex4/14
+ex4-15	15	Team Aqua's Mightyena	en/ex/ex4/15
+ex4-16	16	Team Aqua's Sealeo	en/ex/ex4/16
+ex4-17	17	Team Aqua's Seviper	en/ex/ex4/17
+ex4-18	18	Team Aqua's Sharpedo	en/ex/ex4/18
+ex4-19	19	Team Magma's Camerupt	en/ex/ex4/19
+ex4-2	2	Team Aqua's Crawdaunt	en/ex/ex4/2
+ex4-20	20	Team Magma's Lairon	en/ex/ex4/20
+ex4-21	21	Team Magma's Mightyena	en/ex/ex4/21
+ex4-22	22	Team Magma's Rhydon	en/ex/ex4/22
+ex4-23	23	Team Magma's Zangoose	en/ex/ex4/23
+ex4-24	24	Team Aqua's Cacnea	en/ex/ex4/24
+ex4-25	25	Team Aqua's Carvanha	en/ex/ex4/25
+ex4-26	26	Team Aqua's Corphish	en/ex/ex4/26
+ex4-27	27	Team Aqua's Electrike	en/ex/ex4/27
+ex4-28	28	Team Aqua's Lanturn	en/ex/ex4/28
+ex4-29	29	Team Aqua's Manectric	en/ex/ex4/29
+ex4-3	3	Team Aqua's Kyogre	en/ex/ex4/3
+ex4-30	30	Team Aqua's Mightyena	en/ex/ex4/30
+ex4-31	31	Team Aqua's Sealeo	en/ex/ex4/31
+ex4-32	32	Team Magma's Baltoy	en/ex/ex4/32
+ex4-33	33	Team Magma's Claydol	en/ex/ex4/33
+ex4-34	34	Team Magma's Houndoom	en/ex/ex4/34
+ex4-35	35	Team Magma's Houndour	en/ex/ex4/35
+ex4-36	36	Team Magma's Lairon	en/ex/ex4/36
+ex4-37	37	Team Magma's Mightyena	en/ex/ex4/37
+ex4-38	38	Team Magma's Rhyhorn	en/ex/ex4/38
+ex4-39	39	Bulbasaur	en/ex/ex4/39
+ex4-4	4	Team Aqua's Manectric	en/ex/ex4/4
+ex4-40	40	Cubone	en/ex/ex4/40
+ex4-41	41	Jigglypuff	en/ex/ex4/41
+ex4-42	42	Meowth	en/ex/ex4/42
+ex4-43	43	Pikachu	en/ex/ex4/43
+ex4-44	44	Psyduck	en/ex/ex4/44
+ex4-45	45	Slowpoke	en/ex/ex4/45
+ex4-46	46	Squirtle	en/ex/ex4/46
+ex4-47	47	Team Aqua's Carvanha	en/ex/ex4/47
+ex4-48	48	Team Aqua's Carvanha	en/ex/ex4/48
+ex4-49	49	Team Aqua's Chinchou	en/ex/ex4/49
+ex4-5	5	Team Aqua's Sharpedo	en/ex/ex4/5
+ex4-50	50	Team Aqua's Corphish	en/ex/ex4/50
+ex4-51	51	Team Aqua's Corphish	en/ex/ex4/51
+ex4-52	52	Team Aqua's Electrike	en/ex/ex4/52
+ex4-53	53	Team Aqua's Electrike	en/ex/ex4/53
+ex4-54	54	Team Aqua's Poochyena	en/ex/ex4/54
+ex4-55	55	Team Aqua's Poochyena	en/ex/ex4/55
+ex4-56	56	Team Aqua's Spheal	en/ex/ex4/56
+ex4-57	57	Team Aqua's Spheal	en/ex/ex4/57
+ex4-58	58	Team Magma's Aron	en/ex/ex4/58
+ex4-59	59	Team Magma's Aron	en/ex/ex4/59
+ex4-6	6	Team Aqua's Walrein	en/ex/ex4/6
+ex4-60	60	Team Magma's Baltoy	en/ex/ex4/60
+ex4-61	61	Team Magma's Baltoy	en/ex/ex4/61
+ex4-62	62	Team Magma's Houndour	en/ex/ex4/62
+ex4-63	63	Team Magma's Houndour	en/ex/ex4/63
+ex4-64	64	Team Magma's Numel	en/ex/ex4/64
+ex4-65	65	Team Magma's Poochyena	en/ex/ex4/65
+ex4-66	66	Team Magma's Poochyena	en/ex/ex4/66
+ex4-67	67	Team Magma's Rhyhorn	en/ex/ex4/67
+ex4-68	68	Team Magma's Rhyhorn	en/ex/ex4/68
+ex4-69	69	Team Aqua Schemer	en/ex/ex4/69
+ex4-7	7	Team Magma's Aggron	en/ex/ex4/7
+ex4-70	70	Team Magma Schemer	en/ex/ex4/70
+ex4-71	71	Archie	en/ex/ex4/71
+ex4-72	72	Dual Ball	en/ex/ex4/72
+ex4-73	73	Maxie	en/ex/ex4/73
+ex4-74	74	Strength Charm	en/ex/ex4/74
+ex4-75	75	Team Aqua Ball	en/ex/ex4/75
+ex4-76	76	Team Aqua Belt	en/ex/ex4/76
+ex4-77	77	Team Aqua Conspirator	en/ex/ex4/77
+ex4-78	78	Team Aqua Hideout	en/ex/ex4/78
+ex4-79	79	Team Aqua Technical Machine 01	en/ex/ex4/79
+ex4-8	8	Team Magma's Claydol	en/ex/ex4/8
+ex4-80	80	Team Magma Ball	en/ex/ex4/80
+ex4-81	81	Team Magma Belt	en/ex/ex4/81
+ex4-82	82	Team Magma Conspirator	en/ex/ex4/82
+ex4-83	83	Team Magma Hideout	en/ex/ex4/83
+ex4-84	84	Team Magma Technical Machine 01	en/ex/ex4/84
+ex4-85	85	Warp Point	en/ex/ex4/85
+ex4-86	86	Aqua Energy	en/ex/ex4/86
+ex4-87	87	Magma Energy	en/ex/ex4/87
+ex4-88	88	Double Rainbow Energy	en/ex/ex4/88
+ex4-89	89	Blaziken ex	en/ex/ex4/89
+ex4-9	9	Team Magma's Groudon	en/ex/ex4/9
+ex4-90	90	Cradily ex	en/ex/ex4/90
+ex4-91	91	Entei ex	en/ex/ex4/91
+ex4-92	92	Raikou ex	en/ex/ex4/92
+ex4-93	93	Sceptile ex	en/ex/ex4/93
+ex4-94	94	Suicune ex	en/ex/ex4/94
+ex4-95	95	Swampert ex	en/ex/ex4/95
+ex4-96	96	Absol	en/ex/ex4/96
+ex4-97	97	Jirachi	en/ex/ex4/97
+ex5-1	1	Banette	en/ex/ex5/1
+ex5-10	10	Medicham	en/ex/ex5/10
+ex5-100	100	Vileplume ex	en/ex/ex5/100
+ex5-101	101	Wigglytuff ex	en/ex/ex5/101
+ex5-102	102	Groudon	en/ex/ex5/102
+ex5-11	11	Metagross	en/ex/ex5/11
+ex5-12	12	Milotic	en/ex/ex5/12
+ex5-13	13	Pinsir	en/ex/ex5/13
+ex5-14	14	Shiftry	en/ex/ex5/14
+ex5-15	15	Walrein	en/ex/ex5/15
+ex5-16	16	Bellossom	en/ex/ex5/16
+ex5-17	17	Chimecho	en/ex/ex5/17
+ex5-18	18	Gorebyss	en/ex/ex5/18
+ex5-19	19	Huntail	en/ex/ex5/19
+ex5-2	2	Claydol	en/ex/ex5/2
+ex5-20	20	Masquerain	en/ex/ex5/20
+ex5-21	21	Metang	en/ex/ex5/21
+ex5-22	22	Ninetales	en/ex/ex5/22
+ex5-23	23	Rain Castform	en/ex/ex5/23
+ex5-24	24	Relicanth	en/ex/ex5/24
+ex5-25	25	Snow-cloud Castform	en/ex/ex5/25
+ex5-26	26	Sunny Castform	en/ex/ex5/26
+ex5-27	27	Tropius	en/ex/ex5/27
+ex5-28	28	Beldum	en/ex/ex5/28
+ex5-29	29	Beldum	en/ex/ex5/29
+ex5-3	3	Crobat	en/ex/ex5/3
+ex5-30	30	Castform	en/ex/ex5/30
+ex5-31	31	Claydol	en/ex/ex5/31
+ex5-32	32	Corsola	en/ex/ex5/32
+ex5-33	33	Dodrio	en/ex/ex5/33
+ex5-34	34	Glalie	en/ex/ex5/34
+ex5-35	35	Gloom	en/ex/ex5/35
+ex5-36	36	Golbat	en/ex/ex5/36
+ex5-37	37	Igglybuff	en/ex/ex5/37
+ex5-38	38	Lanturn	en/ex/ex5/38
+ex5-39	39	Loudred	en/ex/ex5/39
+ex5-4	4	Dark Celebi	en/ex/ex5/4
+ex5-40	40	Luvdisc	en/ex/ex5/40
+ex5-41	41	Machoke	en/ex/ex5/41
+ex5-42	42	Medicham	en/ex/ex5/42
+ex5-43	43	Metang	en/ex/ex5/43
+ex5-44	44	Metang	en/ex/ex5/44
+ex5-45	45	Nuzleaf	en/ex/ex5/45
+ex5-46	46	Rhydon	en/ex/ex5/46
+ex5-47	47	Sealeo	en/ex/ex5/47
+ex5-48	48	Spinda	en/ex/ex5/48
+ex5-49	49	Starmie	en/ex/ex5/49
+ex5-5	5	Electrode	en/ex/ex5/5
+ex5-50	50	Swalot	en/ex/ex5/50
+ex5-51	51	Tentacruel	en/ex/ex5/51
+ex5-52	52	Baltoy	en/ex/ex5/52
+ex5-53	53	Baltoy	en/ex/ex5/53
+ex5-54	54	Beldum	en/ex/ex5/54
+ex5-55	55	Chikorita	en/ex/ex5/55
+ex5-56	56	Chinchou	en/ex/ex5/56
+ex5-57	57	Chinchou	en/ex/ex5/57
+ex5-58	58	Clamperl	en/ex/ex5/58
+ex5-59	59	Cyndaquil	en/ex/ex5/59
+ex5-6	6	Exploud	en/ex/ex5/6
+ex5-60	60	Doduo	en/ex/ex5/60
+ex5-61	61	Feebas	en/ex/ex5/61
+ex5-62	62	Gulpin	en/ex/ex5/62
+ex5-63	63	Jigglypuff	en/ex/ex5/63
+ex5-64	64	Machop	en/ex/ex5/64
+ex5-65	65	Meditite	en/ex/ex5/65
+ex5-66	66	Meditite	en/ex/ex5/66
+ex5-67	67	Minun	en/ex/ex5/67
+ex5-68	68	Oddish	en/ex/ex5/68
+ex5-69	69	Plusle	en/ex/ex5/69
+ex5-7	7	Heracross	en/ex/ex5/7
+ex5-70	70	Rhyhorn	en/ex/ex5/70
+ex5-71	71	Seedot	en/ex/ex5/71
+ex5-72	72	Shuppet	en/ex/ex5/72
+ex5-73	73	Snorunt	en/ex/ex5/73
+ex5-74	74	Spheal	en/ex/ex5/74
+ex5-75	75	Staryu	en/ex/ex5/75
+ex5-76	76	Surskit	en/ex/ex5/76
+ex5-77	77	Tentacool	en/ex/ex5/77
+ex5-78	78	Togepi	en/ex/ex5/78
+ex5-79	79	Totodile	en/ex/ex5/79
+ex5-8	8	Jirachi	en/ex/ex5/8
+ex5-80	80	Voltorb	en/ex/ex5/80
+ex5-81	81	Vulpix	en/ex/ex5/81
+ex5-82	82	Whismur	en/ex/ex5/82
+ex5-83	83	Zubat	en/ex/ex5/83
+ex5-84	84	Ancient Technical Machine [Ice]	en/ex/ex5/84
+ex5-85	85	Ancient Technical Machine [Rock]	en/ex/ex5/85
+ex5-86	86	Ancient Technical Machine [Steel]	en/ex/ex5/86
+ex5-87	87	Ancient Tomb	en/ex/ex5/87
+ex5-88	88	Desert Ruins	en/ex/ex5/88
+ex5-89	89	Island Cave	en/ex/ex5/89
+ex5-9	9	Machamp	en/ex/ex5/9
+ex5-90	90	Life Herb	en/ex/ex5/90
+ex5-91	91	Magnetic Storm	en/ex/ex5/91
+ex5-92	92	Steven's Advice	en/ex/ex5/92
+ex5-93	93	Groudon ex	en/ex/ex5/93
+ex5-94	94	Kyogre ex	en/ex/ex5/94
+ex5-95	95	Metagross ex	en/ex/ex5/95
+ex5-96	96	Ninetales ex	en/ex/ex5/96
+ex5-97	97	Regice ex	en/ex/ex5/97
+ex5-98	98	Regirock ex	en/ex/ex5/98
+ex5-99	99	Registeel ex	en/ex/ex5/99
+ex5.5-1	1	Treecko	
+ex5.5-2	2	Wurmple	
+ex5.5-3	3	Torchic	
+ex5.5-4	4	Mudkip	
+ex5.5-5	5	Pikachu	
+ex6-1	1	Beedrill	en/ex/ex6/1
+ex6-10	10	Pidgeot	en/ex/ex6/10
+ex6-100	100	VS Seeker	en/ex/ex6/100
+ex6-101	101	Potion	en/ex/ex6/101
+ex6-102	102	Switch	en/ex/ex6/102
+ex6-103	103	Multi Energy	en/ex/ex6/103
+ex6-104	104	Blastoise ex	en/ex/ex6/104
+ex6-105	105	Charizard ex	en/ex/ex6/105
+ex6-106	106	Clefable ex	en/ex/ex6/106
+ex6-107	107	Electrode ex	en/ex/ex6/107
+ex6-108	108	Gengar ex	en/ex/ex6/108
+ex6-109	109	Gyarados ex	en/ex/ex6/109
+ex6-11	11	Poliwrath	en/ex/ex6/11
+ex6-110	110	Mr. Mime ex	en/ex/ex6/110
+ex6-111	111	Mr. Mime ex	en/ex/ex6/111
+ex6-112	112	Venusaur ex	en/ex/ex6/112
+ex6-113	113	Charmander	en/ex/ex6/113
+ex6-114	114	Articuno ex	en/ex/ex6/114
+ex6-115	115	Moltres ex	en/ex/ex6/115
+ex6-116	116	Zapdos ex	en/ex/ex6/116
+ex6-12	12	Raichu	en/ex/ex6/12
+ex6-13	13	Rapidash	en/ex/ex6/13
+ex6-14	14	Slowbro	en/ex/ex6/14
+ex6-15	15	Snorlax	en/ex/ex6/15
+ex6-16	16	Tauros	en/ex/ex6/16
+ex6-17	17	Victreebel	en/ex/ex6/17
+ex6-18	18	Arcanine	en/ex/ex6/18
+ex6-19	19	Chansey	en/ex/ex6/19
+ex6-2	2	Butterfree	en/ex/ex6/2
+ex6-20	20	Cloyster	en/ex/ex6/20
+ex6-21	21	Dodrio	en/ex/ex6/21
+ex6-22	22	Dugtrio	en/ex/ex6/22
+ex6-23	23	Farfetch'd	en/ex/ex6/23
+ex6-24	24	Fearow	en/ex/ex6/24
+ex6-25	25	Hypno	en/ex/ex6/25
+ex6-26	26	Kingler	en/ex/ex6/26
+ex6-27	27	Magneton	en/ex/ex6/27
+ex6-28	28	Primeape	en/ex/ex6/28
+ex6-29	29	Scyther	en/ex/ex6/29
+ex6-3	3	Dewgong	en/ex/ex6/3
+ex6-30	30	Tangela	en/ex/ex6/30
+ex6-31	31	Charmeleon	en/ex/ex6/31
+ex6-32	32	Drowzee	en/ex/ex6/32
+ex6-33	33	Exeggcute	en/ex/ex6/33
+ex6-34	34	Haunter	en/ex/ex6/34
+ex6-35	35	Ivysaur	en/ex/ex6/35
+ex6-36	36	Kakuna	en/ex/ex6/36
+ex6-37	37	Lickitung	en/ex/ex6/37
+ex6-38	38	Mankey	en/ex/ex6/38
+ex6-39	39	Metapod	en/ex/ex6/39
+ex6-4	4	Ditto	en/ex/ex6/4
+ex6-40	40	Nidorina	en/ex/ex6/40
+ex6-41	41	Nidorino	en/ex/ex6/41
+ex6-42	42	Onix	en/ex/ex6/42
+ex6-43	43	Parasect	en/ex/ex6/43
+ex6-44	44	Persian	en/ex/ex6/44
+ex6-45	45	Pidgeotto	en/ex/ex6/45
+ex6-46	46	Poliwhirl	en/ex/ex6/46
+ex6-47	47	Porygon	en/ex/ex6/47
+ex6-48	48	Raticate	en/ex/ex6/48
+ex6-49	49	Venomoth	en/ex/ex6/49
+ex6-5	5	Exeggutor	en/ex/ex6/5
+ex6-50	50	Wartortle	en/ex/ex6/50
+ex6-51	51	Weepinbell	en/ex/ex6/51
+ex6-52	52	Wigglytuff	en/ex/ex6/52
+ex6-53	53	Bellsprout	en/ex/ex6/53
+ex6-54	54	Bulbasaur	en/ex/ex6/54
+ex6-55	55	Bulbasaur	en/ex/ex6/55
+ex6-56	56	Caterpie	en/ex/ex6/56
+ex6-57	57	Charmander	en/ex/ex6/57
+ex6-58	58	Charmander	en/ex/ex6/58
+ex6-59	59	Clefairy	en/ex/ex6/59
+ex6-6	6	Kangaskhan	en/ex/ex6/6
+ex6-60	60	Cubone	en/ex/ex6/60
+ex6-61	61	Diglett	en/ex/ex6/61
+ex6-62	62	Doduo	en/ex/ex6/62
+ex6-63	63	Gastly	en/ex/ex6/63
+ex6-64	64	Growlithe	en/ex/ex6/64
+ex6-65	65	Jigglypuff	en/ex/ex6/65
+ex6-66	66	Krabby	en/ex/ex6/66
+ex6-67	67	Magikarp	en/ex/ex6/67
+ex6-68	68	Magnemite	en/ex/ex6/68
+ex6-69	69	Meowth	en/ex/ex6/69
+ex6-7	7	Marowak	en/ex/ex6/7
+ex6-70	70	Nidoran♀	en/ex/ex6/70
+ex6-71	71	Nidoran♂	en/ex/ex6/71
+ex6-72	72	Paras	en/ex/ex6/72
+ex6-73	73	Pidgey	en/ex/ex6/73
+ex6-74	74	Pikachu	en/ex/ex6/74
+ex6-75	75	Poliwag	en/ex/ex6/75
+ex6-76	76	Ponyta	en/ex/ex6/76
+ex6-77	77	Rattata	en/ex/ex6/77
+ex6-78	78	Seel	en/ex/ex6/78
+ex6-79	79	Shellder	en/ex/ex6/79
+ex6-8	8	Nidoking	en/ex/ex6/8
+ex6-80	80	Slowpoke	en/ex/ex6/80
+ex6-81	81	Spearow	en/ex/ex6/81
+ex6-82	82	Squirtle	en/ex/ex6/82
+ex6-83	83	Squirtle	en/ex/ex6/83
+ex6-84	84	Venonat	en/ex/ex6/84
+ex6-85	85	Voltorb	en/ex/ex6/85
+ex6-86	86	Weedle	en/ex/ex6/86
+ex6-87	87	Bill's Maintenance	en/ex/ex6/87
+ex6-88	88	Celio's Network	en/ex/ex6/88
+ex6-89	89	Energy Removal 2	en/ex/ex6/89
+ex6-9	9	Nidoqueen	en/ex/ex6/9
+ex6-90	90	Energy Switch	en/ex/ex6/90
+ex6-91	91	EXP. ALL	en/ex/ex6/91
+ex6-92	92	Great Ball	en/ex/ex6/92
+ex6-93	93	Life Herb	en/ex/ex6/93
+ex6-94	94	Mt. Moon	en/ex/ex6/94
+ex6-95	95	Poké Ball	en/ex/ex6/95
+ex6-96	96	PokéDex (HANDY909)	en/ex/ex6/96
+ex6-97	97	Pokémon Reversal	en/ex/ex6/97
+ex6-98	98	Prof. Oak's Research	en/ex/ex6/98
+ex6-99	99	Super Scoop Up	en/ex/ex6/99
 ex7-1	1	Azumarill	en/ex/ex7/1
 ex7-10	10	Dark Steelix	en/ex/ex7/10
 ex7-100	100	Rocket's Moltres ex	en/ex/ex7/100
@@ -2899,6 +5636,39 @@ ex9-96	96	Milotic ex	en/ex/ex9/96
 ex9-97	97	Raichu ex	en/ex/ex9/97
 ex9-98	98	Regice ex	en/ex/ex9/98
 ex9-99	99	Regirock ex	en/ex/ex9/99
+exu-!	!	Unown	
+exu-%3F	%3F	Unown	
+exu-A	A	Unown	
+exu-B	B	Unown	
+exu-C	C	Unown	
+exu-D	D	Unown	
+exu-E	E	Unown	
+exu-F	F	Unown	
+exu-G	G	Unown	
+exu-H	H	Unown	
+exu-I	I	Unown	
+exu-J	J	Unown	
+exu-K	K	Unown	
+exu-L	L	Unown	
+exu-M	M	Unown	
+exu-N	N	Unown	
+exu-O	O	Unown	
+exu-P	P	Unown	
+exu-Q	Q	Unown	
+exu-R	R	Unown	
+exu-S	S	Unown	
+exu-T	T	Unown	
+exu-U	U	Unown	
+exu-V	V	Unown	
+exu-W	W	Unown	
+exu-X	X	Unown	
+exu-Y	Y	Unown	
+exu-Z	Z	Unown	
+fut2020-1	1	Pikachu on the Ball	en/swsh/fut2020/1
+fut2020-2	2	Eevee on the Ball	en/swsh/fut2020/2
+fut2020-3	3	Grookey on the Ball	en/swsh/fut2020/3
+fut2020-4	4	Scorbunny on the Ball	en/swsh/fut2020/4
+fut2020-5	5	Sobble on the Ball	en/swsh/fut2020/5
 g1-1	1	Venusaur EX	en/xy/g1/1
 g1-10	10	Leafeon EX	en/xy/g1/10
 g1-11	11	Charizard EX	en/xy/g1/11
@@ -3016,6 +5786,270 @@ g1-RC6	RC6	Flareon EX	en/xy/g1/RC6
 g1-RC7	RC7	Snorunt	en/xy/g1/RC7
 g1-RC8	RC8	Froslass	en/xy/g1/RC8
 g1-RC9	RC9	Raichu	en/xy/g1/RC9
+gym1-1	1	Blaine's Moltres	en/gym/gym1/1
+gym1-10	10	Misty's Tentacruel	en/gym/gym1/10
+gym1-100	100	Erika	en/gym/gym1/100
+gym1-101	101	Lt. Surge	en/gym/gym1/101
+gym1-102	102	Misty	en/gym/gym1/102
+gym1-103	103	No Removal Gym	en/gym/gym1/103
+gym1-104	104	The Rocket's Training Gym	en/gym/gym1/104
+gym1-105	105	Blaine's Last Resort	en/gym/gym1/105
+gym1-106	106	Brock's Training Method	en/gym/gym1/106
+gym1-107	107	Celadon City Gym	en/gym/gym1/107
+gym1-108	108	Cerulean City Gym	en/gym/gym1/108
+gym1-109	109	Erika's Maids	en/gym/gym1/109
+gym1-11	11	Rocket's Hitmonchan	en/gym/gym1/11
+gym1-110	110	Erika's Perfume	en/gym/gym1/110
+gym1-111	111	Good Manners	en/gym/gym1/111
+gym1-112	112	Lt. Surge's Treaty	en/gym/gym1/112
+gym1-113	113	Minion of Team Rocket	en/gym/gym1/113
+gym1-114	114	Misty's Wrath	en/gym/gym1/114
+gym1-115	115	Pewter City Gym	en/gym/gym1/115
+gym1-116	116	Recall	en/gym/gym1/116
+gym1-117	117	Sabrina's ESP	en/gym/gym1/117
+gym1-118	118	Secret Mission	en/gym/gym1/118
+gym1-119	119	Tickling Machine	en/gym/gym1/119
+gym1-12	12	Rocket's Moltres	en/gym/gym1/12
+gym1-120	120	Vermilion City Gym	en/gym/gym1/120
+gym1-121	121	Blaine's Gamble	en/gym/gym1/121
+gym1-122	122	Energy Flow	en/gym/gym1/122
+gym1-123	123	Misty's Duel	en/gym/gym1/123
+gym1-124	124	Narrow Gym	en/gym/gym1/124
+gym1-125	125	Sabrina's Gaze	en/gym/gym1/125
+gym1-126	126	Trash Exchange	en/gym/gym1/126
+gym1-127	127	Fighting Energy	en/gym/gym1/127
+gym1-128	128	Fire Energy	en/gym/gym1/128
+gym1-129	129	Grass Energy	en/gym/gym1/129
+gym1-13	13	Rocket's Scyther	en/gym/gym1/13
+gym1-130	130	Lightning Energy	en/gym/gym1/130
+gym1-131	131	Psychic Energy	en/gym/gym1/131
+gym1-132	132	Water Energy	en/gym/gym1/132
+gym1-14	14	Sabrina's Gengar	en/gym/gym1/14
+gym1-15	15	Brock	en/gym/gym1/15
+gym1-16	16	Erika	en/gym/gym1/16
+gym1-17	17	Lt. Surge	en/gym/gym1/17
+gym1-18	18	Misty	en/gym/gym1/18
+gym1-19	19	The Rocket's Trap	en/gym/gym1/19
+gym1-2	2	Brock's Rhydon	en/gym/gym1/2
+gym1-20	20	Brock's Golem	en/gym/gym1/20
+gym1-21	21	Brock's Onix	en/gym/gym1/21
+gym1-22	22	Brock's Rhyhorn	en/gym/gym1/22
+gym1-23	23	Brock's Sandslash	en/gym/gym1/23
+gym1-24	24	Brock's Zubat	en/gym/gym1/24
+gym1-25	25	Erika's Clefairy	en/gym/gym1/25
+gym1-26	26	Erika's Victreebel	en/gym/gym1/26
+gym1-27	27	Lt. Surge's Electabuzz	en/gym/gym1/27
+gym1-28	28	Lt. Surge's Raichu	en/gym/gym1/28
+gym1-29	29	Misty's Cloyster	en/gym/gym1/29
+gym1-3	3	Erika's Clefable	en/gym/gym1/3
+gym1-30	30	Misty's Goldeen	en/gym/gym1/30
+gym1-31	31	Misty's Poliwrath	en/gym/gym1/31
+gym1-32	32	Misty's Tentacool	en/gym/gym1/32
+gym1-33	33	Rocket's Snorlax	en/gym/gym1/33
+gym1-34	34	Sabrina's Venomoth	en/gym/gym1/34
+gym1-35	35	Blaine's Growlithe	en/gym/gym1/35
+gym1-36	36	Blaine's Kangaskhan	en/gym/gym1/36
+gym1-37	37	Blaine's Magmar	en/gym/gym1/37
+gym1-38	38	Brock's Geodude	en/gym/gym1/38
+gym1-39	39	Brock's Golbat	en/gym/gym1/39
+gym1-4	4	Erika's Dragonair	en/gym/gym1/4
+gym1-40	40	Brock's Graveler	en/gym/gym1/40
+gym1-41	41	Brock's Lickitung	en/gym/gym1/41
+gym1-42	42	Erika's Dratini	en/gym/gym1/42
+gym1-43	43	Erika's Exeggcute	en/gym/gym1/43
+gym1-44	44	Erika's Exeggutor	en/gym/gym1/44
+gym1-45	45	Erika's Gloom	en/gym/gym1/45
+gym1-46	46	Erika's Gloom	en/gym/gym1/46
+gym1-47	47	Erika's Oddish	en/gym/gym1/47
+gym1-48	48	Erika's Weepinbell	en/gym/gym1/48
+gym1-49	49	Erika's Weepinbell	en/gym/gym1/49
+gym1-5	5	Erika's Vileplume	en/gym/gym1/5
+gym1-50	50	Lt. Surge's Magnemite	en/gym/gym1/50
+gym1-51	51	Lt. Surge's Raticate	en/gym/gym1/51
+gym1-52	52	Lt. Surge's Spearow	en/gym/gym1/52
+gym1-53	53	Misty's Poliwhirl	en/gym/gym1/53
+gym1-54	54	Misty's Psyduck	en/gym/gym1/54
+gym1-55	55	Misty's Seaking	en/gym/gym1/55
+gym1-56	56	Misty's Starmie	en/gym/gym1/56
+gym1-57	57	Misty's Tentacool	en/gym/gym1/57
+gym1-58	58	Sabrina's Haunter	en/gym/gym1/58
+gym1-59	59	Sabrina's Jynx	en/gym/gym1/59
+gym1-6	6	Lt. Surge's Electabuzz	en/gym/gym1/6
+gym1-60	60	Sabrina's Slowbro	en/gym/gym1/60
+gym1-61	61	Blaine's Charmander	en/gym/gym1/61
+gym1-62	62	Blaine's Growlithe	en/gym/gym1/62
+gym1-63	63	Blaine's Ponyta	en/gym/gym1/63
+gym1-64	64	Blaine's Tauros	en/gym/gym1/64
+gym1-65	65	Blaine's Vulpix	en/gym/gym1/65
+gym1-66	66	Brock's Geodude	en/gym/gym1/66
+gym1-67	67	Brock's Mankey	en/gym/gym1/67
+gym1-68	68	Brock's Mankey	en/gym/gym1/68
+gym1-69	69	Brock's Onix	en/gym/gym1/69
+gym1-7	7	Lt. Surge's Fearow	en/gym/gym1/7
+gym1-70	70	Brock's Rhyhorn	en/gym/gym1/70
+gym1-71	71	Brock's Sandshrew	en/gym/gym1/71
+gym1-72	72	Brock's Sandshrew	en/gym/gym1/72
+gym1-73	73	Brock's Vulpix	en/gym/gym1/73
+gym1-74	74	Brock's Zubat	en/gym/gym1/74
+gym1-75	75	Erika's Bellsprout	en/gym/gym1/75
+gym1-76	76	Erika's Bellsprout	en/gym/gym1/76
+gym1-77	77	Erika's Exeggcute	en/gym/gym1/77
+gym1-78	78	Erika's Oddish	en/gym/gym1/78
+gym1-79	79	Erika's Tangela	en/gym/gym1/79
+gym1-8	8	Lt. Surge's Magneton	en/gym/gym1/8
+gym1-80	80	Lt. Surge's Magnemite	en/gym/gym1/80
+gym1-81	81	Lt. Surge's Pikachu	en/gym/gym1/81
+gym1-82	82	Lt. Surge's Rattata	en/gym/gym1/82
+gym1-83	83	Lt. Surge's Spearow	en/gym/gym1/83
+gym1-84	84	Lt. Surge's Voltorb	en/gym/gym1/84
+gym1-85	85	Misty's Goldeen	en/gym/gym1/85
+gym1-86	86	Misty's Horsea	en/gym/gym1/86
+gym1-87	87	Misty's Poliwag	en/gym/gym1/87
+gym1-88	88	Misty's Seel	en/gym/gym1/88
+gym1-89	89	Misty's Shellder	en/gym/gym1/89
+gym1-9	9	Misty's Seadra	en/gym/gym1/9
+gym1-90	90	Misty's Staryu	en/gym/gym1/90
+gym1-91	91	Sabrina's Abra	en/gym/gym1/91
+gym1-92	92	Sabrina's Drowzee	en/gym/gym1/92
+gym1-93	93	Sabrina's Gastly	en/gym/gym1/93
+gym1-94	94	Sabrina's Mr. Mime	en/gym/gym1/94
+gym1-95	95	Sabrina's Slowpoke	en/gym/gym1/95
+gym1-96	96	Sabrina's Venonat	en/gym/gym1/96
+gym1-97	97	Blaine's Quiz #1	en/gym/gym1/97
+gym1-98	98	Brock	en/gym/gym1/98
+gym1-99	99	Charity	en/gym/gym1/99
+gym2-1	1	Blaine's Arcanine	en/gym/gym2/1
+gym2-10	10	Koga's Ditto	en/gym/gym2/10
+gym2-100	100	Blaine	en/gym/gym2/100
+gym2-101	101	Brock's Protection	en/gym/gym2/101
+gym2-102	102	Chaos Gym	en/gym/gym2/102
+gym2-103	103	Erika's Kindness	en/gym/gym2/103
+gym2-104	104	Giovanni	en/gym/gym2/104
+gym2-105	105	Giovanni's Last Resort	en/gym/gym2/105
+gym2-106	106	Koga	en/gym/gym2/106
+gym2-107	107	Lt. Surge's Secret Plan	en/gym/gym2/107
+gym2-108	108	Misty's Wish	en/gym/gym2/108
+gym2-109	109	Resistance Gym	en/gym/gym2/109
+gym2-11	11	Lt. Surge's Raichu	en/gym/gym2/11
+gym2-110	110	Sabrina	en/gym/gym2/110
+gym2-111	111	Blaine's Quiz #2	en/gym/gym2/111
+gym2-112	112	Blaine's Quiz #3	en/gym/gym2/112
+gym2-113	113	Cinnabar City Gym	en/gym/gym2/113
+gym2-114	114	Fuchsia City Gym	en/gym/gym2/114
+gym2-115	115	Koga's Ninja Trick	en/gym/gym2/115
+gym2-116	116	Master Ball	en/gym/gym2/116
+gym2-117	117	Max Revive	en/gym/gym2/117
+gym2-118	118	Misty's Tears	en/gym/gym2/118
+gym2-119	119	Rocket's Minefield Gym	en/gym/gym2/119
+gym2-12	12	Misty's Golduck	en/gym/gym2/12
+gym2-120	120	Rocket's Secret Experiment	en/gym/gym2/120
+gym2-121	121	Sabrina's Psychic Control	en/gym/gym2/121
+gym2-122	122	Saffron City Gym	en/gym/gym2/122
+gym2-123	123	Viridian City Gym	en/gym/gym2/123
+gym2-124	124	Fervor	en/gym/gym2/124
+gym2-125	125	Transparent Walls	en/gym/gym2/125
+gym2-126	126	Warp Point	en/gym/gym2/126
+gym2-127	127	Fighting Energy	en/gym/gym2/127
+gym2-128	128	Fire Energy	en/gym/gym2/128
+gym2-129	129	Grass Energy	en/gym/gym2/129
+gym2-13	13	Misty's Gyarados	en/gym/gym2/13
+gym2-130	130	Lightning Energy	en/gym/gym2/130
+gym2-131	131	Psychic Energy	en/gym/gym2/131
+gym2-132	132	Water Energy	en/gym/gym2/132
+gym2-14	14	Rocket's Mewtwo	en/gym/gym2/14
+gym2-15	15	Rocket's Zapdos	en/gym/gym2/15
+gym2-16	16	Sabrina's Alakazam	en/gym/gym2/16
+gym2-17	17	Blaine	en/gym/gym2/17
+gym2-18	18	Giovanni	en/gym/gym2/18
+gym2-19	19	Koga	en/gym/gym2/19
+gym2-2	2	Blaine's Charizard	en/gym/gym2/2
+gym2-20	20	Sabrina	en/gym/gym2/20
+gym2-21	21	Blaine's Ninetales	en/gym/gym2/21
+gym2-22	22	Brock's Dugtrio	en/gym/gym2/22
+gym2-23	23	Giovanni's Nidoqueen	en/gym/gym2/23
+gym2-24	24	Giovanni's Pinsir	en/gym/gym2/24
+gym2-25	25	Koga's Arbok	en/gym/gym2/25
+gym2-26	26	Koga's Muk	en/gym/gym2/26
+gym2-27	27	Koga's Pidgeotto	en/gym/gym2/27
+gym2-28	28	Lt. Surge's Jolteon	en/gym/gym2/28
+gym2-29	29	Sabrina's Gengar	en/gym/gym2/29
+gym2-3	3	Brock's Ninetales	en/gym/gym2/3
+gym2-30	30	Sabrina's Golduck	en/gym/gym2/30
+gym2-31	31	Blaine's Charmeleon	en/gym/gym2/31
+gym2-32	32	Blaine's Dodrio	en/gym/gym2/32
+gym2-33	33	Blaine's Rapidash	en/gym/gym2/33
+gym2-34	34	Brock's Graveler	en/gym/gym2/34
+gym2-35	35	Brock's Primeape	en/gym/gym2/35
+gym2-36	36	Brock's Sandslash	en/gym/gym2/36
+gym2-37	37	Brock's Vulpix	en/gym/gym2/37
+gym2-38	38	Erika's Bellsprout	en/gym/gym2/38
+gym2-39	39	Erika's Bulbasaur	en/gym/gym2/39
+gym2-4	4	Erika's Venusaur	en/gym/gym2/4
+gym2-40	40	Erika's Clefairy	en/gym/gym2/40
+gym2-41	41	Erika's Ivysaur	en/gym/gym2/41
+gym2-42	42	Giovanni's Machoke	en/gym/gym2/42
+gym2-43	43	Giovanni's Meowth	en/gym/gym2/43
+gym2-44	44	Giovanni's Nidorina	en/gym/gym2/44
+gym2-45	45	Giovanni's Nidorino	en/gym/gym2/45
+gym2-46	46	Koga's Golbat	en/gym/gym2/46
+gym2-47	47	Koga's Kakuna	en/gym/gym2/47
+gym2-48	48	Koga's Koffing	en/gym/gym2/48
+gym2-49	49	Koga's Pidgey	en/gym/gym2/49
+gym2-5	5	Giovanni's Gyarados	en/gym/gym2/5
+gym2-50	50	Koga's Weezing	en/gym/gym2/50
+gym2-51	51	Lt. Surge's Eevee	en/gym/gym2/51
+gym2-52	52	Lt. Surge's Electrode	en/gym/gym2/52
+gym2-53	53	Lt. Surge's Raticate	en/gym/gym2/53
+gym2-54	54	Misty's Dewgong	en/gym/gym2/54
+gym2-55	55	Sabrina's Haunter	en/gym/gym2/55
+gym2-56	56	Sabrina's Hypno	en/gym/gym2/56
+gym2-57	57	Sabrina's Jynx	en/gym/gym2/57
+gym2-58	58	Sabrina's Kadabra	en/gym/gym2/58
+gym2-59	59	Sabrina's Mr. Mime	en/gym/gym2/59
+gym2-6	6	Giovanni's Machamp	en/gym/gym2/6
+gym2-60	60	Blaine's Charmander	en/gym/gym2/60
+gym2-61	61	Blaine's Doduo	en/gym/gym2/61
+gym2-62	62	Blaine's Growlithe	en/gym/gym2/62
+gym2-63	63	Blaine's Mankey	en/gym/gym2/63
+gym2-64	64	Blaine's Ponyta	en/gym/gym2/64
+gym2-65	65	Blaine's Rhyhorn	en/gym/gym2/65
+gym2-66	66	Blaine's Vulpix	en/gym/gym2/66
+gym2-67	67	Brock's Diglett	en/gym/gym2/67
+gym2-68	68	Brock's Geodude	en/gym/gym2/68
+gym2-69	69	Erika's Jigglypuff	en/gym/gym2/69
+gym2-7	7	Giovanni's Nidoking	en/gym/gym2/7
+gym2-70	70	Erika's Oddish	en/gym/gym2/70
+gym2-71	71	Erika's Paras	en/gym/gym2/71
+gym2-72	72	Giovanni's Machop	en/gym/gym2/72
+gym2-73	73	Giovanni's Magikarp	en/gym/gym2/73
+gym2-74	74	Giovanni's Meowth	en/gym/gym2/74
+gym2-75	75	Giovanni's Nidoran ♀	en/gym/gym2/75
+gym2-76	76	Giovanni's Nidoran ♂	en/gym/gym2/76
+gym2-77	77	Koga's Ekans	en/gym/gym2/77
+gym2-78	78	Koga's Grimer	en/gym/gym2/78
+gym2-79	79	Koga's Koffing	en/gym/gym2/79
+gym2-8	8	Giovanni's Persian	en/gym/gym2/8
+gym2-80	80	Koga's Pidgey	en/gym/gym2/80
+gym2-81	81	Koga's Tangela	en/gym/gym2/81
+gym2-82	82	Koga's Weedle	en/gym/gym2/82
+gym2-83	83	Koga's Zubat	en/gym/gym2/83
+gym2-84	84	Lt. Surge's Pikachu	en/gym/gym2/84
+gym2-85	85	Lt. Surge's Rattata	en/gym/gym2/85
+gym2-86	86	Lt. Surge's Voltorb	en/gym/gym2/86
+gym2-87	87	Misty's Horsea	en/gym/gym2/87
+gym2-88	88	Misty's Magikarp	en/gym/gym2/88
+gym2-89	89	Misty's Poliwag	en/gym/gym2/89
+gym2-9	9	Koga's Beedrill	en/gym/gym2/9
+gym2-90	90	Misty's Psyduck	en/gym/gym2/90
+gym2-91	91	Misty's Seel	en/gym/gym2/91
+gym2-92	92	Misty's Staryu	en/gym/gym2/92
+gym2-93	93	Sabrina's Abra	en/gym/gym2/93
+gym2-94	94	Sabrina's Abra	en/gym/gym2/94
+gym2-95	95	Sabrina's Drowzee	en/gym/gym2/95
+gym2-96	96	Sabrina's Gastly	en/gym/gym2/96
+gym2-97	97	Sabrina's Gastly	en/gym/gym2/97
+gym2-98	98	Sabrina's Porygon	en/gym/gym2/98
+gym2-99	99	Sabrina's Psyduck	en/gym/gym2/99
 hgss1-1	1	Arcanine	en/hgss/hgss1/1
 hgss1-10	10	Raichu	en/hgss/hgss1/10
 hgss1-100	100	Professor Elm's Training Method	en/hgss/hgss1/100
@@ -3430,6 +6464,141 @@ hgss4-97	97	Mew	en/hgss/hgss4/97
 hgss4-98	98	Yanmega	en/hgss/hgss4/98
 hgss4-99	99	Darkrai & Cresselia LEGEND	en/hgss/hgss4/99
 hgss4-FOUR	FOUR	Alph Lithograph	en/hgss/hgss4/FOUR
+hgssp-HGSS01	HGSS01	Ho-Oh	en/hgss/hgssp/HGSS01
+hgssp-HGSS02	HGSS02	Lugia	en/hgss/hgssp/HGSS02
+hgssp-HGSS03	HGSS03	Pikachu	en/hgss/hgssp/HGSS03
+hgssp-HGSS04	HGSS04	Wobbuffet	en/hgss/hgssp/HGSS04
+hgssp-HGSS05	HGSS05	Hoothoot	en/hgss/hgssp/HGSS05
+hgssp-HGSS06	HGSS06	Noctowl	en/hgss/hgssp/HGSS06
+hgssp-HGSS07	HGSS07	Feraligatr	en/hgss/hgssp/HGSS07
+hgssp-HGSS08	HGSS08	Meganium	en/hgss/hgssp/HGSS08
+hgssp-HGSS09	HGSS09	Typhlosion	en/hgss/hgssp/HGSS09
+hgssp-HGSS10	HGSS10	Latias	en/hgss/hgssp/HGSS10
+hgssp-HGSS11	HGSS11	Latios	en/hgss/hgssp/HGSS11
+hgssp-HGSS12	HGSS12	Cleffa	en/hgss/hgssp/HGSS12
+hgssp-HGSS13	HGSS13	Smoochum	en/hgss/hgssp/HGSS13
+hgssp-HGSS14	HGSS14	Lapras	en/hgss/hgssp/HGSS14
+hgssp-HGSS15	HGSS15	Shuckle	en/hgss/hgssp/HGSS15
+hgssp-HGSS16	HGSS16	Plusle	en/hgss/hgssp/HGSS16
+hgssp-HGSS17	HGSS17	Minun	
+hgssp-HGSS18	HGSS18	Tropical Tidal Wave	
+hgssp-HGSS19	HGSS19	Raikou	
+hgssp-HGSS20	HGSS20	Entei	
+hgssp-HGSS21	HGSS21	Suicune	
+hgssp-HGSS22	HGSS22	Porygon	
+hgssp-HGSS23	HGSS23	Porygon2	
+hgssp-HGSS24	HGSS24	Hitmonchan	
+hgssp-HGSS25	HGSS25	Hitmonlee	
+lc-1	1	Alakazam	en/lc/lc/1
+lc-10	10	Flareon	en/lc/lc/10
+lc-100	100	Full Heal Energy	en/lc/lc/100
+lc-101	101	Potion Energy	en/lc/lc/101
+lc-102	102	Pokémon Breeder	en/lc/lc/102
+lc-103	103	Pokémon Trader	en/lc/lc/103
+lc-104	104	Scoop Up	en/lc/lc/104
+lc-105	105	The Boss's Way	en/lc/lc/105
+lc-106	106	Challenge!	en/lc/lc/106
+lc-107	107	Energy Retrieval	en/lc/lc/107
+lc-108	108	Bill	en/lc/lc/108
+lc-109	109	Mysterious Fossil	en/lc/lc/109
+lc-11	11	Gengar	en/lc/lc/11
+lc-110	110	Potion	en/lc/lc/110
+lc-12	12	Gyarados	en/lc/lc/12
+lc-13	13	Hitmonlee	en/lc/lc/13
+lc-14	14	Jolteon	en/lc/lc/14
+lc-15	15	Machamp	en/lc/lc/15
+lc-16	16	Muk	en/lc/lc/16
+lc-17	17	Ninetales	en/lc/lc/17
+lc-18	18	Venusaur	en/lc/lc/18
+lc-19	19	Zapdos	en/lc/lc/19
+lc-2	2	Articuno	en/lc/lc/2
+lc-20	20	Beedrill	en/lc/lc/20
+lc-21	21	Butterfree	en/lc/lc/21
+lc-22	22	Electrode	en/lc/lc/22
+lc-23	23	Exeggutor	en/lc/lc/23
+lc-24	24	Golem	en/lc/lc/24
+lc-25	25	Hypno	en/lc/lc/25
+lc-26	26	Jynx	en/lc/lc/26
+lc-27	27	Kabutops	en/lc/lc/27
+lc-28	28	Magneton	en/lc/lc/28
+lc-29	29	Mewtwo	en/lc/lc/29
+lc-3	3	Charizard	en/lc/lc/3
+lc-30	30	Moltres	en/lc/lc/30
+lc-31	31	Nidoking	en/lc/lc/31
+lc-32	32	Nidoqueen	en/lc/lc/32
+lc-33	33	Pidgeot	en/lc/lc/33
+lc-34	34	Pidgeotto	en/lc/lc/34
+lc-35	35	Rhydon	en/lc/lc/35
+lc-36	36	Arcanine	en/lc/lc/36
+lc-37	37	Charmeleon	en/lc/lc/37
+lc-38	38	Dark Dragonair	en/lc/lc/38
+lc-39	39	Dark Wartortle	en/lc/lc/39
+lc-4	4	Dark Blastoise	en/lc/lc/4
+lc-40	40	Dewgong	en/lc/lc/40
+lc-41	41	Dodrio	en/lc/lc/41
+lc-42	42	Fearow	en/lc/lc/42
+lc-43	43	Golduck	en/lc/lc/43
+lc-44	44	Graveler	en/lc/lc/44
+lc-45	45	Growlithe	en/lc/lc/45
+lc-46	46	Haunter	en/lc/lc/46
+lc-47	47	Ivysaur	en/lc/lc/47
+lc-48	48	Kabuto	en/lc/lc/48
+lc-49	49	Kadabra	en/lc/lc/49
+lc-5	5	Dark Dragonite	en/lc/lc/5
+lc-50	50	Kakuna	en/lc/lc/50
+lc-51	51	Machoke	en/lc/lc/51
+lc-52	52	Magikarp	en/lc/lc/52
+lc-53	53	Meowth	en/lc/lc/53
+lc-54	54	Metapod	en/lc/lc/54
+lc-55	55	Nidorina	en/lc/lc/55
+lc-56	56	Nidorino	en/lc/lc/56
+lc-57	57	Omanyte	en/lc/lc/57
+lc-58	58	Omastar	en/lc/lc/58
+lc-59	59	Primeape	en/lc/lc/59
+lc-6	6	Dark Persian	en/lc/lc/6
+lc-60	60	Rapidash	en/lc/lc/60
+lc-61	61	Raticate	en/lc/lc/61
+lc-62	62	Sandslash	en/lc/lc/62
+lc-63	63	Seadra	en/lc/lc/63
+lc-64	64	Snorlax	en/lc/lc/64
+lc-65	65	Tauros	en/lc/lc/65
+lc-66	66	Tentacruel	en/lc/lc/66
+lc-67	67	Abra	en/lc/lc/67
+lc-68	68	Bulbasaur	en/lc/lc/68
+lc-69	69	Caterpie	en/lc/lc/69
+lc-7	7	Dark Raichu	en/lc/lc/7
+lc-70	70	Charmander	en/lc/lc/70
+lc-71	71	Doduo	en/lc/lc/71
+lc-72	72	Dratini	en/lc/lc/72
+lc-73	73	Drowzee	en/lc/lc/73
+lc-74	74	Eevee	en/lc/lc/74
+lc-75	75	Exeggcute	en/lc/lc/75
+lc-76	76	Gastly	en/lc/lc/76
+lc-77	77	Geodude	en/lc/lc/77
+lc-78	78	Grimer	en/lc/lc/78
+lc-79	79	Machop	en/lc/lc/79
+lc-8	8	Dark Slowbro	en/lc/lc/8
+lc-80	80	Magnemite	en/lc/lc/80
+lc-81	81	Mankey	en/lc/lc/81
+lc-82	82	Nidoran ♀	en/lc/lc/82
+lc-83	83	Nidoran ♂	en/lc/lc/83
+lc-84	84	Onix	en/lc/lc/84
+lc-85	85	Pidgey	en/lc/lc/85
+lc-86	86	Pikachu	en/lc/lc/86
+lc-87	87	Ponyta	en/lc/lc/87
+lc-88	88	Psyduck	en/lc/lc/88
+lc-89	89	Rattata	en/lc/lc/89
+lc-9	9	Dark Vaporeon	en/lc/lc/9
+lc-90	90	Rhyhorn	en/lc/lc/90
+lc-91	91	Sandshrew	en/lc/lc/91
+lc-92	92	Seel	en/lc/lc/92
+lc-93	93	Slowpoke	en/lc/lc/93
+lc-94	94	Spearow	en/lc/lc/94
+lc-95	95	Squirtle	en/lc/lc/95
+lc-96	96	Tentacool	en/lc/lc/96
+lc-97	97	Voltorb	en/lc/lc/97
+lc-98	98	Vulpix	en/lc/lc/98
+lc-99	99	Weedle	en/lc/lc/99
 me01-001	001	Bulbasaur	pt/me/me01/001
 me01-002	002	Ivysaur	pt/me/me01/002
 me01-003	003	Mega Venusaur ex	pt/me/me01/003
@@ -4570,6 +7739,8 @@ mep-001	001	Meganium
 mep-002	002	Inteleon	
 mep-003	003	Alakazam	
 mep-004	004	Lunatone	
+mep-005	005	Drifloon	
+mep-006	006	Drifblim	
 mep-007	007	Psyduck	
 mep-008	008	Golduck	
 mep-009	009	Alakazam	
@@ -4581,6 +7752,8 @@ mep-014	014	Ceruledge
 mep-015	015	Zacian	
 mep-016	016	Flygon	
 mep-017	017	Toxtricity	
+mep-018	018	Cottonee	
+mep-019	019	Whimsicott	
 mep-020	020	Sneasel	
 mep-021	021	Weavile	
 mep-022	022	Charcadet	
@@ -4589,6 +7762,7 @@ mep-024	024	Oricorio ex
 mep-025	025	Mega Kangaskhan ex	
 mep-026	026	Meloetta	
 mep-027	027	Haunter	
+mep-028	028	Celebratory Fanfare	
 mep-029	029	Mega Charizard X ex	
 mep-030	030	Mega Charizard Y ex	
 mep-031	031	Zekrom do N	
@@ -4628,6 +7802,7 @@ mep-064	064	Serperior
 mep-065	065	Barbaracle	
 mep-066	066	Tyrantrum	
 mep-067	067	Doublade	
+mep-068	068	Makuhita	
 mep-069	069	Chikorita	
 mep-070	070	Tyrunt	
 mep-071	071	Mega Zygarde ex	
@@ -4637,6 +7812,7 @@ mep-074	074	Delphox
 mep-075	075	Ampharos	
 mep-076	076	Crobat	
 mep-077	077	Goodra	
+mep-078	078	Toxel	
 mep-079	079	Charmeleon	
 mep-080	080	Fennekin	
 mep-081	081	Mega Greninja ex	
@@ -4644,8 +7820,1177 @@ mep-082	082	Miraidon
 mep-083	083	Slowbro	
 mep-084	084	Dhelmise	
 mep-085	085	Bastiodon	
+mep-086	086	Slowpoke	
 mep-087	087	Binacle	
 mep-088	088	Zarude	
+mep-089	089	Mega Zeraora ex	
+mep-090	090	Mega Darkrai ex	
+mep-091	091	Mega Dragonite ex	
+mep-092	092	Paradise Resort	
+mep-093	093	Pikachu	
+mep-094	094	Alolan Exeggutor	
+mep-095	095	Lucario	
+mep-096	096	Moltres	
+mep-097	097	Articuno	
+mep-098	098	Zapdos	
+mep-099	099	Greninja ex	
+mep-100	100	Sylveon ex	
+mep-101	101	Nidorina	
+mep-102	102	Victini	
+mep-103	103	Zeraora	
+mep-104	104	Mewtwo	
+mep-105	105	Mew	
+mep-106	106	Ditto	
+mep-107	107	Pikachu ex	
+mep-108	108	Espeon ex	
+mep-109	109	Pikachu ex	
+mep-110	110	Umbreon ex	
+mep-120	120	Celebratory Fanfare	
+mep-Museum	Museum	Pikachu at the Museum	
+mfb-1	1	Bulbasaur	
+mfb-10	10	Charmeleon	
+mfb-11	11	Vulpix	
+mfb-12	12	Ninetales	
+mfb-13	13	Growlithe	
+mfb-14	14	Arcanine	
+mfb-15	15	Magmar	
+mfb-16	16	Fire Energy	
+mfb-17	17	Pikachu	
+mfb-18	18	Raichu	
+mfb-19	19	Magnemite	
+mfb-2	2	Ivysaur	
+mfb-20	20	Magneton	
+mfb-21	21	Voltorb	
+mfb-22	22	Electrode	
+mfb-23	23	Electabuzz	
+mfb-24	24	Lightning Energy	
+mfb-25	25	Squirtle	
+mfb-26	26	Wartortle	
+mfb-27	27	Poliwag	
+mfb-28	28	Poliwhirl	
+mfb-29	29	Magikarp	
+mfb-3	3	Oddish	
+mfb-30	30	Gyarados	
+mfb-31	31	Lapras	
+mfb-32	32	Water Energy	
+mfb-33	33	Potion	
+mfb-34	34	Switch	
+mfb-4	4	Gloom	
+mfb-5	5	Exeggcute	
+mfb-6	6	Exeggutor	
+mfb-7	7	Scyther	
+mfb-8	8	Grass Energy	
+mfb-9	9	Charmander	
+miscp-001	001	Ancient Mew	
+neo1-1	1	Ampharos	en/neo/neo1/1
+neo1-10	10	Meganium	en/neo/neo1/10
+neo1-100	100	Double Gust	en/neo/neo1/100
+neo1-101	101	Moo-Moo Milk	en/neo/neo1/101
+neo1-102	102	Pokémon March	en/neo/neo1/102
+neo1-103	103	Super Rod	en/neo/neo1/103
+neo1-104	104	Darkness Energy	en/neo/neo1/104
+neo1-105	105	Recycle Energy	en/neo/neo1/105
+neo1-106	106	Fighting Energy	en/neo/neo1/106
+neo1-107	107	Fire Energy	en/neo/neo1/107
+neo1-108	108	Grass Energy	en/neo/neo1/108
+neo1-109	109	Lightning Energy	en/neo/neo1/109
+neo1-11	11	Meganium	en/neo/neo1/11
+neo1-110	110	Psychic Energy	en/neo/neo1/110
+neo1-111	111	Water Energy	en/neo/neo1/111
+neo1-12	12	Pichu	en/neo/neo1/12
+neo1-13	13	Skarmory	en/neo/neo1/13
+neo1-14	14	Slowking	en/neo/neo1/14
+neo1-15	15	Steelix	en/neo/neo1/15
+neo1-16	16	Togetic	en/neo/neo1/16
+neo1-17	17	Typhlosion	en/neo/neo1/17
+neo1-18	18	Typhlosion	en/neo/neo1/18
+neo1-19	19	Metal Energy	en/neo/neo1/19
+neo1-2	2	Azumarill	en/neo/neo1/2
+neo1-20	20	Cleffa	en/neo/neo1/20
+neo1-21	21	Donphan	en/neo/neo1/21
+neo1-22	22	Elekid	en/neo/neo1/22
+neo1-23	23	Magby	en/neo/neo1/23
+neo1-24	24	Murkrow	en/neo/neo1/24
+neo1-25	25	Sneasel	en/neo/neo1/25
+neo1-26	26	Aipom	en/neo/neo1/26
+neo1-27	27	Ariados	en/neo/neo1/27
+neo1-28	28	Bayleef	en/neo/neo1/28
+neo1-29	29	Bayleef	en/neo/neo1/29
+neo1-3	3	Bellossom	en/neo/neo1/3
+neo1-30	30	Clefairy	en/neo/neo1/30
+neo1-31	31	Croconaw	en/neo/neo1/31
+neo1-32	32	Croconaw	en/neo/neo1/32
+neo1-33	33	Electabuzz	en/neo/neo1/33
+neo1-34	34	Flaaffy	en/neo/neo1/34
+neo1-35	35	Furret	en/neo/neo1/35
+neo1-36	36	Gloom	en/neo/neo1/36
+neo1-37	37	Granbull	en/neo/neo1/37
+neo1-38	38	Lanturn	en/neo/neo1/38
+neo1-39	39	Ledian	en/neo/neo1/39
+neo1-4	4	Feraligatr	en/neo/neo1/4
+neo1-40	40	Magmar	en/neo/neo1/40
+neo1-41	41	Miltank	en/neo/neo1/41
+neo1-42	42	Noctowl	en/neo/neo1/42
+neo1-43	43	Phanpy	en/neo/neo1/43
+neo1-44	44	Piloswine	en/neo/neo1/44
+neo1-45	45	Quagsire	en/neo/neo1/45
+neo1-46	46	Quilava	en/neo/neo1/46
+neo1-47	47	Quilava	en/neo/neo1/47
+neo1-48	48	Seadra	en/neo/neo1/48
+neo1-49	49	Skiploom	en/neo/neo1/49
+neo1-5	5	Feraligatr	en/neo/neo1/5
+neo1-50	50	Sunflora	en/neo/neo1/50
+neo1-51	51	Togepi	en/neo/neo1/51
+neo1-52	52	Xatu	en/neo/neo1/52
+neo1-53	53	Chikorita	en/neo/neo1/53
+neo1-54	54	Chikorita	en/neo/neo1/54
+neo1-55	55	Chinchou	en/neo/neo1/55
+neo1-56	56	Cyndaquil	en/neo/neo1/56
+neo1-57	57	Cyndaquil	en/neo/neo1/57
+neo1-58	58	Girafarig	en/neo/neo1/58
+neo1-59	59	Gligar	en/neo/neo1/59
+neo1-6	6	Heracross	en/neo/neo1/6
+neo1-60	60	Hoothoot	en/neo/neo1/60
+neo1-61	61	Hoppip	en/neo/neo1/61
+neo1-62	62	Horsea	en/neo/neo1/62
+neo1-63	63	Ledyba	en/neo/neo1/63
+neo1-64	64	Mantine	en/neo/neo1/64
+neo1-65	65	Mareep	en/neo/neo1/65
+neo1-66	66	Marill	en/neo/neo1/66
+neo1-67	67	Natu	en/neo/neo1/67
+neo1-68	68	Oddish	en/neo/neo1/68
+neo1-69	69	Onix	en/neo/neo1/69
+neo1-7	7	Jumpluff	en/neo/neo1/7
+neo1-70	70	Pikachu	en/neo/neo1/70
+neo1-71	71	Sentret	en/neo/neo1/71
+neo1-72	72	Shuckle	en/neo/neo1/72
+neo1-73	73	Slowpoke	en/neo/neo1/73
+neo1-74	74	Snubbull	en/neo/neo1/74
+neo1-75	75	Spinarak	en/neo/neo1/75
+neo1-76	76	Stantler	en/neo/neo1/76
+neo1-77	77	Sudowoodo	en/neo/neo1/77
+neo1-78	78	Sunkern	en/neo/neo1/78
+neo1-79	79	Swinub	en/neo/neo1/79
+neo1-8	8	Kingdra	en/neo/neo1/8
+neo1-80	80	Totodile	en/neo/neo1/80
+neo1-81	81	Totodile	en/neo/neo1/81
+neo1-82	82	Wooper	en/neo/neo1/82
+neo1-83	83	Arcade Game	en/neo/neo1/83
+neo1-84	84	Ecogym	en/neo/neo1/84
+neo1-85	85	Energy Charge	en/neo/neo1/85
+neo1-86	86	Focus Band	en/neo/neo1/86
+neo1-87	87	Mary	en/neo/neo1/87
+neo1-88	88	PokéGear	en/neo/neo1/88
+neo1-89	89	Super Energy Retrieval	en/neo/neo1/89
+neo1-9	9	Lugia	en/neo/neo1/9
+neo1-90	90	Time Capsule	en/neo/neo1/90
+neo1-91	91	Bill's Teleporter	en/neo/neo1/91
+neo1-92	92	Card-Flip Game	en/neo/neo1/92
+neo1-93	93	Gold Berry	en/neo/neo1/93
+neo1-94	94	Miracle Berry	en/neo/neo1/94
+neo1-95	95	New Pokédex	en/neo/neo1/95
+neo1-96	96	Professor Elm	en/neo/neo1/96
+neo1-97	97	Sprout Tower	en/neo/neo1/97
+neo1-98	98	Super Scoop Up	en/neo/neo1/98
+neo1-99	99	Berry	en/neo/neo1/99
+neo2-1	1	Espeon	en/neo/neo2/1
+neo2-10	10	Scizor	en/neo/neo2/10
+neo2-11	11	Smeargle	en/neo/neo2/11
+neo2-12	12	Tyranitar	en/neo/neo2/12
+neo2-13	13	Umbreon	en/neo/neo2/13
+neo2-14	14	Unown [A]	en/neo/neo2/14
+neo2-15	15	Ursaring	en/neo/neo2/15
+neo2-16	16	Wobbuffet	en/neo/neo2/16
+neo2-17	17	Yanma	en/neo/neo2/17
+neo2-18	18	Beedrill	en/neo/neo2/18
+neo2-19	19	Butterfree	en/neo/neo2/19
+neo2-2	2	Forretress	en/neo/neo2/2
+neo2-20	20	Espeon	en/neo/neo2/20
+neo2-21	21	Forretress	en/neo/neo2/21
+neo2-22	22	Hitmontop	en/neo/neo2/22
+neo2-23	23	Houndoom	en/neo/neo2/23
+neo2-24	24	Houndour	en/neo/neo2/24
+neo2-25	25	Kabutops	en/neo/neo2/25
+neo2-26	26	Magnemite	en/neo/neo2/26
+neo2-27	27	Politoed	en/neo/neo2/27
+neo2-28	28	Poliwrath	en/neo/neo2/28
+neo2-29	29	Scizor	en/neo/neo2/29
+neo2-3	3	Hitmontop	en/neo/neo2/3
+neo2-30	30	Smeargle	en/neo/neo2/30
+neo2-31	31	Tyranitar	en/neo/neo2/31
+neo2-32	32	Umbreon	en/neo/neo2/32
+neo2-33	33	Unown [A]	en/neo/neo2/33
+neo2-34	34	Ursaring	en/neo/neo2/34
+neo2-35	35	Wobbuffet	en/neo/neo2/35
+neo2-36	36	Yanma	en/neo/neo2/36
+neo2-37	37	Corsola	en/neo/neo2/37
+neo2-38	38	Eevee	en/neo/neo2/38
+neo2-39	39	Houndour	en/neo/neo2/39
+neo2-4	4	Houndoom	en/neo/neo2/4
+neo2-40	40	Igglybuff	en/neo/neo2/40
+neo2-41	41	Kakuna	en/neo/neo2/41
+neo2-42	42	Metapod	en/neo/neo2/42
+neo2-43	43	Omastar	en/neo/neo2/43
+neo2-44	44	Poliwhirl	en/neo/neo2/44
+neo2-45	45	Pupitar	en/neo/neo2/45
+neo2-46	46	Scyther	en/neo/neo2/46
+neo2-47	47	Unown [D]	en/neo/neo2/47
+neo2-48	48	Unown [F]	en/neo/neo2/48
+neo2-49	49	Unown [M]	en/neo/neo2/49
+neo2-5	5	Houndour	en/neo/neo2/5
+neo2-50	50	Unown [N]	en/neo/neo2/50
+neo2-51	51	Unown [U]	en/neo/neo2/51
+neo2-52	52	Xatu	en/neo/neo2/52
+neo2-53	53	Caterpie	en/neo/neo2/53
+neo2-54	54	Dunsparce	en/neo/neo2/54
+neo2-55	55	Hoppip	en/neo/neo2/55
+neo2-56	56	Kabuto	en/neo/neo2/56
+neo2-57	57	Larvitar	en/neo/neo2/57
+neo2-58	58	Mareep	en/neo/neo2/58
+neo2-59	59	Natu	en/neo/neo2/59
+neo2-6	6	Kabutops	en/neo/neo2/6
+neo2-60	60	Omanyte	en/neo/neo2/60
+neo2-61	61	Pineco	en/neo/neo2/61
+neo2-62	62	Poliwag	en/neo/neo2/62
+neo2-63	63	Sentret	en/neo/neo2/63
+neo2-64	64	Spinarak	en/neo/neo2/64
+neo2-65	65	Teddiursa	en/neo/neo2/65
+neo2-66	66	Tyrogue	en/neo/neo2/66
+neo2-67	67	Unown [E]	en/neo/neo2/67
+neo2-68	68	Unown [I]	en/neo/neo2/68
+neo2-69	69	Unown [O]	en/neo/neo2/69
+neo2-7	7	Magnemite	en/neo/neo2/7
+neo2-70	70	Weedle	en/neo/neo2/70
+neo2-71	71	Wooper	en/neo/neo2/71
+neo2-72	72	Fossil Egg	en/neo/neo2/72
+neo2-73	73	Hyper Devolution Spray	en/neo/neo2/73
+neo2-74	74	Ruin Wall	en/neo/neo2/74
+neo2-75	75	Energy Ark	en/neo/neo2/75
+neo2-8	8	Politoed	en/neo/neo2/8
+neo2-9	9	Poliwrath	en/neo/neo2/9
+neo3-1	1	Ampharos	en/neo/neo3/1
+neo3-10	10	Magneton	en/neo/neo3/10
+neo3-11	11	Misdreavus	en/neo/neo3/11
+neo3-12	12	Porygon2	en/neo/neo3/12
+neo3-13	13	Raikou	en/neo/neo3/13
+neo3-14	14	Suicune	en/neo/neo3/14
+neo3-15	15	Aerodactyl	en/neo/neo3/15
+neo3-16	16	Celebi	en/neo/neo3/16
+neo3-17	17	Entei	en/neo/neo3/17
+neo3-18	18	Ho-oh	en/neo/neo3/18
+neo3-19	19	Kingdra	en/neo/neo3/19
+neo3-2	2	Blissey	en/neo/neo3/2
+neo3-20	20	Lugia	en/neo/neo3/20
+neo3-21	21	Raichu	en/neo/neo3/21
+neo3-22	22	Raikou	en/neo/neo3/22
+neo3-23	23	Skarmory	en/neo/neo3/23
+neo3-24	24	Sneasel	en/neo/neo3/24
+neo3-25	25	Starmie	en/neo/neo3/25
+neo3-26	26	Sudowoodo	en/neo/neo3/26
+neo3-27	27	Suicune	en/neo/neo3/27
+neo3-28	28	Flaaffy	en/neo/neo3/28
+neo3-29	29	Golbat	en/neo/neo3/29
+neo3-3	3	Celebi	en/neo/neo3/3
+neo3-30	30	Graveler	en/neo/neo3/30
+neo3-31	31	Jynx	en/neo/neo3/31
+neo3-32	32	Lanturn	en/neo/neo3/32
+neo3-33	33	Magcargo	en/neo/neo3/33
+neo3-34	34	Octillery	en/neo/neo3/34
+neo3-35	35	Parasect	en/neo/neo3/35
+neo3-36	36	Piloswine	en/neo/neo3/36
+neo3-37	37	Seaking	en/neo/neo3/37
+neo3-38	38	Stantler	en/neo/neo3/38
+neo3-39	39	Unown [B]	en/neo/neo3/39
+neo3-4	4	Crobat	en/neo/neo3/4
+neo3-40	40	Unown [Y]	en/neo/neo3/40
+neo3-41	41	Aipom	en/neo/neo3/41
+neo3-42	42	Chinchou	en/neo/neo3/42
+neo3-43	43	Farfetch'd	en/neo/neo3/43
+neo3-44	44	Geodude	en/neo/neo3/44
+neo3-45	45	Goldeen	en/neo/neo3/45
+neo3-46	46	Murkrow	en/neo/neo3/46
+neo3-47	47	Paras	en/neo/neo3/47
+neo3-48	48	Quagsire	en/neo/neo3/48
+neo3-49	49	Qwilfish	en/neo/neo3/49
+neo3-5	5	Delibird	en/neo/neo3/5
+neo3-50	50	Remoraid	en/neo/neo3/50
+neo3-51	51	Shuckle	en/neo/neo3/51
+neo3-52	52	Skiploom	en/neo/neo3/52
+neo3-53	53	Slugma	en/neo/neo3/53
+neo3-54	54	Smoochum	en/neo/neo3/54
+neo3-55	55	Snubbull	en/neo/neo3/55
+neo3-56	56	Staryu	en/neo/neo3/56
+neo3-57	57	Swinub	en/neo/neo3/57
+neo3-58	58	Unown [K]	en/neo/neo3/58
+neo3-59	59	Zubat	en/neo/neo3/59
+neo3-6	6	Entei	en/neo/neo3/6
+neo3-60	60	Balloon Berry	en/neo/neo3/60
+neo3-61	61	Healing Field	en/neo/neo3/61
+neo3-62	62	Pokémon Breeder Fields	en/neo/neo3/62
+neo3-63	63	Rocket's Hideout	en/neo/neo3/63
+neo3-64	64	Old Rod	en/neo/neo3/64
+neo3-65	65	Shining Gyarados	en/neo/neo3/65
+neo3-66	66	Shining Magikarp	en/neo/neo3/66
+neo3-7	7	Ho-oh	en/neo/neo3/7
+neo3-8	8	Houndoom	en/neo/neo3/8
+neo3-9	9	Jumpluff	en/neo/neo3/9
+neo4-1	1	Dark Ampharos	en/neo/neo4/1
+neo4-10	10	Dark Typhlosion	en/neo/neo4/10
+neo4-100	100	Lucky Stadium	en/neo/neo4/100
+neo4-101	101	Magnifier	en/neo/neo4/101
+neo4-102	102	Pokémon Personality Test	en/neo/neo4/102
+neo4-103	103	Team Rocket's Evil Deeds	en/neo/neo4/103
+neo4-104	104	Heal Powder	en/neo/neo4/104
+neo4-105	105	Mail from Bill	en/neo/neo4/105
+neo4-106	106	Shining Celebi	en/neo/neo4/106
+neo4-107	107	Shining Charizard	en/neo/neo4/107
+neo4-108	108	Shining Kabutops	en/neo/neo4/108
+neo4-109	109	Shining Mewtwo	en/neo/neo4/109
+neo4-11	11	Dark Tyranitar	en/neo/neo4/11
+neo4-110	110	Shining Noctowl	en/neo/neo4/110
+neo4-111	111	Shining Raichu	en/neo/neo4/111
+neo4-112	112	Shining Steelix	en/neo/neo4/112
+neo4-113	113	Shining Tyranitar	en/neo/neo4/113
+neo4-12	12	Light Arcanine	en/neo/neo4/12
+neo4-13	13	Light Azumarill	en/neo/neo4/13
+neo4-14	14	Light Dragonite	en/neo/neo4/14
+neo4-15	15	Light Togetic	en/neo/neo4/15
+neo4-16	16	Miracle Energy	en/neo/neo4/16
+neo4-17	17	Dark Ariados	en/neo/neo4/17
+neo4-18	18	Dark Magcargo	en/neo/neo4/18
+neo4-19	19	Dark Omastar	en/neo/neo4/19
+neo4-2	2	Dark Crobat	en/neo/neo4/2
+neo4-20	20	Dark Slowking	en/neo/neo4/20
+neo4-21	21	Dark Ursaring	en/neo/neo4/21
+neo4-22	22	Light Dragonair	en/neo/neo4/22
+neo4-23	23	Light Lanturn	en/neo/neo4/23
+neo4-24	24	Light Ledian	en/neo/neo4/24
+neo4-25	25	Light Machamp	en/neo/neo4/25
+neo4-26	26	Light Piloswine	en/neo/neo4/26
+neo4-27	27	Unown [G]	en/neo/neo4/27
+neo4-28	28	Unown [H]	en/neo/neo4/28
+neo4-29	29	Unown [W]	en/neo/neo4/29
+neo4-3	3	Dark Donphan	en/neo/neo4/3
+neo4-30	30	Unown [X]	en/neo/neo4/30
+neo4-31	31	Chansey	en/neo/neo4/31
+neo4-32	32	Dark Croconaw	en/neo/neo4/32
+neo4-33	33	Dark Exeggutor	en/neo/neo4/33
+neo4-34	34	Dark Flaaffy	en/neo/neo4/34
+neo4-35	35	Dark Forretress	en/neo/neo4/35
+neo4-36	36	Dark Haunter	en/neo/neo4/36
+neo4-37	37	Dark Omanyte	en/neo/neo4/37
+neo4-38	38	Dark Pupitar	en/neo/neo4/38
+neo4-39	39	Dark Quilava	en/neo/neo4/39
+neo4-4	4	Dark Espeon	en/neo/neo4/4
+neo4-40	40	Dark Wigglytuff	en/neo/neo4/40
+neo4-41	41	Heracross	en/neo/neo4/41
+neo4-42	42	Hitmonlee	en/neo/neo4/42
+neo4-43	43	Houndour	en/neo/neo4/43
+neo4-44	44	Jigglypuff	en/neo/neo4/44
+neo4-45	45	Light Dewgong	en/neo/neo4/45
+neo4-46	46	Light Flareon	en/neo/neo4/46
+neo4-47	47	Light Golduck	en/neo/neo4/47
+neo4-48	48	Light Jolteon	en/neo/neo4/48
+neo4-49	49	Light Machoke	en/neo/neo4/49
+neo4-5	5	Dark Feraligatr	en/neo/neo4/5
+neo4-50	50	Light Ninetales	en/neo/neo4/50
+neo4-51	51	Light Slowbro	en/neo/neo4/51
+neo4-52	52	Light Vaporeon	en/neo/neo4/52
+neo4-53	53	Light Venomoth	en/neo/neo4/53
+neo4-54	54	Light Wigglytuff	en/neo/neo4/54
+neo4-55	55	Scyther	en/neo/neo4/55
+neo4-56	56	Togepi	en/neo/neo4/56
+neo4-57	57	Unown [C]	en/neo/neo4/57
+neo4-58	58	Unown [P]	en/neo/neo4/58
+neo4-59	59	Unown [Q]	en/neo/neo4/59
+neo4-6	6	Dark Gengar	en/neo/neo4/6
+neo4-60	60	Unown [Z]	en/neo/neo4/60
+neo4-61	61	Cyndaquil	en/neo/neo4/61
+neo4-62	62	Dark Octillery	en/neo/neo4/62
+neo4-63	63	Dratini	en/neo/neo4/63
+neo4-64	64	Exeggcute	en/neo/neo4/64
+neo4-65	65	Gastly	en/neo/neo4/65
+neo4-66	66	Girafarig	en/neo/neo4/66
+neo4-67	67	Gligar	en/neo/neo4/67
+neo4-68	68	Growlithe	en/neo/neo4/68
+neo4-69	69	Hitmonchan	en/neo/neo4/69
+neo4-7	7	Dark Houndoom	en/neo/neo4/7
+neo4-70	70	Larvitar	en/neo/neo4/70
+neo4-71	71	Ledyba	en/neo/neo4/71
+neo4-72	72	Light Sunflora	en/neo/neo4/72
+neo4-73	73	Machop	en/neo/neo4/73
+neo4-74	74	Mantine	en/neo/neo4/74
+neo4-75	75	Mareep	en/neo/neo4/75
+neo4-76	76	Phanpy	en/neo/neo4/76
+neo4-77	77	Pineco	en/neo/neo4/77
+neo4-78	78	Porygon	en/neo/neo4/78
+neo4-79	79	Psyduck	en/neo/neo4/79
+neo4-8	8	Dark Porygon2	en/neo/neo4/8
+neo4-80	80	Remoraid	en/neo/neo4/80
+neo4-81	81	Seel	en/neo/neo4/81
+neo4-82	82	Slugma	en/neo/neo4/82
+neo4-83	83	Sunkern	en/neo/neo4/83
+neo4-84	84	Swinub	en/neo/neo4/84
+neo4-85	85	Totodile	en/neo/neo4/85
+neo4-86	86	Unown [L]	en/neo/neo4/86
+neo4-87	87	Unown [S]	en/neo/neo4/87
+neo4-88	88	Unown [T]	en/neo/neo4/88
+neo4-89	89	Unown [V]	en/neo/neo4/89
+neo4-9	9	Dark Scizor	en/neo/neo4/9
+neo4-90	90	Venonat	en/neo/neo4/90
+neo4-91	91	Vulpix	en/neo/neo4/91
+neo4-92	92	Broken Ground Gym	en/neo/neo4/92
+neo4-93	93	EXP.ALL	en/neo/neo4/93
+neo4-94	94	Impostor Professor Oak's Invention	en/neo/neo4/94
+neo4-95	95	Radio Tower	en/neo/neo4/95
+neo4-96	96	Thought Wave Machine (Rocket's Secret Machine)	en/neo/neo4/96
+neo4-97	97	Counterattack Claws	en/neo/neo4/97
+neo4-98	98	Energy Amplifier	en/neo/neo4/98
+neo4-99	99	Energy Stadium	en/neo/neo4/99
+np-1	1	Kyogre ex	en/pop/np/1
+np-10	10	Mudkip	en/pop/np/10
+np-11	11	Marshtomp	en/pop/np/11
+np-12	12	Pikachu	en/pop/np/12
+np-13	13	Meowth	en/pop/np/13
+np-14	14	Latias	en/pop/np/14
+np-15	15	Latios	en/pop/np/15
+np-16	16	Treecko	en/pop/np/16
+np-17	17	Torchic	en/pop/np/17
+np-18	18	Mudkip	en/pop/np/18
+np-19	19	Whismur	en/pop/np/19
+np-2	2	Groudon ex	en/pop/np/2
+np-20	20	Ludicolo	en/pop/np/20
+np-21	21	Jirachi	en/pop/np/21
+np-22	22	Beldum	en/pop/np/22
+np-23	23	Metang	en/pop/np/23
+np-24	24	Chimecho	en/pop/np/24
+np-25	25	Flygon	en/pop/np/25
+np-26	26	Tropical Wind	en/pop/np/26
+np-27	27	Tropical Tidal Wave	en/pop/np/27
+np-28	28	Championship Arena	en/pop/np/28
+np-29	29	Celebi	en/pop/np/29
+np-3	3	Treecko	en/pop/np/3
+np-30	30	Suicune	en/pop/np/30
+np-31	31	Moltres ex	en/pop/np/31
+np-32	32	Articuno ex	en/pop/np/32
+np-33	33	Zapdos ex	en/pop/np/33
+np-34	34	Typhlosion	en/pop/np/34
+np-35	35	Pikachu δ	en/pop/np/35
+np-36	36	Tropical Tidal Wave	en/pop/np/36
+np-37	37	Kyogre ex	en/pop/np/37
+np-38	38	Groudon ex	en/pop/np/38
+np-39	39	Rayquaza ex	en/pop/np/39
+np-4	4	Grovyle	en/pop/np/4
+np-40	40	Mew	en/pop/np/40
+np-5	5	Mudkip	en/pop/np/5
+np-6	6	Torchic	en/pop/np/6
+np-7	7	Treecko	en/pop/np/7
+np-8	8	Torchic	en/pop/np/8
+np-9	9	Combusken	en/pop/np/9
+pl1-1	1	Ampharos	en/pl/pl1/1
+pl1-10	10	Giratina	en/pl/pl1/10
+pl1-100	100	Torkoal	en/pl/pl1/100
+pl1-101	101	Turtwig	en/pl/pl1/101
+pl1-102	102	Vulpix	en/pl/pl1/102
+pl1-103	103	Wurmple	en/pl/pl1/103
+pl1-104	104	Broken Time-Space	en/pl/pl1/104
+pl1-105	105	Cyrus's Conspiracy	en/pl/pl1/105
+pl1-106	106	Galactic HQ	en/pl/pl1/106
+pl1-107	107	Level Max	en/pl/pl1/107
+pl1-108	108	Life Herb	en/pl/pl1/108
+pl1-109	109	Looker's Investigation	en/pl/pl1/109
+pl1-11	11	Manectric	en/pl/pl1/11
+pl1-110	110	Memory Berry	en/pl/pl1/110
+pl1-111	111	Miasma Valley	en/pl/pl1/111
+pl1-112	112	PlusPower	en/pl/pl1/112
+pl1-113	113	Poké Ball	en/pl/pl1/113
+pl1-114	114	Pokédex HANDY910is	en/pl/pl1/114
+pl1-115	115	Pokémon Rescue	en/pl/pl1/115
+pl1-116	116	Team Galactic's Invention G-101 Energy Gain	en/pl/pl1/116
+pl1-117	117	Team Galactic's Invention G-103 Power Spray	en/pl/pl1/117
+pl1-118	118	Team Galactic's Invention G-105 Poké Turn	en/pl/pl1/118
+pl1-119	119	Armor Fossil	en/pl/pl1/119
+pl1-12	12	Palkia G	en/pl/pl1/12
+pl1-120	120	Skull Fossil	en/pl/pl1/120
+pl1-121	121	Rainbow Energy	en/pl/pl1/121
+pl1-122	122	Dialga G LV.X	en/pl/pl1/122
+pl1-123	123	Drapion LV.X	en/pl/pl1/123
+pl1-124	124	Giratina LV.X	en/pl/pl1/124
+pl1-125	125	Palkia G LV.X	en/pl/pl1/125
+pl1-126	126	Shaymin LV.X	en/pl/pl1/126
+pl1-127	127	Shaymin LV.X	en/pl/pl1/127
+pl1-128	128	Electabuzz	en/pl/pl1/128
+pl1-129	129	Hitmonchan	en/pl/pl1/129
+pl1-13	13	Rampardos	en/pl/pl1/13
+pl1-130	130	Scyther	en/pl/pl1/130
+pl1-14	14	Shaymin	en/pl/pl1/14
+pl1-15	15	Shaymin	en/pl/pl1/15
+pl1-16	16	Slaking	en/pl/pl1/16
+pl1-17	17	Weavile G	en/pl/pl1/17
+pl1-18	18	Altaria	en/pl/pl1/18
+pl1-19	19	Banette	en/pl/pl1/19
+pl1-2	2	Blastoise	en/pl/pl1/2
+pl1-20	20	Bastiodon	en/pl/pl1/20
+pl1-21	21	Beautifly	en/pl/pl1/21
+pl1-22	22	Blissey	en/pl/pl1/22
+pl1-23	23	Dialga	en/pl/pl1/23
+pl1-24	24	Dugtrio	en/pl/pl1/24
+pl1-25	25	Dustox	en/pl/pl1/25
+pl1-26	26	Empoleon	en/pl/pl1/26
+pl1-27	27	Giratina	en/pl/pl1/27
+pl1-28	28	Giratina	en/pl/pl1/28
+pl1-29	29	Golduck	en/pl/pl1/29
+pl1-3	3	Blaziken	en/pl/pl1/3
+pl1-30	30	Gyarados G	en/pl/pl1/30
+pl1-31	31	Infernape	en/pl/pl1/31
+pl1-32	32	Kricketune	en/pl/pl1/32
+pl1-33	33	Lickilicky	en/pl/pl1/33
+pl1-34	34	Ludicolo	en/pl/pl1/34
+pl1-35	35	Luvdisc	en/pl/pl1/35
+pl1-36	36	Ninetales	en/pl/pl1/36
+pl1-37	37	Palkia	en/pl/pl1/37
+pl1-38	38	Shaymin	en/pl/pl1/38
+pl1-39	39	Torterra	en/pl/pl1/39
+pl1-4	4	Delcatty	en/pl/pl1/4
+pl1-40	40	Toxicroak G	en/pl/pl1/40
+pl1-41	41	Bronzong G	en/pl/pl1/41
+pl1-42	42	Cacturne	en/pl/pl1/42
+pl1-43	43	Carnivine	en/pl/pl1/43
+pl1-44	44	Cascoon	en/pl/pl1/44
+pl1-45	45	Combusken	en/pl/pl1/45
+pl1-46	46	Cranidos	en/pl/pl1/46
+pl1-47	47	Crobat G	en/pl/pl1/47
+pl1-48	48	Flaaffy	en/pl/pl1/48
+pl1-49	49	Grotle	en/pl/pl1/49
+pl1-5	5	Dialga	en/pl/pl1/5
+pl1-50	50	Houndoom G	en/pl/pl1/50
+pl1-51	51	Kirlia	en/pl/pl1/51
+pl1-52	52	Lombre	en/pl/pl1/52
+pl1-53	53	Lucario	en/pl/pl1/53
+pl1-54	54	Mightyena	en/pl/pl1/54
+pl1-55	55	Mismagius	en/pl/pl1/55
+pl1-56	56	Monferno	en/pl/pl1/56
+pl1-57	57	Muk	en/pl/pl1/57
+pl1-58	58	Octillery	en/pl/pl1/58
+pl1-59	59	Prinplup	en/pl/pl1/59
+pl1-6	6	Dialga	en/pl/pl1/6
+pl1-60	60	Probopass	en/pl/pl1/60
+pl1-61	61	Seviper	en/pl/pl1/61
+pl1-62	62	Shieldon	en/pl/pl1/62
+pl1-63	63	Silcoon	en/pl/pl1/63
+pl1-64	64	Vigoroth	en/pl/pl1/64
+pl1-65	65	Wartortle	en/pl/pl1/65
+pl1-66	66	Zangoose	en/pl/pl1/66
+pl1-67	67	Cacnea	en/pl/pl1/67
+pl1-68	68	Carnivine	en/pl/pl1/68
+pl1-69	69	Chansey	en/pl/pl1/69
+pl1-7	7	Dialga G	en/pl/pl1/7
+pl1-70	70	Chimchar	en/pl/pl1/70
+pl1-71	71	Combee	en/pl/pl1/71
+pl1-72	72	Diglett	en/pl/pl1/72
+pl1-73	73	Dunsparce	en/pl/pl1/73
+pl1-74	74	Electrike	en/pl/pl1/74
+pl1-75	75	Grimer	en/pl/pl1/75
+pl1-76	76	Happiny	en/pl/pl1/76
+pl1-77	77	Honchkrow G	en/pl/pl1/77
+pl1-78	78	Kricketot	en/pl/pl1/78
+pl1-79	79	Lapras	en/pl/pl1/79
+pl1-8	8	Gardevoir	en/pl/pl1/8
+pl1-80	80	Lickitung	en/pl/pl1/80
+pl1-81	81	Lotad	en/pl/pl1/81
+pl1-82	82	Mareep	en/pl/pl1/82
+pl1-83	83	Misdreavus	en/pl/pl1/83
+pl1-84	84	Nosepass	en/pl/pl1/84
+pl1-85	85	Piplup	en/pl/pl1/85
+pl1-86	86	Poochyena	en/pl/pl1/86
+pl1-87	87	Psyduck	en/pl/pl1/87
+pl1-88	88	Purugly G	en/pl/pl1/88
+pl1-89	89	Ralts	en/pl/pl1/89
+pl1-9	9	Giratina	en/pl/pl1/9
+pl1-90	90	Remoraid	en/pl/pl1/90
+pl1-91	91	Riolu	en/pl/pl1/91
+pl1-92	92	Shuppet	en/pl/pl1/92
+pl1-93	93	Skitty	en/pl/pl1/93
+pl1-94	94	Skuntank G	en/pl/pl1/94
+pl1-95	95	Slakoth	en/pl/pl1/95
+pl1-96	96	Squirtle	en/pl/pl1/96
+pl1-97	97	Swablu	en/pl/pl1/97
+pl1-98	98	Tauros	en/pl/pl1/98
+pl1-99	99	Torchic	en/pl/pl1/99
+pl1-SH4	SH4	Lotad	en/pl/pl1/SH4
+pl1-SH5	SH5	Swablu	en/pl/pl1/SH5
+pl1-SH6	SH6	Vulpix	en/pl/pl1/SH6
+pl2-1	1	Arcanine	en/pl/pl2/1
+pl2-10	10	Mismagius GL	en/pl/pl2/10
+pl2-100	100	Metal Energy	en/pl/pl2/100
+pl2-101	101	SP Energy	en/pl/pl2/101
+pl2-102	102	Upper Energy	en/pl/pl2/102
+pl2-103	103	Alakazam E4 LV.X	en/pl/pl2/103
+pl2-104	104	Floatzel GL LV.X	en/pl/pl2/104
+pl2-105	105	Flygon LV.X	en/pl/pl2/105
+pl2-106	106	Gallade E4 LV.X	en/pl/pl2/106
+pl2-107	107	Hippowdon LV.X	en/pl/pl2/107
+pl2-108	108	Infernape E4 LV.X	en/pl/pl2/108
+pl2-109	109	Luxray GL LV.X	en/pl/pl2/109
+pl2-11	11	Rampardos GL	en/pl/pl2/11
+pl2-110	110	Mismagius GL LV.X	en/pl/pl2/110
+pl2-111	111	Snorlax LV.X	en/pl/pl2/111
+pl2-112	112	Pikachu	en/pl/pl2/112
+pl2-113	113	Flying Pikachu	en/pl/pl2/113
+pl2-114	114	Surfing Pikachu	en/pl/pl2/114
+pl2-12	12	Roserade GL	en/pl/pl2/12
+pl2-13	13	Shiftry	en/pl/pl2/13
+pl2-14	14	Aggron	en/pl/pl2/14
+pl2-15	15	Beedrill	en/pl/pl2/15
+pl2-16	16	Bronzong E4	en/pl/pl2/16
+pl2-17	17	Drapion E4	en/pl/pl2/17
+pl2-18	18	Espeon E4	en/pl/pl2/18
+pl2-19	19	Flareon	en/pl/pl2/19
+pl2-2	2	Bastiodon GL	en/pl/pl2/2
+pl2-20	20	Gallade E4	en/pl/pl2/20
+pl2-21	21	Gastrodon East Sea	en/pl/pl2/21
+pl2-22	22	Gastrodon West Sea	en/pl/pl2/22
+pl2-23	23	Golem E4	en/pl/pl2/23
+pl2-24	24	Heracross E4	en/pl/pl2/24
+pl2-25	25	Hippowdon	en/pl/pl2/25
+pl2-26	26	Jolteon	en/pl/pl2/26
+pl2-27	27	Mamoswine GL	en/pl/pl2/27
+pl2-28	28	Mr. Mime E4	en/pl/pl2/28
+pl2-29	29	Nidoking	en/pl/pl2/29
+pl2-3	3	Darkrai G	en/pl/pl2/3
+pl2-30	30	Nidoqueen	en/pl/pl2/30
+pl2-31	31	Raichu GL	en/pl/pl2/31
+pl2-32	32	Rhyperior E4	en/pl/pl2/32
+pl2-33	33	Snorlax	en/pl/pl2/33
+pl2-34	34	Vaporeon	en/pl/pl2/34
+pl2-35	35	Vespiquen E4	en/pl/pl2/35
+pl2-36	36	Walrein	en/pl/pl2/36
+pl2-37	37	Yanmega E4	en/pl/pl2/37
+pl2-38	38	Alakazam E4	en/pl/pl2/38
+pl2-39	39	Electrode G	en/pl/pl2/39
+pl2-4	4	Floatzel GL	en/pl/pl2/4
+pl2-40	40	Gengar GL	en/pl/pl2/40
+pl2-41	41	Glaceon	en/pl/pl2/41
+pl2-42	42	Hippowdon E4	en/pl/pl2/42
+pl2-43	43	Infernape E4	en/pl/pl2/43
+pl2-44	44	Lairon	en/pl/pl2/44
+pl2-45	45	Leafeon	en/pl/pl2/45
+pl2-46	46	Machamp GL	en/pl/pl2/46
+pl2-47	47	Rapidash E4	en/pl/pl2/47
+pl2-48	48	Scizor E4	en/pl/pl2/48
+pl2-49	49	Sharpedo	en/pl/pl2/49
+pl2-5	5	Flygon	en/pl/pl2/5
+pl2-50	50	Starmie	en/pl/pl2/50
+pl2-51	51	Steelix GL	en/pl/pl2/51
+pl2-52	52	Tropius	en/pl/pl2/52
+pl2-53	53	Vibrava	en/pl/pl2/53
+pl2-54	54	Whiscash E4	en/pl/pl2/54
+pl2-55	55	Aerodactyl GL	en/pl/pl2/55
+pl2-56	56	Ambipom G	en/pl/pl2/56
+pl2-57	57	Aron	en/pl/pl2/57
+pl2-58	58	Carvanha	en/pl/pl2/58
+pl2-59	59	Eevee	en/pl/pl2/59
+pl2-6	6	Froslass GL	en/pl/pl2/6
+pl2-60	60	Flareon E4	en/pl/pl2/60
+pl2-61	61	Forretress G	en/pl/pl2/61
+pl2-62	62	Gliscor E4	en/pl/pl2/62
+pl2-63	63	Growlithe	en/pl/pl2/63
+pl2-64	64	Hippopotas	en/pl/pl2/64
+pl2-65	65	Houndoom E4	en/pl/pl2/65
+pl2-66	66	Kakuna	en/pl/pl2/66
+pl2-67	67	Kecleon	en/pl/pl2/67
+pl2-68	68	Koffing	en/pl/pl2/68
+pl2-69	69	Munchlax	en/pl/pl2/69
+pl2-7	7	Jirachi	en/pl/pl2/7
+pl2-70	70	Munchlax	en/pl/pl2/70
+pl2-71	71	Nidoran ♀	en/pl/pl2/71
+pl2-72	72	Nidoran ♂	en/pl/pl2/72
+pl2-73	73	Nidorina	en/pl/pl2/73
+pl2-74	74	Nidorino	en/pl/pl2/74
+pl2-75	75	Nuzleaf	en/pl/pl2/75
+pl2-76	76	Quagsire GL	en/pl/pl2/76
+pl2-77	77	Sealeo	en/pl/pl2/77
+pl2-78	78	Seedot	en/pl/pl2/78
+pl2-79	79	Shellos East Sea	en/pl/pl2/79
+pl2-8	8	Lucario GL	en/pl/pl2/8
+pl2-80	80	Shellos West Sea	en/pl/pl2/80
+pl2-81	81	Snorlax	en/pl/pl2/81
+pl2-82	82	Spheal	en/pl/pl2/82
+pl2-83	83	Staryu	en/pl/pl2/83
+pl2-84	84	Trapinch	
+pl2-85	85	Turtwig GL	en/pl/pl2/85
+pl2-86	86	Weedle	en/pl/pl2/86
+pl2-87	87	Weezing	en/pl/pl2/87
+pl2-88	88	Aaron's Collection	en/pl/pl2/88
+pl2-89	89	Bebe's Search	en/pl/pl2/89
+pl2-9	9	Luxray GL	en/pl/pl2/9
+pl2-90	90	Bertha's Warmth	en/pl/pl2/90
+pl2-91	91	Flint's Willpower	en/pl/pl2/91
+pl2-92	92	Lucian's Assignment	en/pl/pl2/92
+pl2-93	93	Pokémon Contest Hall	en/pl/pl2/93
+pl2-94	94	Sunyshore City Gym	en/pl/pl2/94
+pl2-95	95	Team Galactic's Invention G-107 Technical Machine G	en/pl/pl2/95
+pl2-96	96	Team Galactic's Invention G-109 SP Radar	en/pl/pl2/96
+pl2-97	97	Underground Expedition	en/pl/pl2/97
+pl2-98	98	Volkner's Philosophy	en/pl/pl2/98
+pl2-99	99	Darkness Energy	en/pl/pl2/99
+pl2-RT1	RT1	Fan Rotom	en/pl/pl2/RT1
+pl2-RT2	RT2	Frost Rotom	en/pl/pl2/RT2
+pl2-RT3	RT3	Heat Rotom	en/pl/pl2/RT3
+pl2-RT4	RT4	Mow Rotom	en/pl/pl2/RT4
+pl2-RT5	RT5	Wash Rotom	en/pl/pl2/RT5
+pl2-RT6	RT6	Charon's Choice	en/pl/pl2/RT6
+pl3-1	1	Absol G	en/pl/pl3/1
+pl3-10	10	Rhyperior	en/pl/pl3/10
+pl3-100	100	Corphish	en/pl/pl3/100
+pl3-101	101	Croagunk	en/pl/pl3/101
+pl3-102	102	Doduo	en/pl/pl3/102
+pl3-103	103	Drifloon	en/pl/pl3/103
+pl3-104	104	Feebas	en/pl/pl3/104
+pl3-105	105	Geodude	en/pl/pl3/105
+pl3-106	106	Gible	en/pl/pl3/106
+pl3-107	107	Goldeen	en/pl/pl3/107
+pl3-108	108	Growlithe	en/pl/pl3/108
+pl3-109	109	Kricketot	en/pl/pl3/109
+pl3-11	11	Staraptor FB	en/pl/pl3/11
+pl3-110	110	Magikarp	en/pl/pl3/110
+pl3-111	111	Magnemite	en/pl/pl3/111
+pl3-112	112	Mankey	en/pl/pl3/112
+pl3-113	113	Meditite	en/pl/pl3/113
+pl3-114	114	Meowth	en/pl/pl3/114
+pl3-115	115	Mime Jr.	en/pl/pl3/115
+pl3-116	116	Mudkip	en/pl/pl3/116
+pl3-117	117	Nincada	en/pl/pl3/117
+pl3-118	118	Pachirisu	en/pl/pl3/118
+pl3-119	119	Paras	en/pl/pl3/119
+pl3-12	12	Swampert	en/pl/pl3/12
+pl3-120	120	Pikachu	en/pl/pl3/120
+pl3-121	121	Piplup	en/pl/pl3/121
+pl3-122	122	Rhyhorn	en/pl/pl3/122
+pl3-123	123	Roselia	en/pl/pl3/123
+pl3-124	124	Sandshrew	en/pl/pl3/124
+pl3-125	125	Seel	en/pl/pl3/125
+pl3-126	126	Shinx	en/pl/pl3/126
+pl3-127	127	Shroomish	en/pl/pl3/127
+pl3-128	128	Skorupi	en/pl/pl3/128
+pl3-129	129	Starly	en/pl/pl3/129
+pl3-13	13	Venusaur	en/pl/pl3/13
+pl3-130	130	Surskit	en/pl/pl3/130
+pl3-131	131	Turtwig	en/pl/pl3/131
+pl3-132	132	Whismur	en/pl/pl3/132
+pl3-133	133	Zubat	en/pl/pl3/133
+pl3-134	134	Battle Tower	en/pl/pl3/134
+pl3-135	135	Champion's Room	en/pl/pl3/135
+pl3-136	136	Cynthia's Guidance	en/pl/pl3/136
+pl3-137	137	Cyrus's Initiative	en/pl/pl3/137
+pl3-138	138	Night Teleporter	en/pl/pl3/138
+pl3-139	139	Palmer's Contribution	en/pl/pl3/139
+pl3-14	14	Yanmega	en/pl/pl3/14
+pl3-140	140	VS Seeker	en/pl/pl3/140
+pl3-141	141	Absol G LV.X	en/pl/pl3/141
+pl3-142	142	Blaziken FB LV.X	en/pl/pl3/142
+pl3-143	143	Charizard G LV.X	en/pl/pl3/143
+pl3-144	144	Electivire FB LV.X	en/pl/pl3/144
+pl3-145	145	Garchomp C LV.X	en/pl/pl3/145
+pl3-146	146	Rayquaza C LV.X	en/pl/pl3/146
+pl3-147	147	Staraptor FB LV.X	en/pl/pl3/147
+pl3-148	148	Articuno	en/pl/pl3/148
+pl3-149	149	Moltres	en/pl/pl3/149
+pl3-15	15	Arcanine G	en/pl/pl3/15
+pl3-150	150	Zapdos	en/pl/pl3/150
+pl3-16	16	Articuno	en/pl/pl3/16
+pl3-17	17	Butterfree FB	en/pl/pl3/17
+pl3-18	18	Camerupt	en/pl/pl3/18
+pl3-19	19	Camerupt G	en/pl/pl3/19
+pl3-2	2	Blaziken FB	en/pl/pl3/2
+pl3-20	20	Charizard G	en/pl/pl3/20
+pl3-21	21	Chimecho	en/pl/pl3/21
+pl3-22	22	Claydol	en/pl/pl3/22
+pl3-23	23	Crawdaunt G	en/pl/pl3/23
+pl3-24	24	Dewgong	en/pl/pl3/24
+pl3-25	25	Dodrio	en/pl/pl3/25
+pl3-26	26	Dusknoir FB	en/pl/pl3/26
+pl3-27	27	Empoleon FB	en/pl/pl3/27
+pl3-28	28	Exploud	en/pl/pl3/28
+pl3-29	29	Honchkrow	en/pl/pl3/29
+pl3-3	3	Drifblim FB	en/pl/pl3/3
+pl3-30	30	Lickilicky C	en/pl/pl3/30
+pl3-31	31	Lucario C	en/pl/pl3/31
+pl3-32	32	Lunatone	en/pl/pl3/32
+pl3-33	33	Mawile	en/pl/pl3/33
+pl3-34	34	Medicham	en/pl/pl3/34
+pl3-35	35	Milotic C	en/pl/pl3/35
+pl3-36	36	Moltres	en/pl/pl3/36
+pl3-37	37	Mr. Mime	en/pl/pl3/37
+pl3-38	38	Parasect	en/pl/pl3/38
+pl3-39	39	Primeape	en/pl/pl3/39
+pl3-4	4	Electivire FB	en/pl/pl3/4
+pl3-40	40	Roserade C	en/pl/pl3/40
+pl3-41	41	Sableye G	en/pl/pl3/41
+pl3-42	42	Sandslash	en/pl/pl3/42
+pl3-43	43	Seaking	en/pl/pl3/43
+pl3-44	44	Shedinja	en/pl/pl3/44
+pl3-45	45	Solrock	en/pl/pl3/45
+pl3-46	46	Spinda	en/pl/pl3/46
+pl3-47	47	Wailord	en/pl/pl3/47
+pl3-48	48	Zapdos	en/pl/pl3/48
+pl3-49	49	Altaria C	en/pl/pl3/49
+pl3-5	5	Garchomp	en/pl/pl3/5
+pl3-50	50	Arcanine	en/pl/pl3/50
+pl3-51	51	Bibarel	en/pl/pl3/51
+pl3-52	52	Breloom	en/pl/pl3/52
+pl3-53	53	Carnivine	en/pl/pl3/53
+pl3-54	54	Chatot G	en/pl/pl3/54
+pl3-55	55	Cherrim	en/pl/pl3/55
+pl3-56	56	Dragonite FB	en/pl/pl3/56
+pl3-57	57	Drifblim	en/pl/pl3/57
+pl3-58	58	Floatzel	en/pl/pl3/58
+pl3-59	59	Gabite	en/pl/pl3/59
+pl3-6	6	Magmortar	en/pl/pl3/6
+pl3-60	60	Garchomp C	en/pl/pl3/60
+pl3-61	61	Hippopotas	en/pl/pl3/61
+pl3-62	62	Ivysaur	en/pl/pl3/62
+pl3-63	63	Lopunny	en/pl/pl3/63
+pl3-64	64	Loudred	en/pl/pl3/64
+pl3-65	65	Magmar	en/pl/pl3/65
+pl3-66	66	Manectric G	en/pl/pl3/66
+pl3-67	67	Marshtomp	en/pl/pl3/67
+pl3-68	68	Masquerain	en/pl/pl3/68
+pl3-69	69	Metang	en/pl/pl3/69
+pl3-7	7	Metagross	en/pl/pl3/7
+pl3-70	70	Milotic	en/pl/pl3/70
+pl3-71	71	Minun	en/pl/pl3/71
+pl3-72	72	Murkrow	en/pl/pl3/72
+pl3-73	73	Ninjask	en/pl/pl3/73
+pl3-74	74	Numel	en/pl/pl3/74
+pl3-75	75	Pinsir	en/pl/pl3/75
+pl3-76	76	Plusle	en/pl/pl3/76
+pl3-77	77	Raichu	en/pl/pl3/77
+pl3-78	78	Raticate G	en/pl/pl3/78
+pl3-79	79	Relicanth	en/pl/pl3/79
+pl3-8	8	Rayquaza C	en/pl/pl3/8
+pl3-80	80	Rhydon	en/pl/pl3/80
+pl3-81	81	Roserade	en/pl/pl3/81
+pl3-82	82	Rotom	en/pl/pl3/82
+pl3-83	83	Skarmory FB	en/pl/pl3/83
+pl3-84	84	Spiritomb C	en/pl/pl3/84
+pl3-85	85	Staravia	en/pl/pl3/85
+pl3-86	86	Togekiss C	en/pl/pl3/86
+pl3-87	87	Wailmer	en/pl/pl3/87
+pl3-88	88	Yanma	en/pl/pl3/88
+pl3-89	89	Baltoy	en/pl/pl3/89
+pl3-9	9	Regigigas FB	en/pl/pl3/9
+pl3-90	90	Beldum	en/pl/pl3/90
+pl3-91	91	Bidoof	en/pl/pl3/91
+pl3-92	92	Buizel	en/pl/pl3/92
+pl3-93	93	Bulbasaur	en/pl/pl3/93
+pl3-94	94	Buneary	en/pl/pl3/94
+pl3-95	95	Chatot	en/pl/pl3/95
+pl3-96	96	Cherubi	en/pl/pl3/96
+pl3-97	97	Chimchar	en/pl/pl3/97
+pl3-98	98	Chingling	en/pl/pl3/98
+pl3-99	99	Combee	en/pl/pl3/99
+pl3-SH7	SH7	Milotic	en/pl/pl3/SH7
+pl3-SH8	SH8	Relicanth	en/pl/pl3/SH8
+pl3-SH9	SH9	Yanma	en/pl/pl3/SH9
+pl4-1	1	Charizard	en/pl/pl4/1
+pl4-10	10	Tangrowth	en/pl/pl4/10
+pl4-11	11	Toxicroak	en/pl/pl4/11
+pl4-12	12	Zapdos G	en/pl/pl4/12
+pl4-13	13	Aerodactyl	en/pl/pl4/13
+pl4-14	14	Bronzong	en/pl/pl4/14
+pl4-15	15	Cherrim	en/pl/pl4/15
+pl4-16	16	Gengar	en/pl/pl4/16
+pl4-17	17	Gengar	en/pl/pl4/17
+pl4-18	18	Glalie	en/pl/pl4/18
+pl4-19	19	Golem	en/pl/pl4/19
+pl4-2	2	Froslass	en/pl/pl4/2
+pl4-20	20	Hariyama	en/pl/pl4/20
+pl4-21	21	Lopunny	en/pl/pl4/21
+pl4-22	22	Manectric	en/pl/pl4/22
+pl4-23	23	Omastar	en/pl/pl4/23
+pl4-24	24	Pelipper	en/pl/pl4/24
+pl4-25	25	Pichu	en/pl/pl4/25
+pl4-26	26	Porygon-Z G	en/pl/pl4/26
+pl4-27	27	Raichu	en/pl/pl4/27
+pl4-28	28	Rapidash	en/pl/pl4/28
+pl4-29	29	Raticate	en/pl/pl4/29
+pl4-3	3	Heatran	en/pl/pl4/3
+pl4-30	30	Sceptile	en/pl/pl4/30
+pl4-31	31	Sceptile	en/pl/pl4/31
+pl4-32	32	Spiritomb	en/pl/pl4/32
+pl4-33	33	Bronzong	en/pl/pl4/33
+pl4-34	34	Bronzor	en/pl/pl4/34
+pl4-35	35	Charmeleon	en/pl/pl4/35
+pl4-36	36	Gastly	en/pl/pl4/36
+pl4-37	37	Graveler	en/pl/pl4/37
+pl4-38	38	Grovyle	en/pl/pl4/38
+pl4-39	39	Grovyle	en/pl/pl4/39
+pl4-4	4	Kabutops	en/pl/pl4/4
+pl4-40	40	Gulpin	en/pl/pl4/40
+pl4-41	41	Haunter	en/pl/pl4/41
+pl4-42	42	Haunter	en/pl/pl4/42
+pl4-43	43	Luxio	en/pl/pl4/43
+pl4-44	44	Manectric	en/pl/pl4/44
+pl4-45	45	Pelipper	en/pl/pl4/45
+pl4-46	46	Ponyta	en/pl/pl4/46
+pl4-47	47	Rapidash	en/pl/pl4/47
+pl4-48	48	Shelgon	en/pl/pl4/48
+pl4-49	49	Wormadam Plant Cloak	en/pl/pl4/49
+pl4-5	5	Luxray	en/pl/pl4/5
+pl4-50	50	Wormadam Sandy Cloak	en/pl/pl4/50
+pl4-51	51	Wormadam Trash Cloak	en/pl/pl4/51
+pl4-52	52	Bagon	en/pl/pl4/52
+pl4-53	53	Beedrill G	en/pl/pl4/53
+pl4-54	54	Bronzor	en/pl/pl4/54
+pl4-55	55	Buneary	en/pl/pl4/55
+pl4-56	56	Burmy Plant Cloak	en/pl/pl4/56
+pl4-57	57	Burmy Sandy Cloak	en/pl/pl4/57
+pl4-58	58	Burmy Trash Cloak	en/pl/pl4/58
+pl4-59	59	Charmander	en/pl/pl4/59
+pl4-6	6	Mothim	en/pl/pl4/6
+pl4-60	60	Cherubi	en/pl/pl4/60
+pl4-61	61	Croagunk	en/pl/pl4/61
+pl4-62	62	Electrike	en/pl/pl4/62
+pl4-63	63	Electrike	en/pl/pl4/63
+pl4-64	64	Gastly	en/pl/pl4/64
+pl4-65	65	Geodude	en/pl/pl4/65
+pl4-66	66	Gulpin	en/pl/pl4/66
+pl4-67	67	Kabuto	en/pl/pl4/67
+pl4-68	68	Makuhita	en/pl/pl4/68
+pl4-69	69	Nosepass	en/pl/pl4/69
+pl4-7	7	Probopass	en/pl/pl4/7
+pl4-70	70	Omanyte	en/pl/pl4/70
+pl4-71	71	Pikachu	en/pl/pl4/71
+pl4-72	72	Ponyta	en/pl/pl4/72
+pl4-73	73	Rattata	en/pl/pl4/73
+pl4-74	74	Shinx	en/pl/pl4/74
+pl4-75	75	Snorunt	en/pl/pl4/75
+pl4-76	76	Tangela	en/pl/pl4/76
+pl4-77	77	Tangela	en/pl/pl4/77
+pl4-78	78	Treecko	en/pl/pl4/78
+pl4-79	79	Treecko	en/pl/pl4/79
+pl4-8	8	Salamence	en/pl/pl4/8
+pl4-80	80	Wingull	en/pl/pl4/80
+pl4-81	81	Wingull	en/pl/pl4/81
+pl4-82	82	Beginning Door	en/pl/pl4/82
+pl4-83	83	Bench Shield	en/pl/pl4/83
+pl4-84	84	Buffer Piece	en/pl/pl4/84
+pl4-85	85	Department Store Girl	en/pl/pl4/85
+pl4-86	86	Energy Restore	en/pl/pl4/86
+pl4-87	87	Expert Belt	en/pl/pl4/87
+pl4-88	88	Lucky Egg	en/pl/pl4/88
+pl4-89	89	Old Amber	en/pl/pl4/89
+pl4-9	9	Swalot	en/pl/pl4/9
+pl4-90	90	Professor Oak's Visit	en/pl/pl4/90
+pl4-91	91	Ultimate Zone	en/pl/pl4/91
+pl4-92	92	Dome Fossil	en/pl/pl4/92
+pl4-93	93	Helix Fossil	en/pl/pl4/93
+pl4-94	94	Arceus LV.X	en/pl/pl4/94
+pl4-95	95	Arceus LV.X	en/pl/pl4/95
+pl4-96	96	Arceus LV.X	en/pl/pl4/96
+pl4-97	97	Gengar LV.X	en/pl/pl4/97
+pl4-98	98	Salamence LV.X	en/pl/pl4/98
+pl4-99	99	Tangrowth LV.X	en/pl/pl4/99
+pl4-AR1	AR1	Arceus	en/pl/pl4/AR1
+pl4-AR2	AR2	Arceus	en/pl/pl4/AR2
+pl4-AR3	AR3	Arceus	en/pl/pl4/AR3
+pl4-AR4	AR4	Arceus	en/pl/pl4/AR4
+pl4-AR5	AR5	Arceus	en/pl/pl4/AR5
+pl4-AR6	AR6	Arceus	en/pl/pl4/AR6
+pl4-AR7	AR7	Arceus	en/pl/pl4/AR7
+pl4-AR8	AR8	Arceus	en/pl/pl4/AR8
+pl4-AR9	AR9	Arceus	en/pl/pl4/AR9
+pl4-SH10	SH10	Bagon	en/pl/pl4/SH10
+pl4-SH11	SH11	Ponyta	en/pl/pl4/SH11
+pl4-SH12	SH12	Shinx	en/pl/pl4/SH12
+pop1-1	1	Blaziken	en/pop/pop1/1
+pop1-10	10	Torkoal	en/pop/pop1/10
+pop1-11	11	Larvitar	en/pop/pop1/11
+pop1-12	12	Minun	en/pop/pop1/12
+pop1-13	13	Plusle	en/pop/pop1/13
+pop1-14	14	Surskit	en/pop/pop1/14
+pop1-15	15	Swellow	en/pop/pop1/15
+pop1-16	16	Armaldo ex	en/pop/pop1/16
+pop1-17	17	Tyranitar ex	en/pop/pop1/17
+pop1-2	2	Metagross	en/pop/pop1/2
+pop1-3	3	Rayquaza	en/pop/pop1/3
+pop1-4	4	Sceptile	en/pop/pop1/4
+pop1-5	5	Swampert	en/pop/pop1/5
+pop1-6	6	Beautifly	en/pop/pop1/6
+pop1-7	7	Masquerain	en/pop/pop1/7
+pop1-8	8	Murkrow	en/pop/pop1/8
+pop1-9	9	Pupitar	en/pop/pop1/9
+pop2-1	1	Entei	en/pop/pop2/1
+pop2-10	10	Pokémon Park	en/pop/pop2/10
+pop2-11	11	TV Reporter	en/pop/pop2/11
+pop2-12	12	Bulbasaur	en/pop/pop2/12
+pop2-13	13	Cacnea	en/pop/pop2/13
+pop2-14	14	Luvdisc	en/pop/pop2/14
+pop2-15	15	Phanpy	en/pop/pop2/15
+pop2-16	16	Pikachu	en/pop/pop2/16
+pop2-17	17	Celebi ex	en/pop/pop2/17
+pop2-2	2	Pidgeot	en/pop/pop2/2
+pop2-3	3	Raikou	en/pop/pop2/3
+pop2-4	4	Suicune	en/pop/pop2/4
+pop2-5	5	Tauros	en/pop/pop2/5
+pop2-6	6	Venusaur	en/pop/pop2/6
+pop2-7	7	Ivysaur	en/pop/pop2/7
+pop2-8	8	Mr. Briney's Compassion	en/pop/pop2/8
+pop2-9	9	Multi Technical Machine 01	en/pop/pop2/9
+pop3-1	1	Blastoise	en/pop/pop3/1
+pop3-10	10	High Pressure System	en/pop/pop3/10
+pop3-11	11	Low Pressure System	en/pop/pop3/11
+pop3-12	12	Ditto	en/pop/pop3/12
+pop3-13	13	Eevee	en/pop/pop3/13
+pop3-14	14	Ivysaur	en/pop/pop3/14
+pop3-15	15	Marshtomp	en/pop/pop3/15
+pop3-16	16	Pichu Bros.	en/pop/pop3/16
+pop3-17	17	Ho-Oh ex	en/pop/pop3/17
+pop3-2	2	Flareon	en/pop/pop3/2
+pop3-3	3	Jolteon	en/pop/pop3/3
+pop3-4	4	Minun	en/pop/pop3/4
+pop3-5	5	Plusle	en/pop/pop3/5
+pop3-6	6	Vaporeon	en/pop/pop3/6
+pop3-7	7	Combusken	en/pop/pop3/7
+pop3-8	8	Donphan	en/pop/pop3/8
+pop3-9	9	Forretress	en/pop/pop3/9
+pop4-1	1	Chimecho δ	en/pop/pop4/1
+pop4-10	10	Scramble Energy	en/pop/pop4/10
+pop4-11	11	Mudkip	en/pop/pop4/11
+pop4-12	12	Pidgey	en/pop/pop4/12
+pop4-13	13	Pikachu	en/pop/pop4/13
+pop4-14	14	Squirtle	en/pop/pop4/14
+pop4-15	15	Treecko δ	en/pop/pop4/15
+pop4-16	16	Wobbuffet	en/pop/pop4/16
+pop4-17	17	Deoxys ex	en/pop/pop4/17
+pop4-2	2	Deoxys δ	en/pop/pop4/2
+pop4-3	3	Flygon	en/pop/pop4/3
+pop4-4	4	Mew	en/pop/pop4/4
+pop4-5	5	Sceptile	en/pop/pop4/5
+pop4-6	6	Combusken	en/pop/pop4/6
+pop4-7	7	Grovyle	en/pop/pop4/7
+pop4-8	8	Heal Energy	en/pop/pop4/8
+pop4-9	9	Pokémon Fan Club	en/pop/pop4/9
+pop5-1	1	Ho-Oh	en/pop/pop5/1
+pop5-10	10	Charmander δ	en/pop/pop5/10
+pop5-11	11	Meowth δ	en/pop/pop5/11
+pop5-12	12	Pikachu	en/pop/pop5/12
+pop5-13	13	Pikachu δ	en/pop/pop5/13
+pop5-14	14	Pelipper δ	en/pop/pop5/14
+pop5-15	15	Zangoose δ	en/pop/pop5/15
+pop5-16	16	Espeon ★	en/pop/pop5/16
+pop5-17	17	Umbreon ★	en/pop/pop5/17
+pop5-2	2	Lugia	en/pop/pop5/2
+pop5-3	3	Mew δ	en/pop/pop5/3
+pop5-4	4	Double Rainbow Energy	en/pop/pop5/4
+pop5-5	5	Charmeleon δ	en/pop/pop5/5
+pop5-6	6	Bill's Maintenance	en/pop/pop5/6
+pop5-7	7	Rare Candy	en/pop/pop5/7
+pop5-8	8	Boost Energy	en/pop/pop5/8
+pop5-9	9	δ Rainbow Energy	en/pop/pop5/9
+pop6-1	1	Bastiodon	en/pop/pop6/1
+pop6-10	10	Staravia	en/pop/pop6/10
+pop6-11	11	Bidoof	en/pop/pop6/11
+pop6-12	12	Buneary	en/pop/pop6/12
+pop6-13	13	Cherubi	
+pop6-14	14	Chimchar	en/pop/pop6/14
+pop6-15	15	Piplup	en/pop/pop6/15
+pop6-16	16	Starly	en/pop/pop6/16
+pop6-17	17	Turtwig	
+pop6-2	2	Lucario	en/pop/pop6/2
+pop6-3	3	Manaphy	en/pop/pop6/3
+pop6-4	4	Pachirisu	en/pop/pop6/4
+pop6-5	5	Rampardos	en/pop/pop6/5
+pop6-6	6	Drifloon	en/pop/pop6/6
+pop6-7	7	Gible	en/pop/pop6/7
+pop6-8	8	Riolu	en/pop/pop6/8
+pop6-9	9	Pikachu	en/pop/pop6/9
+pop7-1	1	Ampharos	en/pop/pop7/1
+pop7-10	10	Wormadam Sandy Cloak	en/pop/pop7/10
+pop7-11	11	Burmy Plant Cloak	en/pop/pop7/11
+pop7-12	12	Burmy Sandy Cloak	en/pop/pop7/12
+pop7-13	13	Corsola	en/pop/pop7/13
+pop7-14	14	Mareep	en/pop/pop7/14
+pop7-15	15	Ralts	en/pop/pop7/15
+pop7-16	16	Sentret	en/pop/pop7/16
+pop7-17	17	Spinda	en/pop/pop7/17
+pop7-2	2	Gallade	en/pop/pop7/2
+pop7-3	3	Latias	en/pop/pop7/3
+pop7-4	4	Latios	en/pop/pop7/4
+pop7-5	5	Mothim	en/pop/pop7/5
+pop7-6	6	Delibird	en/pop/pop7/6
+pop7-7	7	Flaaffy	en/pop/pop7/7
+pop7-8	8	Kirlia	en/pop/pop7/8
+pop7-9	9	Stantler	en/pop/pop7/9
+pop8-1	1	Heatran	en/pop/pop8/1
+pop8-10	10	Rare Candy	en/pop/pop8/10
+pop8-11	11	Roseanne’s Research	en/pop/pop8/11
+pop8-12	12	Chimchar	en/pop/pop8/12
+pop8-13	13	Croagunk	en/pop/pop8/13
+pop8-14	14	Happiny	en/pop/pop8/14
+pop8-15	15	Piplup	en/pop/pop8/15
+pop8-16	16	Riolu	en/pop/pop8/16
+pop8-17	17	Turtwig	en/pop/pop8/17
+pop8-2	2	Lucario	en/pop/pop8/2
+pop8-3	3	Luxray	en/pop/pop8/3
+pop8-4	4	Probopass	en/pop/pop8/4
+pop8-5	5	Yanmega	en/pop/pop8/5
+pop8-6	6	Cherrim	en/pop/pop8/6
+pop8-7	7	Carnivine	en/pop/pop8/7
+pop8-8	8	Luxio	en/pop/pop8/8
+pop8-9	9	Night Maintenance	en/pop/pop8/9
+pop9-1	1	Garchomp	en/pop/pop9/1
+pop9-10	10	Pachirisu	en/pop/pop9/10
+pop9-11	11	Pichu	en/pop/pop9/11
+pop9-12	12	Buneary	en/pop/pop9/12
+pop9-13	13	Chimchar	en/pop/pop9/13
+pop9-14	14	Gible	en/pop/pop9/14
+pop9-15	15	Pikachu	en/pop/pop9/15
+pop9-16	16	Piplup	en/pop/pop9/16
+pop9-17	17	Turtwig	en/pop/pop9/17
+pop9-2	2	Manaphy	en/pop/pop9/2
+pop9-3	3	Raichu	en/pop/pop9/3
+pop9-4	4	Regigigas	en/pop/pop9/4
+pop9-5	5	Rotom	en/pop/pop9/5
+pop9-6	6	Buizel	en/pop/pop9/6
+pop9-7	7	Croagunk	en/pop/pop9/7
+pop9-8	8	Gabite	en/pop/pop9/8
+pop9-9	9	Lopunny	en/pop/pop9/9
+ru1-1	1	Venusaur	en/pl/ru1/1
+ru1-10	10	Mew	en/pl/ru1/10
+ru1-11	11	Diglett	en/pl/ru1/11
+ru1-12	12	Lucario	en/pl/ru1/12
+ru1-13	13	Skuntank	en/pl/ru1/13
+ru1-14	14	Bastiodon	en/pl/ru1/14
+ru1-15	15	Rattata	en/pl/ru1/15
+ru1-16	16	Bibarel	en/pl/ru1/16
+ru1-2	2	Cherrim	en/pl/ru1/2
+ru1-3	3	Ninetales	en/pl/ru1/3
+ru1-4	4	Heatran	en/pl/ru1/4
+ru1-5	5	Starmie	en/pl/ru1/5
+ru1-6	6	Gyarados	en/pl/ru1/6
+ru1-7	7	Pikachu	en/pl/ru1/7
+ru1-8	8	Zapdos	en/pl/ru1/8
+ru1-9	9	Mewtwo	en/pl/ru1/9
+si1-1	1	Mew	en/neo/si1/1
+si1-10	10	Tentacruel	en/neo/si1/10
+si1-11	11	Marill	en/neo/si1/11
+si1-12	12	Lapras	en/neo/si1/12
+si1-13	13	Exeggutor	en/neo/si1/13
+si1-14	14	Slowking	en/neo/si1/14
+si1-15	15	Wartortle	en/neo/si1/15
+si1-16	16	Lickitung	en/neo/si1/16
+si1-17	17	Vileplume	en/neo/si1/17
+si1-18	18	Primeape	en/neo/si1/18
+si1-2	2	Pidgeot	en/neo/si1/2
+si1-3	3	Onix	en/neo/si1/3
+si1-4	4	Togepi	en/neo/si1/4
+si1-5	5	Ivysaur	en/neo/si1/5
+si1-6	6	Raticate	en/neo/si1/6
+si1-7	7	Ledyba	en/neo/si1/7
+si1-8	8	Jigglypuff	en/neo/si1/8
+si1-9	9	Butterfree	en/neo/si1/9
 sm1-1	1	Caterpie	pt/sm/sm1/1
 sm1-10	10	Dartrix	pt/sm/sm1/10
 sm1-100	100	Tauros GX	pt/sm/sm1/100
@@ -4718,7 +9063,16 @@ sm1-160	160	Substituição	pt/sm/sm1/160
 sm1-161	161	Ultra Bola	pt/sm/sm1/161
 sm1-162	162	Energia Psíquica	pt/sm/sm1/162
 sm1-163	163	Energia de Metal	pt/sm/sm1/163
+sm1-164	164	Grass Energy	en/sm/sm1/164
+sm1-165	165	Fire Energy	en/sm/sm1/165
+sm1-166	166	Water Energy	en/sm/sm1/166
+sm1-167	167	Lightning Energy	en/sm/sm1/167
+sm1-168	168	Psychic Energy	en/sm/sm1/168
+sm1-169	169	Fighting Energy	en/sm/sm1/169
 sm1-17	17	Shiinotic	pt/sm/sm1/17
+sm1-170	170	Darkness Energy	en/sm/sm1/170
+sm1-171	171	Metal Energy	en/sm/sm1/171
+sm1-172	172	Fairy Energy	en/sm/sm1/172
 sm1-18	18	Bounsweet	pt/sm/sm1/18
 sm1-19	19	Steenee	pt/sm/sm1/19
 sm1-2	2	Metapod	pt/sm/sm1/2
@@ -6142,6 +10496,7 @@ sm4-60	60	Deino	pt/sm/sm4/60
 sm4-61	61	Zweilous	pt/sm/sm4/61
 sm4-62	62	Hydreigon	pt/sm/sm4/62
 sm4-63	63	Guzzlord GX	pt/sm/sm4/63
+sm4-63a	63a	Guzzlord-GX	en/sm/sm4/63a
 sm4-64	64	Mawile	pt/sm/sm4/64
 sm4-65	65	Aron	pt/sm/sm4/65
 sm4-66	66	Lairon	pt/sm/sm4/66
@@ -7290,6 +11645,7 @@ sma-SV94	SV94	Tapu Lele-GX	en/sm/sma/SV94
 smp-SM01	SM01	Rowlet	en/sm/smp/SM01
 smp-SM02	SM02	Litten	en/sm/smp/SM02
 smp-SM03	SM03	Popplio	en/sm/smp/SM03
+smp-SM04	SM04	Pikachu	en/sm/smp/SM04
 smp-SM05	SM05	Snorlax GX	en/sm/smp/SM05
 smp-SM06	SM06	Rockruff	en/sm/smp/SM06
 smp-SM07	SM07	Pikipek	en/sm/smp/SM07
@@ -7304,7 +11660,14 @@ smp-SM104	SM104	Solgaleo GX	en/sm/smp/SM104
 smp-SM105	SM105	Lycanroc	en/sm/smp/SM105
 smp-SM106	SM106	Necrozma Asas Alvorada	en/sm/smp/SM106
 smp-SM107	SM107	Necrozma Juba Crepúsculo	en/sm/smp/SM107
+smp-SM108	SM108	Ash's Pikachu	en/sm/smp/SM108
+smp-SM109	SM109	Ash's Pikachu	en/sm/smp/SM109
 smp-SM11	SM11	Bruxish	en/sm/smp/SM11
+smp-SM110	SM110	Ash's Pikachu	en/sm/smp/SM110
+smp-SM111	SM111	Ash's Pikachu	en/sm/smp/SM111
+smp-SM112	SM112	Ash's Pikachu	en/sm/smp/SM112
+smp-SM113	SM113	Ash's Pikachu	en/sm/smp/SM113
+smp-SM114	SM114	Ash's Pikachu	en/sm/smp/SM114
 smp-SM115	SM115	Pheromosa	en/sm/smp/SM115
 smp-SM116	SM116	Xurkitree	en/sm/smp/SM116
 smp-SM117	SM117	Malamar	en/sm/smp/SM117
@@ -10987,6 +15350,8 @@ svp-019	019	Baxcalibur	pt/sv/svp/019
 svp-020	020	Tinkaton	pt/sv/svp/020
 svp-021	021	Murkrow	pt/sv/svp/021
 svp-022	022	Pelipper	pt/sv/svp/022
+svp-023	023	Smoliv	en/sv/svp/023
+svp-024	024	Growlithe	en/sv/svp/024
 svp-025	025	Tinkatink	pt/sv/svp/025
 svp-026	026	Varoom	pt/sv/svp/026
 svp-027	027	Pikachu	pt/sv/svp/027
@@ -11002,6 +15367,8 @@ svp-036	036	Palafin	pt/sv/svp/036
 svp-037	037	Cleffa	pt/sv/svp/037
 svp-038	038	Togekiss	pt/sv/svp/038
 svp-039	039	Mawile	pt/sv/svp/039
+svp-040	040	Pawmi	en/sv/svp/040
+svp-041	041	Paldean Wooper	en/sv/svp/041
 svp-042	042	Houndstone	pt/sv/svp/042
 svp-043	043	Eevee	pt/sv/svp/043
 svp-044	044	Charmander	pt/sv/svp/044
@@ -11021,6 +15388,8 @@ svp-057	057	Chi-Yu	pt/sv/svp/057
 svp-058	058	Pacote Férreo	pt/sv/svp/058
 svp-059	059	Xatu	pt/sv/svp/059
 svp-060	060	Aegislash	pt/sv/svp/060
+svp-061	061	Pineco	en/sv/svp/061
+svp-062	062	Sinistea	en/sv/svp/062
 svp-063	063	Cetitan	pt/sv/svp/063
 svp-064	064	Arctibax	pt/sv/svp/064
 svp-065	065	Cauda Brado	pt/sv/svp/065
@@ -11051,6 +15420,8 @@ svp-089	089	Feraligatr	pt/sv/svp/089
 svp-090	090	Metang	pt/sv/svp/090
 svp-091	091	Koraidon	pt/sv/svp/091
 svp-092	092	Miraidon	pt/sv/svp/092
+svp-093	093	Carvanha	en/sv/svp/093
+svp-094	094	Bellibolt	en/sv/svp/094
 svp-095	095	Cleffa	pt/sv/svp/095
 svp-096	096	Cyclizar	pt/sv/svp/096
 svp-097	097	Juba Sopro	pt/sv/svp/097
@@ -11058,6 +15429,7 @@ svp-098	098	Espinhos Férreos	pt/sv/svp/098
 svp-099	099	Shroodle	pt/sv/svp/099
 svp-100	100	Grafaiai ex	pt/sv/svp/100
 svp-101	101	Pikachu	pt/sv/svp/101
+svp-102	102	Oddish	
 svp-103	103	Houndoom ex	pt/sv/svp/103
 svp-104	104	Melmetal ex	pt/sv/svp/104
 svp-105	105	Armarouge ex	pt/sv/svp/105
@@ -11074,6 +15446,8 @@ svp-115	115	Thwackey	pt/sv/svp/115
 svp-116	116	Infernape	pt/sv/svp/116
 svp-117	117	Froslass	pt/sv/svp/117
 svp-118	118	Tatsugiri	pt/sv/svp/118
+svp-119	119	Toxel	en/sv/svp/119
+svp-120	120	Pupitar	en/sv/svp/120
 svp-121	121	Revavroom	pt/sv/svp/121
 svp-122	122	Snorlax	pt/sv/svp/122
 svp-123	123	Ogerpon Máscara Turquesa	pt/sv/svp/123
@@ -11090,6 +15464,8 @@ svp-133	133	Ledian	pt/sv/svp/133
 svp-134	134	Crabominable	pt/sv/svp/134
 svp-135	135	Drifblim	pt/sv/svp/135
 svp-136	136	Bouffalant	pt/sv/svp/136
+svp-137	137	Horsea	en/sv/svp/137
+svp-138	138	Porygon2	en/sv/svp/138
 svp-139	139	Latias	pt/sv/svp/139
 svp-140	140	Tinkaton	pt/sv/svp/140
 svp-141	141	Noctowl	pt/sv/svp/141
@@ -11106,8 +15482,10 @@ svp-151	151	Fogo Corrosão	pt/sv/svp/151
 svp-152	152	Chien-Pao	pt/sv/svp/152
 svp-153	153	Magneton	pt/sv/svp/153
 svp-154	154	Indeedee	pt/sv/svp/154
+svp-155	155	Wooper	en/sv/svp/155
 svp-156	156	Quagsire	pt/sv/svp/156
 svp-157	157	Zapdos	pt/sv/svp/157
+svp-158	158	Pachirisu	en/sv/svp/158
 svp-159	159	Magneton	pt/sv/svp/159
 svp-160	160	Squawkabilly ex	pt/sv/svp/160
 svp-161	161	Charizard ex	pt/sv/svp/161
@@ -11134,16 +15512,22 @@ svp-181	181	Darmanitan do N	en/sv/svp/181
 svp-182	182	Kilowattrel da Kissera	en/sv/svp/182
 svp-183	183	Ribombee da Lílian	en/sv/svp/183
 svp-184	184	Snorlax do Lupo	en/sv/svp/184
+svp-185	185	Yanma	en/sv/svp/185
+svp-186	186	Scraggy	en/sv/svp/186
 svp-187	187	Yanmega	en/sv/svp/187
 svp-188	188	Scrafty	en/sv/svp/188
 svp-189	189	Zorua do N	en/sv/svp/189
 svp-190	190	Pikachu	
+svp-191	191	Sprigatito	
+svp-192	192	Fuecoco	
 svp-193	193	Zacian ex do Lupo	en/sv/svp/193
 svp-194	194	Bellibolt ex da Kissera	en/sv/svp/194
 svp-195	195	Clefairy ex da Lílian	en/sv/svp/195
 svp-196	196	Charizard ex	
 svp-197	197	Koraidon ex	en/sv/svp/197
 svp-198	198	Zacian ex	en/sv/svp/198
+svp-199	199	Zarude	
+svp-200	200	Eevee	
 svp-201	201	Zebstrika	
 svp-202	202	Kangaskhan	
 svp-203	203	Wobbuffet da Equipe Rocket	
@@ -11156,6 +15540,9 @@ svp-209	209	Thundurus
 svp-210	210	Tornadus	
 svp-211	211	Gothitelle	
 svp-212	212	Reuniclus	
+svp-213	213	Feraligatr	
+svp-214	214	Pikachu	
+svp-215	215	Toxtricity ex	
 svp-216	216	Mewtwo ex da Equipe Rocket	
 svp-217	217	Nidoking ex da Equipe Rocket	
 svp-218	218	Persian ex da Equipe Rocket	
@@ -11165,6 +15552,8 @@ svp-221	221	Pesquisa de Professores
 svp-222	222	Pesquisa de Professores	
 svp-223	223	Pesquisa de Professores	
 svp-224	224	Resort Paraíso	
+svp-225	225	Pikachu	
+svp-500	500	Terapagos & Friends	
 swsh1-1	1	Celebi V	pt/swsh/swsh1/1
 swsh1-10	10	Grookey	pt/swsh/swsh1/10
 swsh1-100	100	Sudowoodo	pt/swsh/swsh1/100
@@ -14552,6 +18941,7 @@ swshp-SWSH071	SWSH071	Scorbunny	en/swsh/swshp/SWSH071
 swshp-SWSH072	SWSH072	Vaporeon	en/swsh/swshp/SWSH072
 swshp-SWSH073	SWSH073	Sobble	en/swsh/swshp/SWSH073
 swshp-SWSH074	SWSH074	Special Delivery Pikachu	
+swshp-SWSH075	SWSH075	Special Delivery Charizard	
 swshp-SWSH076	SWSH076	Zacian V	en/swsh/swshp/SWSH076
 swshp-SWSH077	SWSH077	Zamazenta V	en/swsh/swshp/SWSH077
 swshp-SWSH078	SWSH078	Orbeetle V	en/swsh/swshp/SWSH078
@@ -14653,6 +19043,7 @@ swshp-SWSH173	SWSH173	Blitzle	en/swsh/swshp/SWSH173
 swshp-SWSH174	SWSH174	Espeon	en/swsh/swshp/SWSH174
 swshp-SWSH175	SWSH175	Eevee	en/swsh/swshp/SWSH175
 swshp-SWSH176	SWSH176	Hoopa V	en/swsh/swshp/SWSH176
+swshp-SWSH177	SWSH177	Special Delivery Bidoof	
 swshp-SWSH178	SWSH178	Pesquisa de Professores	en/swsh/swshp/SWSH178
 swshp-SWSH179	SWSH179	Flareon V	en/swsh/swshp/SWSH179
 swshp-SWSH180	SWSH180	Flareon VMAX	en/swsh/swshp/SWSH180
@@ -14778,8 +19169,486 @@ swshp-SWSH299	SWSH299	Jirachi V
 swshp-SWSH300	SWSH300	Unown V	
 swshp-SWSH301	SWSH301	Lugia V	
 swshp-SWSH302	SWSH302	Klara	
+swshp-SWSH303	SWSH303	Bulbasaur	
+swshp-SWSH304	SWSH304	Arcanine	
+swshp-SWSH305	SWSH305	Greninja	
 swshp-SWSH306	SWSH306	Arceus V	
 swshp-SWSH307	SWSH307	Arceus V-ASTRO	
+tk-bw-e-1	1	Lillipup	
+tk-bw-e-10	10	Fighting Energy	
+tk-bw-e-11	11	Timburr	
+tk-bw-e-12	12	Audino	
+tk-bw-e-13	13	Drilbur	
+tk-bw-e-14	14	Gurdurr	
+tk-bw-e-15	15	Potion	
+tk-bw-e-16	16	PlusPower	
+tk-bw-e-17	17	Excadrill	
+tk-bw-e-18	18	Audino	
+tk-bw-e-19	19	Herdier	
+tk-bw-e-2	2	Fighting Energy	
+tk-bw-e-20	20	Fighting Energy	
+tk-bw-e-21	21	Energy Search	
+tk-bw-e-22	22	Fighting Energy	
+tk-bw-e-23	23	Potion	
+tk-bw-e-24	24	Pokémon Communication	
+tk-bw-e-25	25	Drilbur	
+tk-bw-e-26	26	Fighting Energy	
+tk-bw-e-27	27	Lillipup	
+tk-bw-e-28	28	Fighting Energy	
+tk-bw-e-29	29	Timburr	
+tk-bw-e-3	3	Fighting Energy	
+tk-bw-e-30	30	Excadrill	
+tk-bw-e-4	4	Energy Switch	
+tk-bw-e-5	5	Fighting Energy	
+tk-bw-e-6	6	Fighting Energy	
+tk-bw-e-7	7	Fighting Energy	
+tk-bw-e-8	8	Fighting Energy	
+tk-bw-e-9	9	Fighting Energy	
+tk-bw-z-1	1	Purrloin	
+tk-bw-z-10	10	Darkness Energy	
+tk-bw-z-11	11	PlusPower	
+tk-bw-z-12	12	Patrat	
+tk-bw-z-13	13	Zorua	
+tk-bw-z-14	14	Pidove	
+tk-bw-z-15	15	Tranquill	
+tk-bw-z-16	16	Energy Retrieval	
+tk-bw-z-17	17	Zoroark	
+tk-bw-z-18	18	Pokémon Communication	
+tk-bw-z-19	19	Minccino	
+tk-bw-z-2	2	Watchog	
+tk-bw-z-20	20	Darkness Energy	
+tk-bw-z-21	21	Pidove	
+tk-bw-z-22	22	Darkness Energy	
+tk-bw-z-23	23	Zorua	
+tk-bw-z-24	24	Darkness Energy	
+tk-bw-z-25	25	Purrloin	
+tk-bw-z-26	26	Darkness Energy	
+tk-bw-z-27	27	Energy Search	
+tk-bw-z-28	28	Darkness Energy	
+tk-bw-z-29	29	Patrat	
+tk-bw-z-3	3	Darkness Energy	
+tk-bw-z-30	30	Zoroark	
+tk-bw-z-4	4	Minccino	
+tk-bw-z-5	5	Darkness Energy	
+tk-bw-z-6	6	Darkness Energy	
+tk-bw-z-7	7	Darkness Energy	
+tk-bw-z-8	8	Darkness Energy	
+tk-bw-z-9	9	Darkness Energy	
+tk-dp-l-1	1	Geodude	
+tk-dp-l-10	10	Quick Ball	
+tk-dp-l-11	11	Fighting Energy	
+tk-dp-l-2	2	Graveler	
+tk-dp-l-3	3	Lucario	
+tk-dp-l-4	4	Machoke	
+tk-dp-l-5	5	Machop	
+tk-dp-l-6	6	Riolu	
+tk-dp-l-7	7	Starly	
+tk-dp-l-8	8	Energy Search	
+tk-dp-l-9	9	Potion	
+tk-dp-m-1	1	Buizel	
+tk-dp-m-10	10	Energy Search	
+tk-dp-m-11	11	Potion	
+tk-dp-m-12	12	Water Energy	
+tk-dp-m-2	2	Floatzel	
+tk-dp-m-3	3	Goldeen	
+tk-dp-m-4	4	Manaphy	
+tk-dp-m-5	5	Piplup	
+tk-dp-m-6	6	Prinplup	
+tk-dp-m-7	7	Seaking	
+tk-dp-m-8	8	Totodile	
+tk-dp-m-9	9	Dusk Ball	
+tk-ex-latia-1	1	Bagon	
+tk-ex-latia-10	10	Fire Energy	
+tk-ex-latia-2	2	Combusken	
+tk-ex-latia-3	3	Delcatty	
+tk-ex-latia-4	4	Latias	
+tk-ex-latia-5	5	Numel	
+tk-ex-latia-6	6	Skitty	
+tk-ex-latia-7	7	Torchic	
+tk-ex-latia-8	8	Potion	
+tk-ex-latia-9	9	Energy Search	
+tk-ex-latio-1	1	Electrike	
+tk-ex-latio-10	10	Lightning Energy	
+tk-ex-latio-2	2	Latios	
+tk-ex-latio-3	3	Linoone	
+tk-ex-latio-4	4	Magnemite	
+tk-ex-latio-5	5	Magneton	
+tk-ex-latio-6	6	Pikachu	
+tk-ex-latio-7	7	Zigzagoon	
+tk-ex-latio-8	8	Potion	
+tk-ex-latio-9	9	Energy Search	
+tk-ex-m-1	1	Arcanine	
+tk-ex-m-10	10	Potion	
+tk-ex-m-11	11	Fire Energy	
+tk-ex-m-12	12	Lightning Energy	
+tk-ex-m-2	2	Charmander	
+tk-ex-m-3	3	Charmeleon	
+tk-ex-m-4	4	Growlithe	
+tk-ex-m-5	5	Mareep	
+tk-ex-m-6	6	Minun	
+tk-ex-m-7	7	Vulpix	
+tk-ex-m-8	8	Celio's Network	
+tk-ex-m-9	9	Energy Search	
+tk-ex-p-1	1	Beldum	
+tk-ex-p-10	10	Professor Cozmo's Discovery	
+tk-ex-p-11	11	Lightning Energy	
+tk-ex-p-12	12	Psychic Energy	
+tk-ex-p-2	2	Electrike	
+tk-ex-p-3	3	Grumpig	
+tk-ex-p-4	4	Meowth	
+tk-ex-p-5	5	Metang	
+tk-ex-p-6	6	Plusle	
+tk-ex-p-7	7	Spoink	
+tk-ex-p-8	8	Energy Search	
+tk-ex-p-9	9	Potion	
+tk-hs-g-1	1	Totodile	
+tk-hs-g-10	10	Water Energy	
+tk-hs-g-11	11	Water Energy	
+tk-hs-g-12	12	Magikarp	
+tk-hs-g-13	13	Croconaw	
+tk-hs-g-14	14	Totodile	
+tk-hs-g-15	15	Marill	
+tk-hs-g-16	16	Water Energy	
+tk-hs-g-17	17	Croconaw	
+tk-hs-g-18	18	Bill	
+tk-hs-g-19	19	Magikarp	
+tk-hs-g-2	2	Water Energy	
+tk-hs-g-20	20	Gyarados	
+tk-hs-g-21	21	Energy Switch	
+tk-hs-g-22	22	Pokémon Communication	
+tk-hs-g-23	23	Poké Ball	
+tk-hs-g-24	24	Marill	
+tk-hs-g-25	25	Professor Elm's Training Method	
+tk-hs-g-26	26	Water Energy	
+tk-hs-g-27	27	Pokémon Communication	
+tk-hs-g-28	28	Switch	
+tk-hs-g-29	29	Water Energy	
+tk-hs-g-3	3	Water Energy	
+tk-hs-g-30	30	Gyarados	
+tk-hs-g-4	4	Water Energy	
+tk-hs-g-5	5	Bill	
+tk-hs-g-6	6	Water Energy	
+tk-hs-g-7	7	Water Energy	
+tk-hs-g-8	8	Water Energy	
+tk-hs-g-9	9	Water Energy	
+tk-hs-r-1	1	Moomoo Milk	
+tk-hs-r-10	10	Lightning Energy	
+tk-hs-r-11	11	Lightning Energy	
+tk-hs-r-12	12	Meowth	
+tk-hs-r-13	13	Mareep	
+tk-hs-r-14	14	Lightning Energy	
+tk-hs-r-15	15	Lightning Energy	
+tk-hs-r-16	16	Pikachu	
+tk-hs-r-17	17	Flaaffy	
+tk-hs-r-18	18	Lightning Energy	
+tk-hs-r-19	19	Raichu	
+tk-hs-r-2	2	Pikachu	
+tk-hs-r-20	20	Mareep	
+tk-hs-r-21	21	Copycat	
+tk-hs-r-22	22	Pokémon Collector	
+tk-hs-r-23	23	Lightning Energy	
+tk-hs-r-24	24	Switch	
+tk-hs-r-25	25	Poké Ball	
+tk-hs-r-26	26	Moomoo Milk	
+tk-hs-r-27	27	Pokémon Collector	
+tk-hs-r-28	28	Lightning Energy	
+tk-hs-r-29	29	Energy Switch	
+tk-hs-r-3	3	Flaaffy	
+tk-hs-r-30	30	Raichu	
+tk-hs-r-4	4	Meowth	
+tk-hs-r-5	5	Lightning Energy	
+tk-hs-r-6	6	Lightning Energy	
+tk-hs-r-7	7	Lightning Energy	
+tk-hs-r-8	8	Lightning Energy	
+tk-hs-r-9	9	Lightning Energy	
+tk-sm-l-1	1	Caterpie	
+tk-sm-l-11	11	Fletchling	
+tk-sm-l-12	12	Yungoos	
+tk-sm-l-13	13	Fletchinder	
+tk-sm-l-14	14	Rockruff	
+tk-sm-l-15	15	Pikipek	
+tk-sm-l-16	16	Lycanroc	
+tk-sm-l-18	18	Makuhita	
+tk-sm-l-19	19	Hau	
+tk-sm-l-21	21	Great Ball	
+tk-sm-l-22	22	Toucannon	
+tk-sm-l-23	23	Hau	
+tk-sm-l-25	25	Great Ball	
+tk-sm-l-27	27	Big Malasada	
+tk-sm-l-29	29	Rockruff	
+tk-sm-l-30	30	Lycanroc	
+tk-sm-l-4	4	Trumbeak	
+tk-sm-l-5	5	Fighting Energy	
+tk-sm-r-1	1	Lightning Energy	
+tk-sm-r-10	10	Lightning Energy	
+tk-sm-r-11	11	Zubat	
+tk-sm-r-12	12	Lightning Energy	
+tk-sm-r-13	13	Spearow	
+tk-sm-r-14	14	Pikachu	
+tk-sm-r-15	15	Potion	
+tk-sm-r-16	16	Grubbin	
+tk-sm-r-17	17	Alolan Raichu	
+tk-sm-r-18	18	Bewear	
+tk-sm-r-19	19	Hau	
+tk-sm-r-2	2	Lightning Energy	
+tk-sm-r-20	20	Psychic Energy	
+tk-sm-r-21	21	Great Ball	
+tk-sm-r-22	22	Drowzee	
+tk-sm-r-23	23	Hau	
+tk-sm-r-24	24	Psychic Energy	
+tk-sm-r-25	25	Great Ball	
+tk-sm-r-26	26	Togedemaru	
+tk-sm-r-27	27	Psychic Energy	
+tk-sm-r-28	28	Psychic Energy	
+tk-sm-r-29	29	Pikachu	
+tk-sm-r-3	3	Lightning Energy	
+tk-sm-r-30	30	Alolan Raichu	
+tk-sm-r-4	4	Stufful	
+tk-sm-r-5	5	Lightning Energy	
+tk-sm-r-6	6	Golbat	
+tk-sm-r-7	7	Lightning Energy	
+tk-sm-r-8	8	Lightning Energy	
+tk-sm-r-9	9	Lightning Energy	
+tk-xy-b-1	1	Fletchling	
+tk-xy-b-10	10	Metal Energy	
+tk-xy-b-11	11	Honedge	
+tk-xy-b-12	12	Bidoof	
+tk-xy-b-13	13	Pawniard	
+tk-xy-b-14	14	Doublade	
+tk-xy-b-15	15	Slakoth	
+tk-xy-b-16	16	Bisharp	
+tk-xy-b-17	17	Patrat	
+tk-xy-b-18	18	Metal Energy	
+tk-xy-b-19	19	Tierno	
+tk-xy-b-2	2	Metal Energy	
+tk-xy-b-20	20	Trevor	
+tk-xy-b-21	21	Pawniard	
+tk-xy-b-22	22	Metal Energy	
+tk-xy-b-23	23	Doublade	
+tk-xy-b-24	24	Metal Energy	
+tk-xy-b-25	25	Potion	
+tk-xy-b-26	26	Slakoth	
+tk-xy-b-27	27	Honedge	
+tk-xy-b-28	28	Vigoroth	
+tk-xy-b-29	29	Potion	
+tk-xy-b-3	3	Metal Energy	
+tk-xy-b-30	30	Bisharp	
+tk-xy-b-4	4	Vigoroth	
+tk-xy-b-5	5	Metal Energy	
+tk-xy-b-6	6	Metal Energy	
+tk-xy-b-7	7	Metal Energy	
+tk-xy-b-8	8	Metal Energy	
+tk-xy-b-9	9	Metal Energy	
+tk-xy-latia-1	1	Grass Energy	
+tk-xy-latia-10	10	Psychic Energy	
+tk-xy-latia-11	11	Lotad	
+tk-xy-latia-12	12	Tangrowth	
+tk-xy-latia-13	13	Tangela	
+tk-xy-latia-14	14	Latias	
+tk-xy-latia-15	15	Potion	
+tk-xy-latia-16	16	Surskit	
+tk-xy-latia-17	17	Psychic Energy	
+tk-xy-latia-18	18	Grovyle	
+tk-xy-latia-19	19	Grass Energy	
+tk-xy-latia-2	2	Grass Energy	
+tk-xy-latia-20	20	Acro Bike	
+tk-xy-latia-21	21	Lombre	
+tk-xy-latia-22	22	Psychic Energy	
+tk-xy-latia-23	23	Lotad	
+tk-xy-latia-24	24	Treecko	
+tk-xy-latia-25	25	Tangrowth	
+tk-xy-latia-26	26	Tangela	
+tk-xy-latia-27	27	Grovyle	
+tk-xy-latia-28	28	Psychic Energy	
+tk-xy-latia-29	29	Acro Bike	
+tk-xy-latia-3	3	Grass Energy	
+tk-xy-latia-30	30	Latias	
+tk-xy-latia-4	4	Fletchling	
+tk-xy-latia-5	5	Grass Energy	
+tk-xy-latia-6	6	Lombre	
+tk-xy-latia-7	7	Treecko	
+tk-xy-latia-8	8	Psychic Energy	
+tk-xy-latia-9	9	Psychic Energy	
+tk-xy-latio-1	1	Skitty	
+tk-xy-latio-10	10	Fighting Energy	
+tk-xy-latio-11	11	Machop	
+tk-xy-latio-12	12	Solrock	
+tk-xy-latio-13	13	Latios	
+tk-xy-latio-14	14	Machoke	
+tk-xy-latio-15	15	Rhyhorn	
+tk-xy-latio-16	16	Psychic Energy	
+tk-xy-latio-17	17	Fighting Energy	
+tk-xy-latio-18	18	Psychic Energy	
+tk-xy-latio-19	19	Delcatty	
+tk-xy-latio-2	2	Fighting Energy	
+tk-xy-latio-20	20	Acro Bike	
+tk-xy-latio-21	21	Potion	
+tk-xy-latio-22	22	Machoke	
+tk-xy-latio-23	23	Rhyhorn	
+tk-xy-latio-24	24	Delcatty	
+tk-xy-latio-25	25	Rhydon	
+tk-xy-latio-26	26	Solrock	
+tk-xy-latio-27	27	Skitty	
+tk-xy-latio-28	28	Machop	
+tk-xy-latio-29	29	Psychic Energy	
+tk-xy-latio-3	3	Fighting Energy	
+tk-xy-latio-30	30	Latios	
+tk-xy-latio-4	4	Rhydon	
+tk-xy-latio-5	5	Fighting Energy	
+tk-xy-latio-6	6	Fighting Energy	
+tk-xy-latio-7	7	Fighting Energy	
+tk-xy-latio-8	8	Fighting Energy	
+tk-xy-latio-9	9	Fighting Energy	
+tk-xy-n-1	1	Spoink	
+tk-xy-n-10	10	Psychic Energy	
+tk-xy-n-11	11	Pumpkaboo	
+tk-xy-n-12	12	Noibat	
+tk-xy-n-13	13	Noivern	
+tk-xy-n-14	14	Pokémon Catcher	
+tk-xy-n-15	15	Potion	
+tk-xy-n-16	16	Ekans	
+tk-xy-n-17	17	Psychic Energy	
+tk-xy-n-18	18	Pumpkaboo	
+tk-xy-n-19	19	Darkness Energy	
+tk-xy-n-2	2	Gourgeist	
+tk-xy-n-20	20	Furfrou	
+tk-xy-n-21	21	Poké Ball	
+tk-xy-n-22	22	Darkness Energy	
+tk-xy-n-23	23	Noibat	
+tk-xy-n-24	24	Professor’s Letter	
+tk-xy-n-25	25	Psychic Energy	
+tk-xy-n-26	26	Darkness Energy	
+tk-xy-n-27	27	Potion	
+tk-xy-n-28	28	Darkness Energy	
+tk-xy-n-29	29	Switch	
+tk-xy-n-3	3	Arbok	
+tk-xy-n-30	30	Noivern	
+tk-xy-n-4	4	Bunnelby	
+tk-xy-n-5	5	Psychic Energy	
+tk-xy-n-6	6	Psychic Energy	
+tk-xy-n-7	7	Psychic Energy	
+tk-xy-n-8	8	Psychic Energy	
+tk-xy-n-9	9	Psychic Energy	
+tk-xy-p-1	1	Glameow	
+tk-xy-p-10	10	Lightning Energy	
+tk-xy-p-11	11	Electrike	
+tk-xy-p-12	12	Blitzle	
+tk-xy-p-13	13	Manectric	
+tk-xy-p-14	14	Pikachu Libre	
+tk-xy-p-15	15	Electabuzz	
+tk-xy-p-16	16	Fletchling	
+tk-xy-p-17	17	Lightning Energy	
+tk-xy-p-18	18	Lightning Energy	
+tk-xy-p-19	19	Purugly	
+tk-xy-p-2	2	Lightning Energy	
+tk-xy-p-20	20	Tierno	
+tk-xy-p-21	21	Potion	
+tk-xy-p-22	22	Manectric	
+tk-xy-p-23	23	Electabuzz	
+tk-xy-p-24	24	Purugly	
+tk-xy-p-25	25	Electivire	
+tk-xy-p-26	26	Blitzle	
+tk-xy-p-27	27	Glameow	
+tk-xy-p-28	28	Electrike	
+tk-xy-p-29	29	Lightning Energy	
+tk-xy-p-3	3	Lightning Energy	
+tk-xy-p-30	30	Pikachu Libre	
+tk-xy-p-4	4	Electivire	
+tk-xy-p-5	5	Lightning Energy	
+tk-xy-p-6	6	Lightning Energy	
+tk-xy-p-7	7	Taillow	
+tk-xy-p-8	8	Lightning Energy	
+tk-xy-p-9	9	Lightning Energy	
+tk-xy-su-1	1	Water Energy	
+tk-xy-su-10	10	Water Energy	
+tk-xy-su-11	11	Froakie	
+tk-xy-su-12	12	Seaking	
+tk-xy-su-13	13	Goldeen	
+tk-xy-su-14	14	Suicune	
+tk-xy-su-15	15	Potion	
+tk-xy-su-16	16	Piplup	
+tk-xy-su-17	17	Water Energy	
+tk-xy-su-18	18	Swanna	
+tk-xy-su-19	19	Water Energy	
+tk-xy-su-2	2	Water Energy	
+tk-xy-su-20	20	Tierno	
+tk-xy-su-21	21	Frogadier	
+tk-xy-su-22	22	Water Energy	
+tk-xy-su-23	23	Froakie	
+tk-xy-su-24	24	Ducklett	
+tk-xy-su-25	25	Seaking	
+tk-xy-su-26	26	Goldeen	
+tk-xy-su-27	27	Swanna	
+tk-xy-su-28	28	Water Energy	
+tk-xy-su-29	29	Tierno	
+tk-xy-su-3	3	Water Energy	
+tk-xy-su-30	30	Suicune	
+tk-xy-su-4	4	Eevee	
+tk-xy-su-5	5	Water Energy	
+tk-xy-su-6	6	Frogadier	
+tk-xy-su-7	7	Ducklett	
+tk-xy-su-8	8	Water Energy	
+tk-xy-su-9	9	Water Energy	
+tk-xy-sy-1	1	Fletchling	
+tk-xy-sy-10	10	Fairy Energy	
+tk-xy-sy-11	11	Snubbull	
+tk-xy-sy-12	12	Fairy Energy	
+tk-xy-sy-13	13	Eevee	
+tk-xy-sy-14	14	Granbull	
+tk-xy-sy-15	15	Sylveon	
+tk-xy-sy-16	16	Furfrou	
+tk-xy-sy-17	17	Fairy Energy	
+tk-xy-sy-18	18	Fairy Energy	
+tk-xy-sy-19	19	Fletchling	
+tk-xy-sy-2	2	Fairy Energy	
+tk-xy-sy-20	20	Potion	
+tk-xy-sy-21	21	Eevee	
+tk-xy-sy-22	22	Furfrou	
+tk-xy-sy-23	23	Pokémon Catcher	
+tk-xy-sy-24	24	Potion	
+tk-xy-sy-25	25	Fairy Energy	
+tk-xy-sy-26	26	Poké Ball	
+tk-xy-sy-27	27	Snubbull	
+tk-xy-sy-28	28	Professor’s Letter	
+tk-xy-sy-29	29	Granbull	
+tk-xy-sy-3	3	Fairy Energy	
+tk-xy-sy-30	30	Sylveon	
+tk-xy-sy-4	4	Switch	
+tk-xy-sy-5	5	Fairy Energy	
+tk-xy-sy-6	6	Fairy Energy	
+tk-xy-sy-7	7	Fairy Energy	
+tk-xy-sy-8	8	Fairy Energy	
+tk-xy-sy-9	9	Fairy Energy	
+tk-xy-w-1	1	Swirlix	
+tk-xy-w-10	10	Fairy Energy	
+tk-xy-w-11	11	Pidgey	
+tk-xy-w-12	12	Jigglypuff	
+tk-xy-w-13	13	Clefairy	
+tk-xy-w-14	14	Wigglytuff	
+tk-xy-w-15	15	Potion	
+tk-xy-w-16	16	Clefable	
+tk-xy-w-17	17	Fairy Energy	
+tk-xy-w-18	18	Swirlix	
+tk-xy-w-19	19	Clefairy	
+tk-xy-w-2	2	Pidgeotto	
+tk-xy-w-20	20	Potion	
+tk-xy-w-21	21	Fairy Energy	
+tk-xy-w-22	22	Fairy Energy	
+tk-xy-w-23	23	Pidgeotto	
+tk-xy-w-24	24	Trevor	
+tk-xy-w-25	25	Jigglypuff	
+tk-xy-w-26	26	Tierno	
+tk-xy-w-27	27	Fairy Energy	
+tk-xy-w-28	28	Clefable	
+tk-xy-w-29	29	Pidgey	
+tk-xy-w-3	3	Fairy Energy	
+tk-xy-w-30	30	Wigglytuff	
+tk-xy-w-4	4	Sentret	
+tk-xy-w-5	5	Fairy Energy	
+tk-xy-w-6	6	Fairy Energy	
+tk-xy-w-7	7	Fairy Energy	
+tk-xy-w-8	8	Fairy Energy	
+tk-xy-w-9	9	Fairy Energy	
 xy0-1	1	Weedle	pt/xy/xy0/1
 xy0-10	10	Delphox	pt/xy/xy0/10
 xy0-11	11	Panpour	pt/xy/xy0/11
@@ -16339,3 +21208,225 @@ xy9-98	98	Delinquente	pt/xy/xy9/98
 xy9-98a	98a	Delinquente	en/xy/xy9/98a
 xy9-98b	98b	Delinquente	en/xy/xy9/98b
 xy9-99	99	Cinto de Luta Furiosa	pt/xy/xy9/99
+xya-107a	107a	Professor Sycamore	
+xya-24a	24a	M Manectric-EX	
+xya-28a	28a	Jolteon-EX	
+xya-54a	54a	Zygarde-EX	
+xya-55a	55a	M Lucario-EX	
+xya-92a	92a	Trainers’ Mail	
+xyp-XY01	XY01	Chespin	en/xy/xyp/XY01
+xyp-XY02	XY02	Fennekin	en/xy/xyp/XY02
+xyp-XY03	XY03	Froakie	en/xy/xyp/XY03
+xyp-XY04	XY04	Sylveon	en/xy/xyp/XY04
+xyp-XY05	XY05	Xerneas	en/xy/xyp/XY05
+xyp-XY06	XY06	Yveltal	en/xy/xyp/XY06
+xyp-XY07	XY07	Xerneas EX	en/xy/xyp/XY07
+xyp-XY08	XY08	Yveltal EX	en/xy/xyp/XY08
+xyp-XY09	XY09	Garchomp EX	en/xy/xyp/XY09
+xyp-XY10	XY10	Dragalge	en/xy/xyp/XY10
+xyp-XY100	XY100	Mewtwo	en/xy/xyp/XY100
+xyp-XY101	XY101	Mewtwo	en/xy/xyp/XY101
+xyp-XY102	XY102	Aurorus EX	en/xy/xyp/XY102
+xyp-XY103	XY103	Mawile EX	en/xy/xyp/XY103
+xyp-XY104	XY104	M Mawile EX	en/xy/xyp/XY104
+xyp-XY105	XY105	Mawile Spirit Link	en/xy/xyp/XY105
+xyp-XY106	XY106	Gyarados EX	en/xy/xyp/XY106
+xyp-XY107	XY107	Mewtwo EX	en/xy/xyp/XY107
+xyp-XY108	XY108	Machamp EX	en/xy/xyp/XY108
+xyp-XY109	XY109	Gyarados	en/xy/xyp/XY109
+xyp-XY11	XY11	Skiddo	en/xy/xyp/XY11
+xyp-XY110	XY110	Mew	en/xy/xyp/XY110
+xyp-XY111	XY111	Celebi	en/xy/xyp/XY111
+xyp-XY112	XY112	Jirachi	en/xy/xyp/XY112
+xyp-XY113	XY113	Manaphy	en/xy/xyp/XY113
+xyp-XY114	XY114	Darkrai	en/xy/xyp/XY114
+xyp-XY115	XY115	Shaymin	en/xy/xyp/XY115
+xyp-XY116	XY116	Arceus	en/xy/xyp/XY116
+xyp-XY117	XY117	Victini	en/xy/xyp/XY117
+xyp-XY118	XY118	Keldeo	en/xy/xyp/XY118
+xyp-XY119	XY119	Genesect	en/xy/xyp/XY119
+xyp-XY12	XY12	Honedge	en/xy/xyp/XY12
+xyp-XY120	XY120	Meloetta	en/xy/xyp/XY120
+xyp-XY121	XY121	Charizard EX	en/xy/xyp/XY121
+xyp-XY122	XY122	Blastoise EX	en/xy/xyp/XY122
+xyp-XY123	XY123	Venusaur EX	en/xy/xyp/XY123
+xyp-XY124	XY124	Pikachu EX	en/xy/xyp/XY124
+xyp-XY125	XY125	Mewtwo EX	en/xy/xyp/XY125
+xyp-XY126	XY126	Mew EX	en/xy/xyp/XY126
+xyp-XY127	XY127	Moltres	en/xy/xyp/XY127
+xyp-XY128	XY128	White Kyurem	en/xy/xyp/XY128
+xyp-XY129	XY129	Zygarde	en/xy/xyp/XY129
+xyp-XY13	XY13	Machamp	en/xy/xyp/XY13
+xyp-XY130	XY130	Tyranitar	en/xy/xyp/XY130
+xyp-XY131	XY131	Pansear	en/xy/xyp/XY131
+xyp-XY132	XY132	Gastly	en/xy/xyp/XY132
+xyp-XY133	XY133	Ash Greninja EX	en/xy/xyp/XY133
+xyp-XY134	XY134	Empoleon BREAK	en/xy/xyp/XY134
+xyp-XY135	XY135	Beheeyem BREAK	en/xy/xyp/XY135
+xyp-XY136	XY136	Noctowl BREAK	en/xy/xyp/XY136
+xyp-XY137	XY137	Vivillon	en/xy/xyp/XY137
+xyp-XY138	XY138	Froakie	en/xy/xyp/XY138
+xyp-XY139	XY139	Floette	en/xy/xyp/XY139
+xyp-XY14	XY14	Trevenant	en/xy/xyp/XY14
+xyp-XY140	XY140	Lucario	en/xy/xyp/XY140
+xyp-XY141	XY141	Rayquaza	en/xy/xyp/XY141
+xyp-XY142	XY142	Azelf	en/xy/xyp/XY142
+xyp-XY143	XY143	Magikarp	en/xy/xyp/XY143
+xyp-XY144	XY144	Yanmega	en/xy/xyp/XY144
+xyp-XY145	XY145	Volcanion	en/xy/xyp/XY145
+xyp-XY146	XY146	Clawitzer	en/xy/xyp/XY146
+xyp-XY147	XY147	Hoopa	en/xy/xyp/XY147
+xyp-XY148	XY148	Shaymin EX	en/xy/xyp/XY148
+xyp-XY149	XY149	Xerneas EX	en/xy/xyp/XY149
+xyp-XY15	XY15	Slurpuff	en/xy/xyp/XY15
+xyp-XY150	XY150	Yveltal EX	en/xy/xyp/XY150
+xyp-XY150a	XY150a	Yveltal-EX	en/xy/xyp/XY150a
+xyp-XY151	XY151	Zygarde EX	en/xy/xyp/XY151
+xyp-XY152	XY152	Zygarde	en/xy/xyp/XY152
+xyp-XY153	XY153	Ho Oh	en/xy/xyp/XY153
+xyp-XY154	XY154	Ho-Oh BREAK	en/xy/xyp/XY154
+xyp-XY155	XY155	Wobbuffet BREAK	en/xy/xyp/XY155
+xyp-XY156	XY156	Lugia	en/xy/xyp/XY156
+xyp-XY157	XY157	Beedrill EX	en/xy/xyp/XY157
+xyp-XY158	XY158	M Beedrill-EX	en/xy/xyp/XY158
+xyp-XY159	XY159	Beedrill Spirit Link	en/xy/xyp/XY159
+xyp-XY16	XY16	Gogoat	en/xy/xyp/XY16
+xyp-XY160	XY160	Black Kyurem	en/xy/xyp/XY160
+xyp-XY161	XY161	Braixen	en/xy/xyp/XY161
+xyp-XY162	XY162	Greninja	en/xy/xyp/XY162
+xyp-XY163	XY163	Weezing	en/xy/xyp/XY163
+xyp-XY164	XY164	Volcanion	en/xy/xyp/XY164
+xyp-XY165	XY165	Magearna	en/xy/xyp/XY165
+xyp-XY166	XY166	M Gengar-EX	en/xy/xyp/XY166
+xyp-XY167	XY167	Garchomp-EX	en/xy/xyp/XY167
+xyp-XY168	XY168	M Garchomp-EX	en/xy/xyp/XY168
+xyp-XY169	XY169	Garchomp Spirit Link	en/xy/xyp/XY169
+xyp-XY17	XY17	Charizard EX	en/xy/xyp/XY17
+xyp-XY170	XY170	Salamence EX	en/xy/xyp/XY170
+xyp-XY171	XY171	M Salamence-EX	en/xy/xyp/XY171
+xyp-XY172	XY172	Salamence Spirit Link	en/xy/xyp/XY172
+xyp-XY173	XY173	Volcanion EX	en/xy/xyp/XY173
+xyp-XY174	XY174	Pikachu-EX	en/xy/xyp/XY174
+xyp-XY175	XY175	Magearna-EX	en/xy/xyp/XY175
+xyp-XY176	XY176	Champions Festival	en/xy/xyp/XY176
+xyp-XY177	XY177	Karen	en/xy/xyp/XY177
+xyp-XY177a	XY177a	Karen	en/xy/xyp/XY177a
+xyp-XY178	XY178	Absol	en/xy/xyp/XY178
+xyp-XY179	XY179	Snorlax	en/xy/xyp/XY179
+xyp-XY18	XY18	Chesnaught EX	en/xy/xyp/XY18
+xyp-XY180	XY180	Arcanine BREAK	en/xy/xyp/XY180
+xyp-XY181	XY181	Crobat BREAK	en/xy/xyp/XY181
+xyp-XY182	XY182	Mandibuzz BREAK	en/xy/xyp/XY182
+xyp-XY183	XY183	Mewtwo-EX	en/xy/xyp/XY183
+xyp-XY184	XY184	Giratina	en/xy/xyp/XY184
+xyp-XY185	XY185	Volcanion	en/xy/xyp/XY185
+xyp-XY186	XY186	Magearna	en/xy/xyp/XY186
+xyp-XY187	XY187	Celebi	en/xy/xyp/XY187
+xyp-XY188	XY188	Shaymin	en/xy/xyp/XY188
+xyp-XY189	XY189	Victini	en/xy/xyp/XY189
+xyp-XY19	XY19	Delphox EX	en/xy/xyp/XY19
+xyp-XY190	XY190	Manaphy	en/xy/xyp/XY190
+xyp-XY191	XY191	Keldeo	en/xy/xyp/XY191
+xyp-XY192	XY192	Mew	en/xy/xyp/XY192
+xyp-XY193	XY193	Meloetta	en/xy/xyp/XY193
+xyp-XY194	XY194	Darkrai	en/xy/xyp/XY194
+xyp-XY195	XY195	Jirachi	en/xy/xyp/XY195
+xyp-XY196	XY196	Genesect	en/xy/xyp/XY196
+xyp-XY197	XY197	Arceus	en/xy/xyp/XY197
+xyp-XY198	XY198	M Camerupt-EX	en/xy/xyp/XY198
+xyp-XY198a	XY198a	M Camerupt-EX	en/xy/xyp/XY198a
+xyp-XY199	XY199	Camerupt Spirit Link	en/xy/xyp/XY199
+xyp-XY20	XY20	Greninja EX	en/xy/xyp/XY20
+xyp-XY200	XY200	M Sharpedo-EX	en/xy/xyp/XY200
+xyp-XY200a	XY200a	M Sharpedo-EX	en/xy/xyp/XY200a
+xyp-XY201	XY201	Sharpedo Spirit Link	en/xy/xyp/XY201
+xyp-XY202	XY202	Pikachu	en/xy/xyp/XY202
+xyp-XY203	XY203	Gym Badge	en/xy/xyp/XY203
+xyp-XY204	XY204	Gym Badge	en/xy/xyp/XY204
+xyp-XY205	XY205	Gym Badge	en/xy/xyp/XY205
+xyp-XY206	XY206	Gym Badge	en/xy/xyp/XY206
+xyp-XY207	XY207	Gym Badge	en/xy/xyp/XY207
+xyp-XY208	XY208	Gym Badge	en/xy/xyp/XY208
+xyp-XY209	XY209	Gym Badge	en/xy/xyp/XY209
+xyp-XY21	XY21	Bronzong	en/xy/xyp/XY21
+xyp-XY210	XY210	Gym Badge	en/xy/xyp/XY210
+xyp-XY211	XY211	Lucario Spirit Link	en/xy/xyp/XY211
+xyp-XY22	XY22	Darkrai	en/xy/xyp/XY22
+xyp-XY23	XY23	Shiftry	en/xy/xyp/XY23
+xyp-XY24	XY24	Greninja	en/xy/xyp/XY24
+xyp-XY25	XY25	Krookodile EX	en/xy/xyp/XY25
+xyp-XY26	XY26	Pyroar	en/xy/xyp/XY26
+xyp-XY27	XY27	Champions Festival	en/xy/xyp/XY27
+xyp-XY28	XY28	Venusaur EX	en/xy/xyp/XY28
+xyp-XY29	XY29	Charizard EX	en/xy/xyp/XY29
+xyp-XY30	XY30	Blastoise EX	en/xy/xyp/XY30
+xyp-XY31	XY31	Xerneas	en/xy/xyp/XY31
+xyp-XY32	XY32	Yveltal	en/xy/xyp/XY32
+xyp-XY33	XY33	Trevor	en/xy/xyp/XY33
+xyp-XY34	XY34	Metagross EX	en/xy/xyp/XY34
+xyp-XY35	XY35	M Metagross EX	en/xy/xyp/XY35
+xyp-XY36	XY36	Treecko	en/xy/xyp/XY36
+xyp-XY37	XY37	Torchic	en/xy/xyp/XY37
+xyp-XY38	XY38	Mudkip	en/xy/xyp/XY38
+xyp-XY39	XY39	Kingdra	
+xyp-XY40	XY40	Ditto	en/xy/xyp/XY40
+xyp-XY41	XY41	Kyogre EX	en/xy/xyp/XY41
+xyp-XY42	XY42	Groudon EX	en/xy/xyp/XY42
+xyp-XY43	XY43	Diancie EX	en/xy/xyp/XY43
+xyp-XY44	XY44	M Diancie EX	en/xy/xyp/XY44
+xyp-XY45	XY45	Gallade EX	en/xy/xyp/XY45
+xyp-XY46	XY46	Altaria	
+xyp-XY47	XY47	Heliolisk	en/xy/xyp/XY47
+xyp-XY48	XY48	Meowstic	en/xy/xyp/XY48
+xyp-XY49	XY49	Regirock	en/xy/xyp/XY49
+xyp-XY50	XY50	Pangoro	en/xy/xyp/XY50
+xyp-XY51	XY51	Kyogre	en/xy/xyp/XY51
+xyp-XY52	XY52	Groudon	en/xy/xyp/XY52
+xyp-XY53	XY53	Sceptile EX	en/xy/xyp/XY53
+xyp-XY54	XY54	Blaziken EX	en/xy/xyp/XY54
+xyp-XY55	XY55	Swampert EX	en/xy/xyp/XY55
+xyp-XY56	XY56	Blissey	en/xy/xyp/XY56
+xyp-XY57	XY57	Fearow	en/xy/xyp/XY57
+xyp-XY58	XY58	Malamar	en/xy/xyp/XY58
+xyp-XY59	XY59	Salamence	en/xy/xyp/XY59
+xyp-XY60	XY60	Gyarados	en/xy/xyp/XY60
+xyp-XY61	XY61	Flygon EX	en/xy/xyp/XY61
+xyp-XY62	XY62	Absol EX	en/xy/xyp/XY62
+xyp-XY63	XY63	M Absol EX	en/xy/xyp/XY63
+xyp-XY64	XY64	Rayquaza	en/xy/xyp/XY64
+xyp-XY65	XY65	Latios	en/xy/xyp/XY65
+xyp-XY66	XY66	Rayquaza EX	en/xy/xyp/XY66
+xyp-XY67	XY67	Jirachi	en/xy/xyp/XY67
+xyp-XY67a	XY67a	Jirachi	en/xy/xyp/XY67a
+xyp-XY68	XY68	Chesnaught	
+xyp-XY69	XY69	Rayquaza EX	en/xy/xyp/XY69
+xyp-XY70	XY70	Tyrantrum EX	en/xy/xyp/XY70
+xyp-XY71	XY71	Hoopa EX	en/xy/xyp/XY71
+xyp-XY72	XY72	Latios EX	en/xy/xyp/XY72
+xyp-XY73	XY73	Rayquaza EX	en/xy/xyp/XY73
+xyp-XY74	XY74	Reshiram	en/xy/xyp/XY74
+xyp-XY75	XY75	Palkia	en/xy/xyp/XY75
+xyp-XY76	XY76	Zekrom	en/xy/xyp/XY76
+xyp-XY77	XY77	Dialga	en/xy/xyp/XY77
+xyp-XY78	XY78	Latias	en/xy/xyp/XY78
+xyp-XY79	XY79	Latios	en/xy/xyp/XY79
+xyp-XY80	XY80	Black Kyurem	en/xy/xyp/XY80
+xyp-XY81	XY81	White Kyurem	en/xy/xyp/XY81
+xyp-XY82	XY82	Regigigas	en/xy/xyp/XY82
+xyp-XY83	XY83	Arceus	en/xy/xyp/XY83
+xyp-XY84	XY84	Pikachu EX	en/xy/xyp/XY84
+xyp-XY85	XY85	Hoopa EX	en/xy/xyp/XY85
+xyp-XY86	XY86	M Blaziken EX	en/xy/xyp/XY86
+xyp-XY87	XY87	M Swampert EX	en/xy/xyp/XY87
+xyp-XY88	XY88	Chespin	en/xy/xyp/XY88
+xyp-XY89	XY89	Pikachu	en/xy/xyp/XY89
+xyp-XY90	XY90	Hoopa	en/xy/xyp/XY90
+xyp-XY91	XY91	Champions Festival	en/xy/xyp/XY91
+xyp-XY92	XY92	Sableye	en/xy/xyp/XY92
+xyp-XY93	XY93	Celebi	en/xy/xyp/XY93
+xyp-XY94	XY94	Trevenant	en/xy/xyp/XY94
+xyp-XY95	XY95	Pikachu	en/xy/xyp/XY95
+xyp-XY96	XY96	Umbreon	en/xy/xyp/XY96
+xyp-XY97	XY97	Aerodactyl EX	en/xy/xyp/XY97
+xyp-XY98	XY98	M Aerodactyl EX	en/xy/xyp/XY98
+xyp-XY99	XY99	Aerodactyl Spirit Link	en/xy/xyp/XY99

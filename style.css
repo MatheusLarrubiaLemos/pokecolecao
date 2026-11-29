@@ -535,11 +535,36 @@ input[type="search"]:focus, select:focus {
 /* Avisos, véu, botão topo, confete */
 .aviso {
   position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 50;
-  max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 99px;
+  width: max-content; max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 24px;
   background: var(--texto); color: var(--fundo);
   box-shadow: var(--sombra-forte); text-align: center; font-weight: 500;
   animation: aparecer .25s ease-out;
 }
+button.esc-galeria { border: 0; }
+.esc-galeria.pulsar { animation: pulsar .5s ease-out 2; }
+@keyframes pulsar { 50% { transform: scale(1.15); background: rgba(255, 210, 63, .55); } }
+/* Cartas para revisar (as que o escâner viu e não reconheceu) */
+.rev-lista { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.rev-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border: 1px solid var(--borda); border-radius: 14px; background: var(--painel-2); }
+.modal .rev-foto { width: 110px; flex-shrink: 0; border-radius: 8px; }
+.rev-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.rev-corpo .sub { margin: 0; }
+.rev-opcoes { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.rev-opcoes:empty { display: none; }
+.rev-carta { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 84px; flex-shrink: 0; padding: 4px; border: 2px solid var(--borda); border-radius: 10px; background: var(--painel); font-size: .68rem; text-align: center; cursor: pointer; }
+.rev-carta:hover { border-color: var(--c1, #e3350d); }
+.modal .rev-carta img, .rev-carta .sem-img { width: 72px; height: auto; aspect-ratio: 245 / 342; border-radius: 6px; }
+.rev-carta .sem-img { font-size: .5rem; padding: 4px; gap: 3px; }
+.rev-carta .sem-img-bola { width: 18px; height: 18px; }
+.rev-carta b { font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
+.rev-carta span { opacity: .75; line-height: 1.1; overflow-wrap: anywhere; }
+.rev-busca { width: 100%; }
+.modal .rev-descartar { width: auto; margin: 0; align-self: flex-start; font-size: .8rem; }
+@media (max-width: 480px) {
+  .rev-item { flex-direction: column; align-items: stretch; }
+  .modal .rev-foto { width: 150px; align-self: center; }
+}
+.escaner .aviso { top: calc(64px + env(safe-area-inset-top)); bottom: auto; background: #fff; color: #1d2030; }
 .veu { position: fixed; inset: 0; z-index: 25; background: rgba(10, 12, 20, .5); }
 .veu[hidden] { display: none; }
 .btn-topo {

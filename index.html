@@ -17,7 +17,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icones/icone-180.png">
-  <link rel="stylesheet" href="style.css?v=1.12.0">
+  <link rel="stylesheet" href="style.css?v=1.15.0">
   <script>
     // Aplica o tipo favorito e o tema antes de desenhar a página (evita piscar a cor errada)
     try {
@@ -227,6 +227,12 @@
         <input id="arqImportar" type="file" accept="application/json,.json" hidden>
       </label>
     </div>
+    <h4>📋 Cartas para revisar</h4>
+    <p class="sub" id="txtRevisar"></p>
+    <div class="botoes">
+      <button id="btnRevisar">📋 Revisar</button>
+      <button id="btnExportarRevisar">⬇ Exportar fotos (.json)</button>
+    </div>
     <div class="botoes">
       <button id="btnLimparCache">🔄 Recarregar catálogo</button>
     </div>
@@ -236,6 +242,7 @@
   <dialog id="modalEscaner" class="escaner" aria-label="Escanear cartas">
     <div class="esc-topo">
       <span id="escContador" class="esc-contador">0 novas</span>
+      <button id="escRevisar" class="esc-galeria" title="Cartas que não reconheci: revisar" hidden>📋 <span id="escRevisarN">0</span></button>
       <label class="esc-galeria" title="Mandar fotos da galeria">🖼 Galeria
         <input id="escGaleria" type="file" accept="image/*" multiple hidden>
       </label>
@@ -260,8 +267,15 @@
     </div>
   </dialog>
 
+  <dialog id="modalRevisar" class="modal modal-revisar">
+    <button class="fechar" data-fechar aria-label="Fechar">✕</button>
+    <h3>📋 Cartas para revisar</h3>
+    <p class="sub">O escâner viu estas cartas mas não reconheceu. Toque na certa (ou busque pelo nome) e ela entra na sua coleção.</p>
+    <div id="revLista" class="rev-lista"></div>
+  </dialog>
+
   <div id="aviso" class="aviso" hidden></div>
 
-  <script src="app.js?v=1.12.0"></script>
+  <script src="app.js?v=1.15.0"></script>
 </body>
 </html>

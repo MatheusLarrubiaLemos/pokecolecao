@@ -2,13 +2,76 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
-## v1.12.0 — Escâner muito mais rápido (28/11/2026)
+## v1.15.0 — Escâner muito mais rápido (29/11/2026)
 
-- **Catálogo próprio** (`dados/cartas.txt`): nome, número e imagem de todas as 16 mil cartas físicas, dentro do site. Antes, cada carta "parecida" baixava a coleção inteira da API só para saber o nome. Numa página de fichário eram dezenas de downloads, e isso era mais da metade da espera.
-- **Usa os outros núcleos do celular**: a comparação do desenho é dividida entre até 4 ajudantes trabalhando juntos.
-- **Não procura a mesma carta duas vezes**: o que a busca da página já reconheceu é aproveitado. Ela também começa pelo meio da foto e para assim que acha uma carta clara.
-- **Leitura do número 4× mais rápida**: lê só o topo (nome) e o rodapé (número), não a carta inteira.
-- Nos testes, uma página 3×3 caiu de ~12 s para ~1,5 s, e uma carta solta de ~0,9 s para ~0,2 s (no computador; no celular a diferença é parecida). O acerto continua o mesmo.
+- **Catálogo próprio** (`dados/cartas.txt`): nome, número e imagem das 21 mil cartas físicas, dentro do site. Antes, para dar nome às cartas parecidas, o escâner baixava a coleção inteira de cada uma da API. Agora não pede nada à internet.
+- **Usa os outros núcleos do celular**: a comparação do desenho é dividida entre até 4 ajudantes trabalhando juntos. Se o navegador não deixar, roda do jeito de antes, com o mesmo resultado.
+- **Não procura a mesma carta duas vezes**: na página, o que a busca já reconheceu é aproveitado. A busca também começa pelo meio da foto e para assim que acha uma carta clara.
+- **Leitura do texto 4× mais rápida**: lê só o topo (nome) e o rodapé (número), não a carta inteira.
+- Nos testes (computador, sem cache): página 3×3 de ~7 s para ~1,6 s; página de longe de ~4,5 s para ~0,6 s; carta solta de ~0,4 s para ~0,1 s; leitura do texto de ~1,8 s para ~0,4 s. O acerto é o mesmo.
+- Gerador do catálogo: `node ferramentas/gerar-catalogo.js` (rode junto com o do banco de desenhos quando sair coleção nova).
+
+## v1.14.1 — Escâner mais rápido e sem energia trocada (28/11/2026)
+
+- **Energia trocada**: com a foto desbotada, o desempate por cor podia tirar da disputa a energia certa (Metal, que é cinza) e marcar outra (Água ou Raios). Agora:
+  - a cor só tira da disputa uma energia que não tem como ser a da foto: cores fortes e bem diferentes, ou uma bem colorida contra uma cinza;
+  - a cor nunca dá certeza sozinha. Energias quase empatadas (Fogo × Luta, Metal × Metal holo) aparecem em amarelo, com a de cor mais parecida em 1º.
+- **Nome confere o desenho**: a Energia Telepática saía como Cyclone Energy, uma energia antiga com um redemoinho parecido em tons de cinza. Agora:
+  - quando a certeza do desenho é apertada, o escâner lê o nome antes de marcar;
+  - o nome lido vale para qualquer carta que o desenho achou parecida, não só as 8 primeiras;
+  - a comparação é pelas palavras que distinguem o nome. "Telepatica" sem acento bate com "Energia Psychic Telepática".
+- **2 a 4 vezes mais rápido**:
+  - a comparação do desenho deixou de usar uma estrutura lenta;
+  - o escâner busca na internet só os dados das 4 cartas mais parecidas;
+  - as coleções que só existem em inglês não são mais pedidas em português (dava erro toda vez);
+  - o leitor de texto não roda mais nas cartas pequenas de uma página, onde não lia nada.
+
+  Exemplos no computador: página de energias de 9–13 s para ~3 s; Telepática de 4,9 s para 2,1 s.
+
+## v1.14.0 — Todas as coleções e cartas para revisar (28/11/2026)
+
+- **Todas as coleções**: o catálogo em português do TCGdex não tem 95 coleções que existem em inglês, e elas nem apareciam no site. Agora aparecem todas, com o nome em inglês, por exemplo:
+  - Neo, Gym e Team Rocket;
+  - as EX antigas e Platinum;
+  - as promos XY, BW, DP e HGSS;
+  - McDonald's, Trainer Kits e My First Battle.
+
+  São 221 coleções no total, 206 delas de carta física.
+- **Banco de desenhos com 20.829 cartas** (4.516 a mais). Ficaram de fora só umas 600 cartas que não têm imagem em lugar nenhum (a maioria dos Trainer Kits, McDonald's 2023/2024 e My First Battle).
+- **📋 Cartas para revisar**: quando o escâner vê uma carta e não reconhece, ele guarda a foto. Depois é só tocar no 📋 (no escâner ou em ⚙) e:
+  - escolher a carta certa entre as parecidas, ou buscar pelo nome, e ela entra na coleção;
+  - ou descartar a foto.
+
+  As fotos corrigidas podem ser exportadas em ⚙ (.json) e ajudam a calibrar o reconhecimento.
+- **Energias pela cor**: o desenho é comparado em tons de cinza, e as energias básicas de uma mesma série têm o mesmo desenho (só muda o símbolo). Agora o banco guarda a cor de cada energia básica, e a cor da foto desempata Fogo × Água × Planta…
+
+## v1.13.0 — Promos MEP, energias e mais 650 cartas no reconhecimento (28/11/2026)
+
+- **653 cartas novas no banco de desenhos**: o TCGdex não tem imagem delas, então o escâner não as reconhecia. Agora as imagens vêm do pokemontcg.io e do Limitless. Entraram:
+  - as promos MEP (como o Mega Dragonite ex 091 e o Slowpoke 086);
+  - as energias básicas das coleções de energia SV e ME;
+  - as promos SVP, SWSH e SM;
+  - o Cofre Brilhante, a Galeria do Treinador, a Galeria Galar e as Lendas Brilhantes/Majestade dos Dragões.
+
+  No teste com as fotos do Mestre, o Dragonite e o Slowpoke passaram a ser marcados com certeza. Na página de energias, as cartas erradas (um Electrode e uma Melony no lugar de energias) sumiram.
+- **Cartas que faltam no catálogo em português**: das 112 promos MEP, o TCGdex só tem 80 em português. As outras agora aparecem na coleção com o nome em inglês e podem ser marcadas.
+- Gerador do banco (`ferramentas/gerar-assinaturas.js`):
+  - busca imagens de outras fontes para as cartas que o TCGdex não tem;
+  - ganhou `--so-faltando`, que só acrescenta o que falta no banco;
+  - tenta de novo quando a API falha, para nenhuma coleção sumir do banco.
+
+## v1.12.0 — Escâner: carta solta depois da página (28/11/2026)
+
+- **Carta solta depois de uma página**: chegando devagar da página do fichário para uma carta só, o escâner não percebia a troca. Ficava preso na página anterior, mostrando os 9 espaços dela, e nunca lia a carta nova. Agora ele compara a imagem parada com a da última leitura e, se a cena mudou, lê de novo do zero.
+- **Nome confirma o desenho**: com a foto inclinada ou com reflexo no bolso, o desenho às vezes põe a carta certa em 1º lugar, mas sem folga, e ela ficava em "?". Agora, se o nome lido na carta for o dessa 1ª carta (e não o de outra parecida), ela é marcada. O número pequeno o leitor quase nunca consegue ler na foto; o nome, sim. Exemplo: Milcery 043/094 de Fogo Fantasmagórico.
+- Carta "para confirmar" lida de novo não aparece mais como "Não reconheci".
+- **Página mais rápida**: na página, o leitor de texto só roda nas cartas em que o desenho chegou perto. Nas outras ele não ajudava e era o que deixava o "Lendo a carta 1 de 9…" demorado.
+
+## v1.11.1 — Imagens que voltam sozinhas (28/11/2026)
+
+- **Servidor de imagens fora do ar**: quando o servidor de imagens do TCGdex cai (a API continua no ar), as cartas aparecem como o verso azul com o nome e o número. Agora o site avisa que é o servidor, e as cartas continuam sendo marcadas normalmente.
+- **As imagens voltam sozinhas**: o site tenta de novo de tempos em tempos (e quando a internet ou a aba voltam). Quando o servidor responde, as imagens entram no lugar do verso sem recarregar a página, e aparece o aviso "as imagens das cartas voltaram".
+- Os avisos agora aparecem também por cima do escâner e das outras janelas, e usam a largura da tela em vez de ficarem espremidos.
 
 ## v1.11.0 — Cartas gêmeas e carta de perto (24/11/2026)
 

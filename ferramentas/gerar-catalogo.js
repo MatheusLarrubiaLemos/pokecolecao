@@ -35,18 +35,26 @@ const servidor = http.createServer((req, res) => {
   await pagina.waitForFunction(() => estado.infoSets.size > 0, null, { timeout: 120000 });
   const linhas = await pagina.evaluate(async () => {
     const sets = [...estado.infoSets.values()].filter((s) => !s.digital);
-    const out = [];
+    const out = [], falhas = [];
     let i = 0;
     await Promise.all(Array.from({ length: 8 }, async () => {
       while (i < sets.length) {
         const s = sets[i++];
-        const set = await carregarSet(s.id).catch(() => null);
-        for (const c of set?.cards ?? []) {
+        let set = null;
+        for (let tentativa = 0; tentativa < 4 && !set; tentativa++) { // a API falha às vezes: tenta de novo
+          set = await carregarSet(s.id).catch(() => null);
+          if (!set) await new Promise((ok) => setTimeout(ok, 1500));
+        }
+        if (!set) { falhas.push(s.id); continue; }
+        for (const c of set.cards ?? []) {
           const imagem = c.semImagem || !c.image ? '' : c.image.replace(`${ASSETS}/`, '');
           out.push([c.id, c.localId ?? '', (c.name ?? '').replace(/[\t\n]/g, ' '), imagem].join('\t'));
         }
       }
     }));
+    return { out, falhas };
+  }).then(({ out, falhas }) => {
+    if (falhas.length) throw new Error(`coleções que não vieram da API (rode de novo): ${falhas.join(', ')}`);
     return out;
   });
   linhas.sort();
