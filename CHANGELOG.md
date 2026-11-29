@@ -2,6 +2,15 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## v1.15.0 — Escâner muito mais rápido (29/11/2026)
+
+- **Catálogo próprio** (`dados/cartas.txt`): nome, número e imagem das 21 mil cartas físicas, dentro do site. Antes, para dar nome às cartas parecidas, o escâner baixava a coleção inteira de cada uma da API. Agora não pede nada à internet.
+- **Usa os outros núcleos do celular**: a comparação do desenho é dividida entre até 4 ajudantes trabalhando juntos. Se o navegador não deixar, roda do jeito de antes, com o mesmo resultado.
+- **Não procura a mesma carta duas vezes**: na página, o que a busca já reconheceu é aproveitado. A busca também começa pelo meio da foto e para assim que acha uma carta clara.
+- **Leitura do texto 4× mais rápida**: lê só o topo (nome) e o rodapé (número), não a carta inteira.
+- Nos testes (computador, sem cache): página 3×3 de ~7 s para ~1,6 s; página de longe de ~4,5 s para ~0,6 s; carta solta de ~0,4 s para ~0,1 s; leitura do texto de ~1,8 s para ~0,4 s. O acerto é o mesmo.
+- Gerador do catálogo: `node ferramentas/gerar-catalogo.js` (rode junto com o do banco de desenhos quando sair coleção nova).
+
 ## v1.14.1 — Escâner mais rápido e sem energia trocada (28/11/2026)
 
 - **Energia trocada**: com a foto desbotada, o desempate por cor podia tirar da disputa a energia certa (Metal, que é cinza) e marcar outra (Água ou Raios). Agora:

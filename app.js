@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSAO = '1.14.1'; // atualize também o CHANGELOG.md
+const VERSAO = '1.15.0'; // atualize também o CHANGELOG.md
 const API = 'https://api.tcgdex.net/v2';
 const ASSETS = 'https://assets.tcgdex.net';
 const CHAVE_COLECAO = 'pokecolecao:colecao';
@@ -1437,44 +1437,52 @@ function recortar(bitmap, [x, y, w, h], larguraAlvo, regiao = FOTO_INTEIRA) {
 
 async function lerCarta(worker, bitmap, regiao = FOTO_INTEIRA) {
   const ler = async (area, largura) => (await worker.recognize(recortar(bitmap, area, largura, regiao), {}, { text: true })).data.text;
+  // Só o topo (nome) e o rodapé (número). Ler a carta inteira levava 2/3 do tempo e não ajudava:
+  // o nome fica no topo, e o número, quando dá para ler, no rodapé.
   const textoTopo = await ler([0, 0, 1, 0.22], 1400);       // nome
-  const textoInteiro = await ler([0, 0, 1, 1], 1800);       // tudo
-  let numeros = lerNumero(textoInteiro);
-  if (!numeros.length) numeros = lerNumero(await ler([0, 0.8, 1, 0.2], 2000)); // rodapé ampliado
-  return { textoTopo, textoInteiro, numeros };
+  const textoInteiro = await ler([0, 0.8, 1, 0.2], 1500);   // rodapé: número impresso
+  return { textoTopo, textoInteiro, numeros: lerNumero(textoInteiro) };
 }
 
 // Página de fichário (3×3) numa foto: acha a carta do MEIO (varrendo o centro da foto em vários
 // tamanhos) e deduz as outras 8 pelo passo do bolso (~5,6% maior que a carta). A perspectiva é
 // corrigida depois, na busca fina de cada carta. Devolve as 9 regiões (frações da foto) ou null.
+// Cada região que já foi reconhecida aqui leva junto o resultado (`visto`, em pixels da foto), para não procurar de novo.
+const JANELA_FORTE = 12; // janela tão parecida com uma carta do banco que dá para parar de varrer a foto
 async function acharPagina3x3(bitmap, inicio = null) {
   const banco = await carregarAssinaturas();
   const escala = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height));
   const base = document.createElement('canvas');
   base.width = Math.round(bitmap.width * escala); base.height = Math.round(bitmap.height * escala);
   base.getContext('2d', { willReadFrequently: true }).drawImage(bitmap, 0, 0, base.width, base.height);
-  const W = base.width, H = base.height, n = banco.ids.length, [ax, ay, aw, ah] = AREA_ARTE;
+  const W = base.width, H = base.height, [ax, ay, aw, ah] = AREA_ARTE;
+  // resultado da busca (feita na imagem reduzida) com o retângulo em pixels da foto
+  const naFoto = (v) => {
+    const c = v.slice(), r = v.retangulo;
+    c.retangulo = { ...r, x: r.x / escala, y: r.y / escala, w: r.w / escala, h: r.h / escala };
+    c.distDe = v.distDe;
+    return c;
+  };
   const janelas = [];
-  for (const wf of inicio ? [] : [0.17, 0.2, 0.23, 0.26, 0.29, 0.32]) {
+  // varre do meio da foto para fora (é onde o Mestre põe a página) e para assim que acha uma carta clara
+  const passos = (t) => { const out = []; for (let f = 0.5; f >= 0.12 - 1e-9; f -= 0.03) { out.push(f * t); if (f < 0.5) out.push((1 - f) * t); } return out; };
+  const ys = passos(H), xs = passos(W);
+  varrer: for (const wf of inicio ? [] : [0.2, 0.26, 0.17, 0.23, 0.29, 0.32]) {
     const ch = wf * Math.min(W, H * 0.75) * 88 / 63, cw = ch * 63 / 88;
-    for (let cy = 0.12 * H; cy <= 0.88 * H; cy += 0.03 * H) for (let cx = 0.12 * W; cx <= 0.88 * W; cx += 0.03 * W) {
-      const x = cx - cw / 2, y = cy - ch / 2;
-      const h = assinaturaArte(base, x + ax * cw, y + ay * ch, aw * cw, ah * ch);
-      let menor = 99;
-      for (let i = 0; i < n; i++) {
-        if (bits(h[0] ^ banco.hashes[i * 4]) > 9) continue;
-        const d = distanciaArte(h, banco.hashes, i * 4);
-        if (d < menor) menor = d;
-      }
-      janelas.push({ d: menor, x, y, w: cw, h: ch });
+    const leva = [];
+    for (const cy of ys) for (const cx of xs) leva.push({ x: cx - cw / 2, y: cy - ch / 2, w: cw, h: ch });
+    const menores = await compararJanelas(base, leva.map((j) => [j.x + ax * cw, j.y + ay * ch, aw * cw, ah * ch]), banco, 9);
+    for (let i = 0; i < leva.length; i++) {
+      janelas.push({ d: menores[i], ...leva[i] });
+      if (menores[i] <= JANELA_FORTE) break varrer;
     }
-    await new Promise((ok) => setTimeout(ok, 0)); // deixa a tela respirar
   }
   janelas.sort((a, b) => a.d - b.d);
   let meio = inicio ? { d: 0, x: inicio.x * escala, y: inicio.y * escala, w: inicio.w * escala, h: inicio.h * escala } : null;
   for (const j of inicio ? [] : janelas.slice(0, 6)) {
     const v = await acharPorDesenho(base, j, { amplo: true });
-    if (v[0] && (!meio || v[0].dist < meio.d)) meio = { d: v[0].dist, ...v.retangulo };
+    if (v[0] && (!meio || v[0].dist < meio.d)) meio = { d: v[0].dist, ...v.retangulo, visto: naFoto(v) };
+    if (meio && meio.d <= DESENHO_CERTO - 6) break; // já achou uma carta com folga: não precisa das outras janelas
   }
   console.debug('[foto] carta achada na foto:', meio);
   if (!meio || meio.d > 20) return null; // só parte de uma carta reconhecida com folga
@@ -1488,7 +1496,7 @@ async function acharPagina3x3(bitmap, inicio = null) {
   const refinar = async (r) => {
     if (!cabe(r)) return null;
     const v = await acharPorDesenho(base, r, { amplo: true });
-    if (v[0] && v[0].dist <= 24) return v.retangulo;
+    if (v[0] && v[0].dist <= 24) return { ...v.retangulo, visto: naFoto(v) };
     return pareceCarta(r) ? r : null; // não reconheci, mas tem carta ali
   };
   const seguir = async (dl, dc) => {
@@ -1515,7 +1523,9 @@ async function acharPagina3x3(bitmap, inicio = null) {
     // posição: coluna da linha achada + deslocamento da linha (perspectiva); tamanho proporcional
     const r = { x: rc.x + (rl.x - meio.x), y: rl.y + (rc.y - meio.y), w: rc.w * rl.w / meio.w, h: rl.h * rc.h / meio.h };
     const x = Math.max(0, r.x / W), y = Math.max(0, r.y / H);
-    regioes.push({ x, y, w: Math.min(1 - x, r.w / W), h: Math.min(1 - y, r.h / H) });
+    // na linha e na coluna da carta achada, a região É o retângulo já reconhecido: leva o resultado junto
+    const visto = rl === meio ? rc.visto : rc === meio ? rl.visto : null;
+    regioes.push({ x, y, w: Math.min(1 - x, r.w / W), h: Math.min(1 - y, r.h / H), visto });
   }
   return regioes;
 }
@@ -1583,6 +1593,110 @@ function corIncompativel(foto, banco) {
 const bits = (v) => { v -= (v >>> 1) & 0x55555555; v = (v & 0x33333333) + ((v >>> 2) & 0x33333333); return (((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24; };
 const distanciaArte = (a, b, i = 0) => bits(a[0] ^ b[i]) + bits(a[1] ^ b[i + 1]) + bits(a[2] ^ b[i + 2]) + bits(a[3] ^ b[i + 3]);
 
+// Contagem de bits por tabela (16 bits de cada vez): é o laço mais quente do site
+const BITS16 = (() => { const t = new Uint8Array(65536); for (let i = 1; i < 65536; i++) t[i] = (i & 1) + t[i >> 1]; return t; })();
+
+// Menor distância entre a impressão h e o banco. Filtro rápido: só compara inteira quem tem a 1ª palavra
+// (32 bits mais estáveis) com no máximo `filtro` bits diferentes. Se `melhor` (Uint8Array, uma posição por
+// carta) vier, guarda nele a menor distância de cada carta.
+function maisParecida(h, banco, filtro, melhor = null) {
+  const { primeiro: p, hashes: b } = banco, n = p.length, h0 = h[0], h1 = h[1], h2 = h[2], h3 = h[3];
+  let menor = 99;
+  for (let i = 0; i < n; i++) {
+    let v = h0 ^ p[i];
+    const d0 = BITS16[v & 0xffff] + BITS16[v >>> 16];
+    if (d0 > filtro) continue;
+    const j = i * 4;
+    v = h1 ^ b[j + 1]; let d = d0 + BITS16[v & 0xffff] + BITS16[v >>> 16];
+    v = h2 ^ b[j + 2]; d += BITS16[v & 0xffff] + BITS16[v >>> 16];
+    v = h3 ^ b[j + 3]; d += BITS16[v & 0xffff] + BITS16[v >>> 16];
+    if (d < menor) menor = d;
+    if (melhor && d < melhor[i]) melhor[i] = d;
+  }
+  return menor;
+}
+
+// ---------- Ajudantes (Web Workers): comparam o desenho em paralelo, nos outros núcleos do celular ----------
+// Cada ajudante roda as MESMAS funções do site (assinaturaArte e maisParecida, copiadas pelo código-fonte),
+// com um OffscreenCanvas no lugar do canvas da página. Antes de usar, confere se a impressão sai igual;
+// sem suporte (ou diferente), tudo roda aqui mesmo, do jeito de sempre.
+const NUM_AJUDANTES = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+let ajudantesPromessa = null;
+function prepararAjudantes(banco) {
+  return ajudantesPromessa ??= (async () => {
+    if (NUM_AJUDANTES < 2 || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined' || !window.createImageBitmap) return null;
+    const codigo = `
+      const document = { createElement: () => new OffscreenCanvas(32, 32) };
+      const COS_DCT = new Float32Array([${Array.from(COS_DCT).join(',')}]);
+      const BITS16 = (() => { const t = new Uint8Array(65536); for (let i = 1; i < 65536; i++) t[i] = (i & 1) + t[i >> 1]; return t; })();
+      ${assinaturaArte.toString()}
+      ${maisParecida.toString()}
+      let banco = null;
+      onmessage = ({ data: m }) => {
+        if (m.banco) { banco = m.banco; return; }
+        const melhor = m.guardar ? new Uint8Array(banco.primeiro.length).fill(99) : null;
+        const menores = new Uint8Array(m.janelas.length / 4);
+        for (let i = 0; i < menores.length; i++) {
+          const j = i * 4;
+          menores[i] = maisParecida(assinaturaArte(m.imagem, m.janelas[j], m.janelas[j + 1], m.janelas[j + 2], m.janelas[j + 3]), banco, m.filtro, melhor);
+        }
+        m.imagem.close();
+        postMessage({ id: m.id, menores, melhor }, melhor ? [menores.buffer, melhor.buffer] : [menores.buffer]);
+      };`;
+    const url = URL.createObjectURL(new Blob([codigo], { type: 'text/javascript' }));
+    const dados = { primeiro: banco.primeiro, hashes: banco.hashes };
+    const ajudantes = Array.from({ length: NUM_AJUDANTES }, () => {
+      const w = new Worker(url);
+      const espera = new Map();
+      w.onmessage = ({ data }) => { espera.get(data.id)?.(data); espera.delete(data.id); };
+      w.onerror = () => { for (const ok of espera.values()) ok(null); espera.clear(); };
+      return { w, espera };
+    });
+    // confere se o ajudante calcula a impressão igualzinho à página (senão, não usa)
+    const teste = document.createElement('canvas'); teste.width = 64; teste.height = 64;
+    const ctx = teste.getContext('2d');
+    for (let i = 0; i < 64; i++) { ctx.fillStyle = `hsl(${i * 37 % 360},70%,${30 + i % 5 * 10}%)`; ctx.fillRect(i * 7 % 50, i * 13 % 50, 9 + i % 11, 7 + i % 13); }
+    const aqui = assinaturaArte(teste, 3, 5, 50, 40);
+    const conferido = await Promise.all(ajudantes.map(async (a) => {
+      a.w.postMessage({ banco: { primeiro: Uint32Array.of(aqui[0]), hashes: Uint32Array.from(aqui) } });
+      const r = await pedirAjudante(a, teste, [3, 5, 50, 40], 99, false);
+      a.w.postMessage({ banco: dados });
+      return r?.menores[0] === 0;
+    })).catch(() => [false]);
+    URL.revokeObjectURL(url);
+    if (!conferido.every(Boolean)) { ajudantes.forEach((a) => a.w.terminate()); console.debug('[foto] ajudantes desligados (impressão diferente)'); return null; }
+    return ajudantes;
+  })().catch((e) => { console.debug('[foto] sem ajudantes:', e); return null; });
+}
+let idPedido = 0;
+async function pedirAjudante(a, fonte, janelas, filtro, guardar) {
+  const imagem = await createImageBitmap(fonte);
+  const id = ++idPedido;
+  return new Promise((ok) => {
+    a.espera.set(id, ok);
+    a.w.postMessage({ id, imagem, janelas: Float64Array.from(janelas), filtro, guardar }, [imagem]);
+  });
+}
+// Menor distância de cada janela ([sx, sy, sw, sh] em pixels da fonte) para o banco. Se `melhor` vier,
+// guarda nele a menor distância de cada carta. Leva grande: dividida entre os ajudantes.
+async function compararJanelas(fonte, janelas, banco, filtro, melhor = null) {
+  const aqui = () => janelas.map(([sx, sy, sw, sh]) => maisParecida(assinaturaArte(fonte, sx, sy, sw, sh), banco, filtro, melhor));
+  const ajudantes = janelas.length >= 40 ? await prepararAjudantes(banco) : null;
+  if (!ajudantes) return aqui();
+  const porAjudante = Math.ceil(janelas.length / ajudantes.length);
+  const partes = await Promise.all(ajudantes.map((a, k) => {
+    const pedaco = janelas.slice(k * porAjudante, (k + 1) * porAjudante);
+    return pedaco.length ? pedirAjudante(a, fonte, pedaco.flat(), filtro, !!melhor) : { menores: [], melhor: null };
+  }));
+  if (partes.some((x) => !x)) return aqui(); // um ajudante falhou: faz aqui mesmo
+  const menores = [];
+  for (const parte of partes) {
+    menores.push(...parte.menores);
+    if (melhor && parte.melhor) for (let i = 0; i < melhor.length; i++) if (parte.melhor[i] < melhor[i]) melhor[i] = parte.melhor[i];
+  }
+  return menores;
+}
+
 // Verso da carta (o lado azul com a Poké Ball), em pé e de cabeça para baixo: entra no banco como "verso"
 // para os bolsos com a carta virada serem pulados, em vez de virarem um palpite errado.
 const VERSOS = ['4ebd7483898c36d387e385b519513313', '6e8d7483c18cb6d387d3b5d531513b13', '6e8d7583c18c36d387d3a5d531513313',
@@ -1617,7 +1731,7 @@ function carregarAssinaturas() {
 async function acharPorDesenho(fonteOriginal, carta, { amplo = false, procurarTamanho = false } = {}) {
   let fonte = fonteOriginal;
   const banco = await carregarAssinaturas();
-  const n = banco.ids.length, primeiro = banco.primeiro, hashes = banco.hashes;
+  const n = banco.ids.length;
   const melhor = new Uint8Array(n).fill(99); // menor distância de cada carta (vetor: um Map aqui deixava tudo lento)
   // usa sempre um retângulo no formato exato de carta (63×88), centralizado no espaço dado
   if (carta.w / carta.h > 63 / 88) { const w = carta.h * 63 / 88; carta = { ...carta, x: carta.x + (carta.w - w) / 2, w }; }
@@ -1638,25 +1752,23 @@ async function acharPorDesenho(fonteOriginal, carta, { amplo = false, procurarTa
   const W = fonte.width, H = fonte.height;
   const [ax, ay, aw, ah] = AREA_ARTE;
   let melhorAlinhamento = { d: 99 };
-  const testar = (dx, dy, e, p = 1) => {
-    const cw = carta.w * e * p, ch = carta.h * e;
-    const cx = carta.x + (carta.w - cw) / 2 + dx * carta.w, cy = carta.y + (carta.h - ch) / 2 + dy * carta.h;
-    const sx = cx + ax * cw, sy = cy + ay * ch, sw = aw * cw, sh = ah * ch;
-    if (sx < -2 || sy < -2 || sx + sw > W + 2 || sy + sh > H + 2) return 99;
-    const h = assinaturaArte(fonte, sx, sy, sw, sh);
-    const h0 = h[0];
-    let menor = 99;
-    for (let i = 0; i < n; i++) {
-      // filtro rápido: 32 bits mais estáveis (contagem de bits na mão: é o laço mais quente do site)
-      let v = h0 ^ primeiro[i];
-      v -= (v >>> 1) & 0x55555555; v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
-      if (((((v + (v >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24) > 11) continue;
-      const d = distanciaArte(h, hashes, i * 4);
-      if (d < menor) menor = d;
-      if (d < melhor[i]) melhor[i] = d;
+  // Testa uma leva de recortes de uma vez (divididos entre os ajudantes) e guarda a distância de cada um em t.d
+  const testar = async (lista) => {
+    const validos = [], janelas = [];
+    for (const t of lista) {
+      const cw = carta.w * t.e * t.p, ch = carta.h * t.e;
+      const cx = carta.x + (carta.w - cw) / 2 + t.dx * carta.w, cy = carta.y + (carta.h - ch) / 2 + t.dy * carta.h;
+      const sx = cx + ax * cw, sy = cy + ay * ch, sw = aw * cw, sh = ah * ch;
+      t.d = 99;
+      if (sx < -2 || sy < -2 || sx + sw > W + 2 || sy + sh > H + 2) continue;
+      t.ret = { x: cx, y: cy, w: cw, h: ch };
+      validos.push(t); janelas.push([sx, sy, sw, sh]);
     }
-    if (menor < melhorAlinhamento.d) melhorAlinhamento = { d: menor, x: cx, y: cy, w: cw, h: ch };
-    return menor;
+    const menores = await compararJanelas(fonte, janelas, banco, 11, melhor); // filtro rápido: 1ª palavra com até 11 bits diferentes
+    validos.forEach((t, i) => {
+      t.d = menores[i];
+      if (t.d < melhorAlinhamento.d) melhorAlinhamento = { d: t.d, ...t.ret };
+    });
   };
   // busca grossa
   const desl = procurarTamanho ? [-0.3, -0.24, -0.18, -0.12, -0.06, 0, 0.06, 0.12, 0.18, 0.24, 0.3]
@@ -1665,15 +1777,18 @@ async function acharPorDesenho(fonteOriginal, carta, { amplo = false, procurarTa
   amplo ||= procurarTamanho;
   const tentativas = [];
   const proporcoes = amplo ? [1, 1.12] : [1]; // foto inclinada "achata" a altura: carta parece mais larga
-  for (const p of proporcoes) for (const e of escalas) for (const dy of desl) for (const dx of desl) tentativas.push({ dx, dy, e, p, d: testar(dx, dy, e, p) });
+  for (const p of proporcoes) for (const e of escalas) for (const dy of desl) for (const dx of desl) tentativas.push({ dx, dy, e, p });
+  await testar(tentativas);
   // busca fina em volta dos 6 melhores recortes
   if (amplo) {
     tentativas.sort((a, b) => a.d - b.d);
+    const finas = [];
     for (const t of tentativas.slice(0, 6)) {
       for (const de of [-0.04, 0, 0.04]) for (const fy of [-0.03, -0.015, 0, 0.015, 0.03]) for (const fx of [-0.03, -0.015, 0, 0.015, 0.03]) {
-        if (fx || fy || de) testar(t.dx + fx, t.dy + fy, t.e + de, t.p);
+        if (fx || fy || de) finas.push({ dx: t.dx + fx, dy: t.dy + fy, e: t.e + de, p: t.p });
       }
     }
+    await testar(finas);
   }
   const achadas = [];
   for (let i = 0; i < n; i++) if (melhor[i] < 46) achadas.push(i);
@@ -1750,11 +1865,13 @@ async function identificar(fonte, carta, { lerTexto = null, procurarTamanho = fa
   const grupoCerto = !!visto[0] && visto[0].dist <= DESENHO_CERTO && (outra?.dist ?? 99) - visto[0].dist >= DESENHO_FOLGA;
   const extra = { ...(gemeas.length > 1 ? { gemeas, grupoCerto } : {}), ...(visto.energia ? { energia: true } : {}) };
   const porId = new Map();
-  // nome/número/imagem só das 4 primeiras (cada coleção nova é um pedido à internet)
-  for (const v of visto.filter((x) => x.dist <= DESENHO_MAX && x.id !== 'verso').slice(0, 4)) {
-    const c = await cartaPorId(v.id);
+  // nome/número/imagem só das 4 primeiras, todas juntas (vêm do catálogo próprio; sem ele, da internet)
+  const parecidas = visto.filter((x) => x.dist <= DESENHO_MAX && x.id !== 'verso').slice(0, 4);
+  const cartas = await Promise.all(parecidas.map((v) => cartaPorId(v.id)));
+  parecidas.forEach((v, i) => {
+    const c = cartas[i];
     if (c) porId.set(v.id, { carta: c, set: estado.infoSets.get(setDaCarta(v.id)), nome: 0, bateNumero: false, bateTotal: false, dist: v.dist, nota: 0.7 * (40 - v.dist) / 40 });
-  }
+  });
   const ordenar = () => [...porId.values()].sort((a, b) => b.nota - a.nota || (a.dist ?? 99) - (b.dist ?? 99));
   const certoPeloDesenho = grupoCerto && gemeas.length === 1 && porId.has(visto[0].id);
   if (certoPeloDesenho && !(conferir && lerTexto)) return { ...base, certeza: true, notas: ordenar() };
@@ -1800,9 +1917,32 @@ async function identificar(fonte, carta, { lerTexto = null, procurarTamanho = fa
   return { ...base, ...extra, certeza, notas: notas.slice(0, 6) };
 }
 
-// Carta (nome, número, imagem) a partir do id, pelo catálogo
+// Catálogo próprio (dados/cartas.txt: id, número, nome e imagem de todas as cartas físicas, em português).
+// O reconhecimento dá nome às cartas por ele, sem baixar coleção nenhuma da API (cada coleção era um pedido
+// à internet, e era o que mais demorava).
+let catalogoLocalPromessa = null;
+function carregarCatalogoLocal() {
+  return catalogoLocalPromessa ??= fetch(`dados/cartas.txt?v=${VERSAO}`).then((r) => {
+    if (!r.ok) throw new Error('catálogo próprio indisponível');
+    return r.text();
+  }).then((t) => {
+    const mapa = new Map();
+    for (const l of t.split('\n')) {
+      if (!l) continue;
+      const [id, localId, name, imagem] = l.split('\t');
+      mapa.set(id, imagem ? { id, localId, name, image: `${ASSETS}/${imagem}` } : { id, localId, name });
+    }
+    return mapa;
+  }).catch((e) => { catalogoLocalPromessa = null; throw e; });
+}
+
+// Carta (nome, número, imagem) a partir do id: catálogo próprio; se não tiver, pela API
 async function cartaPorId(id) {
   if (cartasConhecidas.has(id)) return cartasConhecidas.get(id);
+  if (estado.config.idioma === 'pt') {
+    const local = (await carregarCatalogoLocal().catch(() => null))?.get(id);
+    if (local) { cartasConhecidas.set(id, local); return local; }
+  }
   const set = await carregarSet(setDaCarta(id)).catch(() => null);
   const c = set?.cards?.find((x) => x.id === id);
   if (c) cartasConhecidas.set(id, c);
@@ -1994,7 +2134,9 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
     const reg = regioes[i];
     const carta = { x: reg.x * fonte.width, y: reg.y * fonte.height, w: reg.w * fonte.width, h: reg.h * fonte.height };
     if (variacao(amostra(fonte, carta)) < 12) continue; // bolso vazio
-    let res = await identificar(fonte, carta);
+    // aproveita o que a busca da página já viu; se não deu certeza, procura de novo na foto cheia
+    let res = reg.visto ? await identificar(fonte, carta, { visto: desempatarPelaCor(fonte, reg.visto, await carregarAssinaturas()) }) : null;
+    if (!res || (!res.certeza && !res.grupoCerto && !res.verso)) res = await identificar(fonte, carta);
     if (res.verso) { versos.push(reg); continue; } // carta virada: pula
     // gêmeas: primeiro tenta pelas outras cartas; desenho longe demais ou carta pequena na imagem (página
     // inteira): o OCR não lê nada e só atrasaria
@@ -2066,7 +2208,8 @@ async function abrirEscaner() {
   limparGuia();
   requestAnimationFrame(posicionarGuia);
   if (!estado.series.length) { statusEscaner('Espere o catálogo de coleções carregar, Mestre.'); return; }
-  carregarAssinaturas().catch(() => {}); // já vai baixando o banco de desenhos
+  carregarAssinaturas().then(prepararAjudantes).catch(() => {}); // já vai baixando o banco de desenhos e acorda os ajudantes
+  carregarCatalogoLocal().catch(() => {}); // e o catálogo próprio (nomes e números)
   if (!navigator.mediaDevices?.getUserMedia) { statusEscaner('Este navegador não deixa usar a câmera aqui. Use 🖼 Galeria para mandar fotos.'); return; }
   statusEscaner('Abrindo a câmera…');
   try {
