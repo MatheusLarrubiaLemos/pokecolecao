@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSAO = '1.15.1'; // atualize também o CHANGELOG.md
+const VERSAO = '1.16.0'; // atualize também o CHANGELOG.md
 const API = 'https://api.tcgdex.net/v2';
 const ASSETS = 'https://assets.tcgdex.net';
 const CHAVE_COLECAO = 'pokecolecao:colecao';
@@ -1485,6 +1485,8 @@ async function acharPagina3x3(bitmap, inicio = null) {
     if (meio && meio.d <= DESENHO_CERTO - 6) break; // já achou uma carta com folga: não precisa das outras janelas
   }
   console.debug('[foto] carta achada na foto:', meio);
+  // a melhor janela achada (em pixels da foto): se não for página, pode ser uma carta solta pequena (de longe)
+  acharPagina3x3.melhor = meio && !inicio ? { d: meio.d, x: meio.x / escala, y: meio.y / escala, w: meio.w / escala, h: meio.h / escala, visto: meio.visto } : null;
   if (!meio || meio.d > 20) return null; // só parte de uma carta reconhecida com folga
   // Descobre o tamanho da grade andando a partir da carta achada (até 2 bolsos em cada direção).
   // Cada vizinho achado corrige o passo e o tamanho do próximo (a perspectiva muda os dois).
@@ -1537,10 +1539,24 @@ async function acharPagina3x3(bitmap, inicio = null) {
 const AREA_ARTE = [0.09, 0.105, 0.82, 0.39]; // janela do desenho, em frações da carta (x, y, largura, altura)
 const COS_DCT = (() => { const t = new Float32Array(8 * 32); for (let k = 0; k < 8; k++) for (let n = 0; n < 32; n++) t[k * 32 + n] = Math.cos(Math.PI * (n + 0.5) * k / 32); return t; })();
 
+// Canvas pequeno reaproveitado (um por função, para não criar um a cada quadro). O celular pode "perder" o
+// desenho de um canvas (pouca memória, aba em segundo plano enquanto o Mestre manda um print): aí ele passa a
+// devolver tudo preto e o escâner ficava cego até recarregar a página. Confere a cada uso e cria outro.
+function canvasReusado(dono, w, h) {
+  if (!dono.ctx || dono.ctx.isContextLost?.()) {
+    const cv = document.createElement('canvas');
+    dono.ctx = cv.getContext('2d', { willReadFrequently: true });
+  }
+  const cv = dono.ctx.canvas;
+  if (cv.width !== w) cv.width = w;
+  if (cv.height !== h) cv.height = h;
+  return dono.ctx;
+}
+function esquecerCanvas() { for (const f of [assinaturaArte, corDaArte, amostra, nitidez]) f.ctx = null; }
+
 // fonte: imagem/canvas; [sx, sy, sw, sh]: retângulo da arte em pixels da fonte. Devolve 4 números de 32 bits (pHash + dHash).
 function assinaturaArte(fonte, sx, sy, sw, sh) {
-  const cv = assinaturaArte.cv ??= Object.assign(document.createElement('canvas'), { width: 32, height: 32 });
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const ctx = canvasReusado(assinaturaArte, 32, 32);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(fonte, sx, sy, sw, sh, 0, 0, 32, 32);
   const d = ctx.getImageData(0, 0, 32, 32).data;
@@ -1563,8 +1579,7 @@ function assinaturaArte(fonte, sx, sy, sw, sh) {
 // Cor média da janela da arte, em hex RGB. O desenho é comparado em cinza, e as energias de uma série têm
 // o mesmo desenho (só muda o símbolo): a cor desempata Fogo × Água × Planta… (o banco guarda a das energias)
 function corDaArte(fonte, sx, sy, sw, sh) {
-  const cv = corDaArte.cv ??= Object.assign(document.createElement('canvas'), { width: 16, height: 16 });
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const ctx = canvasReusado(corDaArte, 16, 16);
   ctx.clearRect(0, 0, 16, 16);
   ctx.drawImage(fonte, sx, sy, sw, sh, 0, 0, 16, 16);
   const d = ctx.getImageData(0, 0, 16, 16).data;
@@ -1617,79 +1632,69 @@ function maisParecida(h, banco, filtro, melhor = null) {
 }
 
 // ---------- Ajudantes (Web Workers): comparam o desenho em paralelo, nos outros núcleos do celular ----------
-// Cada ajudante roda as MESMAS funções do site (assinaturaArte e maisParecida, copiadas pelo código-fonte),
-// com um OffscreenCanvas no lugar do canvas da página. Antes de usar, confere se a impressão sai igual;
-// sem suporte (ou diferente), tudo roda aqui mesmo, do jeito de sempre.
-// no máximo 3: sobra núcleo para a câmera e a tela (com 4, o celular ficava sem fôlego)
+// A impressão de cada recorte é calculada aqui (rápido); os ajudantes só recebem as impressões (16 bytes cada)
+// e varrem o banco, que é a parte pesada. Nada de imagem indo para os ajudantes: copiar a foto para cada um a
+// cada leitura enchia a memória do celular. A varredura (maisParecida) é só conta com números inteiros: o
+// resultado é igual ao daqui. Sem ajudantes (navegador não deixa, ou um não respondeu), roda tudo aqui.
+// No máximo 3: sobra núcleo para a câmera e a tela.
 const NUM_AJUDANTES = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
 let ajudantesPromessa = null;
 function prepararAjudantes(banco) {
   return ajudantesPromessa ??= (async () => {
-    if (NUM_AJUDANTES < 2 || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined' || !window.createImageBitmap) return null;
+    if (NUM_AJUDANTES < 2 || typeof Worker === 'undefined') return null;
     const codigo = `
-      const document = { createElement: () => new OffscreenCanvas(32, 32) };
-      const COS_DCT = new Float32Array([${Array.from(COS_DCT).join(',')}]);
       const BITS16 = (() => { const t = new Uint8Array(65536); for (let i = 1; i < 65536; i++) t[i] = (i & 1) + t[i >> 1]; return t; })();
-      ${assinaturaArte.toString()}
       ${maisParecida.toString()}
       let banco = null;
       onmessage = ({ data: m }) => {
         if (m.banco) { banco = m.banco; return; }
         const melhor = m.guardar ? new Uint8Array(banco.primeiro.length).fill(99) : null;
-        const menores = new Uint8Array(m.janelas.length / 4);
-        for (let i = 0; i < menores.length; i++) {
-          const j = i * 4;
-          menores[i] = maisParecida(assinaturaArte(m.imagem, m.janelas[j], m.janelas[j + 1], m.janelas[j + 2], m.janelas[j + 3]), banco, m.filtro, melhor);
-        }
-        m.imagem.close();
+        const k = m.impressoes.length / 4, menores = new Uint8Array(k);
+        for (let i = 0; i < k; i++) menores[i] = maisParecida(m.impressoes.subarray(i * 4, i * 4 + 4), banco, m.filtro, melhor);
         postMessage({ id: m.id, menores, melhor }, melhor ? [menores.buffer, melhor.buffer] : [menores.buffer]);
       };`;
     const url = URL.createObjectURL(new Blob([codigo], { type: 'text/javascript' }));
-    const dados = { primeiro: banco.primeiro, hashes: banco.hashes };
-    const ajudantes = Array.from({ length: NUM_AJUDANTES }, () => {
-      const w = new Worker(url);
-      const espera = new Map();
-      w.onmessage = ({ data }) => { espera.get(data.id)?.(data); espera.delete(data.id); };
-      w.onerror = () => { for (const ok of espera.values()) ok(null); espera.clear(); };
-      return { w, espera };
-    });
-    // confere se o ajudante calcula a impressão igualzinho à página (senão, não usa)
-    const teste = document.createElement('canvas'); teste.width = 64; teste.height = 64;
-    const ctx = teste.getContext('2d');
-    for (let i = 0; i < 64; i++) { ctx.fillStyle = `hsl(${i * 37 % 360},70%,${30 + i % 5 * 10}%)`; ctx.fillRect(i * 7 % 50, i * 13 % 50, 9 + i % 11, 7 + i % 13); }
-    const aqui = assinaturaArte(teste, 3, 5, 50, 40);
-    const conferido = await Promise.all(ajudantes.map(async (a) => {
-      a.w.postMessage({ banco: { primeiro: Uint32Array.of(aqui[0]), hashes: Uint32Array.from(aqui) } });
-      const r = await pedirAjudante(a, teste, [3, 5, 50, 40], 99, false);
-      a.w.postMessage({ banco: dados });
-      return r?.menores[0] === 0;
-    })).catch(() => [false]);
-    URL.revokeObjectURL(url);
-    if (!conferido.every(Boolean)) { ajudantes.forEach((a) => a.w.terminate()); console.debug('[foto] ajudantes desligados (impressão diferente)'); return null; }
-    return ajudantes;
+    try {
+      return Array.from({ length: NUM_AJUDANTES }, () => {
+        const w = new Worker(url);
+        const espera = new Map();
+        w.onmessage = ({ data }) => { espera.get(data.id)?.(data); espera.delete(data.id); };
+        w.onerror = () => { for (const ok of espera.values()) ok(null); espera.clear(); };
+        w.postMessage({ banco: { primeiro: banco.primeiro, hashes: banco.hashes } });
+        return { w, espera };
+      });
+    } finally { URL.revokeObjectURL(url); }
   })().catch((e) => { console.debug('[foto] sem ajudantes:', e); return null; });
 }
 let idPedido = 0;
-async function pedirAjudante(a, fonte, janelas, filtro, guardar) {
-  const imagem = await createImageBitmap(fonte);
+// Manda as impressões para um ajudante; se ele não responder em 5 s (travou, o celular matou), desiste (null)
+function pedirAjudante(a, impressoes, filtro, guardar) {
   const id = ++idPedido;
   return new Promise((ok) => {
-    a.espera.set(id, ok);
-    a.w.postMessage({ id, imagem, janelas: Float64Array.from(janelas), filtro, guardar }, [imagem]);
+    const desiste = setTimeout(() => { a.espera.delete(id); ok(null); }, 5000);
+    a.espera.set(id, (r) => { clearTimeout(desiste); ok(r); });
+    a.w.postMessage({ id, impressoes, filtro, guardar }, [impressoes.buffer]);
   });
 }
 // Menor distância de cada janela ([sx, sy, sw, sh] em pixels da fonte) para o banco. Se `melhor` vier,
-// guarda nele a menor distância de cada carta. Leva grande: dividida entre os ajudantes.
+// guarda nele a menor distância de cada carta. Leva grande: a varredura é dividida entre os ajudantes.
 async function compararJanelas(fonte, janelas, banco, filtro, melhor = null) {
-  const aqui = () => janelas.map(([sx, sy, sw, sh]) => maisParecida(assinaturaArte(fonte, sx, sy, sw, sh), banco, filtro, melhor));
-  const ajudantes = janelas.length >= 40 ? await prepararAjudantes(banco) : null;
+  const impressoes = new Uint32Array(janelas.length * 4);
+  // em fatias, deixando a tela respirar entre elas (num celular lento, tudo de uma vez travava a tela ~0,5 s)
+  for (let i = 0; i < janelas.length; i++) {
+    const [sx, sy, sw, sh] = janelas[i];
+    impressoes.set(assinaturaArte(fonte, sx, sy, sw, sh), i * 4);
+    if (i % 150 === 149) await new Promise((ok) => setTimeout(ok, 0));
+  }
+  const aqui = () => Array.from({ length: janelas.length }, (_, i) => maisParecida(impressoes.subarray(i * 4, i * 4 + 4), banco, filtro, melhor));
+  const ajudantes = janelas.length >= 40 && escaner.ajudantesOk !== false ? await prepararAjudantes(banco) : null;
   if (!ajudantes) return aqui();
   const porAjudante = Math.ceil(janelas.length / ajudantes.length);
   const partes = await Promise.all(ajudantes.map((a, k) => {
-    const pedaco = janelas.slice(k * porAjudante, (k + 1) * porAjudante);
-    return pedaco.length ? pedirAjudante(a, fonte, pedaco.flat(), filtro, !!melhor) : { menores: [], melhor: null };
+    const pedaco = impressoes.slice(k * porAjudante * 4, (k + 1) * porAjudante * 4);
+    return pedaco.length ? pedirAjudante(a, pedaco, filtro, !!melhor) : { menores: [], melhor: null };
   }));
-  if (partes.some((x) => !x)) return aqui(); // um ajudante falhou: faz aqui mesmo
+  if (partes.some((x) => !x)) { escaner.ajudantesOk = false; return aqui(); } // um falhou: daqui em diante, tudo aqui
   const menores = [];
   for (const parte of partes) {
     menores.push(...parte.menores);
@@ -2107,29 +2112,53 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
   // de perto, a carta que enche a imagem conta como UMA: não procura página dentro dela
   const regioes = unicaBoa && sozinha ? null
     : (unicaBoa ? await acharPagina3x3(fonte, r) : null) ?? await acharPagina3x3(fonte);
-  // uma carta solta: gêmeas pelas cartas da coleção; se ainda ficar dúvida, lê o número para desempatar
+  // Onde ler o texto de uma carta solta: no retângulo dela (com folga), se o desenho achou onde ela está.
+  // Ler o topo da IMAGEM perdia o nome sempre que a carta não enchia a câmera.
+  const regiaoTexto = (q, confiavel = false) => {
+    if (!q || (!confiavel && q.d > 22)) return FOTO_INTEIRA; // retângulo duvidoso (sai torto): lê a imagem toda
+    const m = 0.08, x = Math.max(0, q.x - q.w * m), y = Math.max(0, q.y - q.h * m);
+    return { x: x / fonte.width, y: y / fonte.height, w: Math.min(fonte.width - x, q.w * (1 + 2 * m)) / fonte.width, h: Math.min(fonte.height - y, q.h * (1 + 2 * m)) / fonte.height };
+  };
+  // uma carta solta: gêmeas pelas cartas da coleção; se ainda ficar dúvida, lê o nome/número para desempatar
   // lerTexto: false quando a imagem é uma página (o OCR da imagem inteira não acharia uma carta só)
-  const cartaSolta = async ({ lerTexto = true } = {}) => {
-    let res = escolherGemea(unica, pontosDasColecoes());
+  // alvo/base: a carta (retângulo e o que o desenho viu nele); por padrão, a maior carta que cabe na imagem
+  // exigente: carta achada numa varredura de centenas de pedaços da imagem — sempre aparece uma "parecida por
+  // acaso"; só vale com o desenho bem perto ou com o nome lido batendo (nunca marcar carta inventada)
+  const cartaSolta = async ({ lerTexto = true, alvo = grande, base = unica, procurarTamanho = true, exigente = false } = {}) => {
+    let res = escolherGemea(base, pontosDasColecoes());
+    const v = base.visto, rq = base.retangulo ?? v.retangulo;
+    const regiao = () => regiaoTexto(exigente ? { ...alvo, d: 0 } : rq, exigente);
+    const outra = v.find((x) => x.id !== 'verso' && !(base.gemeas ?? [v[0]?.id]).includes(x.id));
     // certeza apertada (desenho não tão perto, ou pouca folga): confere pelo nome antes de marcar
-    const v = unica.visto, outra = v.find((x) => x.id !== 'verso' && !(unica.gemeas ?? [v[0]?.id]).includes(x.id));
-    const apertada = res.certeza && !unica.gemeas && v[0] && (v[0].dist >= 19 || (outra?.dist ?? 99) - v[0].dist < 8);
+    const apertada = res.certeza && !base.gemeas && v[0] && (v[0].dist >= 19 || (outra?.dist ?? 99) - v[0].dist < 8);
     if (apertada && lerTexto) {
       aoAvisar('🔎 Conferindo o nome da carta…');
-      res = await identificar(fonte, grande, { procurarTamanho: true, visto: v, lerTexto: () => ocr(FOTO_INTEIRA), conferir: true });
+      res = await identificar(fonte, alvo, { procurarTamanho, visto: v, lerTexto: () => ocr(regiao()), conferir: true });
     } else if (!res.certeza && res.notas.length && lerTexto) {
-      aoAvisar('🔎 Lendo o número da carta…');
-      const lida = await identificar(fonte, grande, { procurarTamanho: true, visto: unica.visto, lerTexto: () => ocr(FOTO_INTEIRA) });
+      aoAvisar('🔎 Lendo o nome da carta…');
+      const lida = await identificar(fonte, alvo, { procurarTamanho, visto: v, lerTexto: () => ocr(regiao()) });
       res = lida.certeza ? lida : escolherGemea(lida, pontosDasColecoes());
     }
-    const ok = res.notas.length && (res.certeza || palpiteBom(res));
+    const forte = (n) => !!n && ((n.dist ?? 99) <= 15 || (n.nome ?? 0) >= 0.7);
+    const ok = res.notas.length && (res.certeza || palpiteBom(res)) && (!exigente || forte(res.notas[0]));
     const viSemReconhecer = !ok && res.notas.length > 0;
-    return Object.assign(ok ? [{ ...registrarResultado(res), regiao: r && r.d < 99 ? fracao(r) : null }] : [], {
+    return Object.assign(ok ? [{ ...registrarResultado(res), regiao: rq && rq.d < 99 ? fracao(rq) : null }] : [], {
       versos: [], semReconhecer: viSemReconhecer ? 1 : 0,
-      naoReconhecidas: viSemReconhecer ? [{ regiao: fracao(grande), notas: res.notas }] : [], // vão para 📋 revisar
+      naoReconhecidas: viSemReconhecer ? [{ regiao: fracao(rq && rq.d < 99 ? rq : alvo), notas: res.notas }] : [], // vão para 📋 revisar
     });
   };
-  if (!regioes) return cartaSolta();
+  // Carta solta pequena na imagem (de longe, ou na mão no meio da sala): a maior carta que cabe na imagem não
+  // bate, mas a varredura da página achou uma janela parecida com uma carta. Lê essa janela como carta solta.
+  const cartaPequena = async (opcoes) => {
+    const m = acharPagina3x3.melhor;
+    if (unicaBoa || !m || m.d > 26 || m.h > 0.62 * fonte.height) return null;
+    const alvo = { x: m.x, y: m.y, w: m.w, h: m.h };
+    const base = await identificar(fonte, alvo, { visto: m.visto ? desempatarPelaCor(fonte, m.visto, await carregarAssinaturas()) : null });
+    if (!base.notas.length || base.verso) return null;
+    const lida = await cartaSolta({ ...opcoes, alvo, base, procurarTamanho: false, exigente: true });
+    return lida.length ? lida : null;
+  };
+  if (!regioes) return (await cartaPequena()) ?? cartaSolta();
   const lidas = [], versos = [];
   for (let i = 0; i < regioes.length; i++) {
     aoAvisar(regioes.length > 1 ? `🔎 Lendo a carta ${i + 1} de ${regioes.length}…` : '🔎 Lendo a carta…');
@@ -2191,7 +2220,16 @@ function resumoResultados(resultados, semReconhecer = resultados.semReconhecer ?
 // Um botão só: a câmera fica aberta e o Mestre aponta para uma carta ou para uma página do fichário.
 // Quando a imagem fica parada, lê tudo o que aparece. Também dá para mandar fotos da galeria.
 const escaner = { stream: null, ativo: false, ocupado: false, anterior: null, lido: null, paradaDesde: 0, esperarTroca: false, liberarEm: 0, lidas: 0, audio: null, resultados: [] };
-const NITIDEZ_MINIMA = 30; // abaixo disso a imagem está tremida ou desfocada (nítida dá ~100; borrada leve ~42)
+// 4:3 é o formato inteiro do sensor (o quadrado de antes recortava e parecia zoom)
+const PEDIDO_CAMERA = { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 }, aspectRatio: { ideal: 4 / 3 } }, audio: false };
+// Portões antes de ler um quadro. O reconhecimento pelo desenho aguenta imagem um pouco tremida e borrada,
+// então os portões só seguram um pouco (para pegar o melhor quadro) e depois deixam passar: com a carta na
+// mão a imagem nunca fica parada de verdade, e de perto a câmera do celular desfoca — antes o escâner
+// esperava para sempre ("Segure parado" / "Segure firme para focar") e não lia nada.
+const NITIDEZ_MINIMA = 18;       // abaixo disso, borrada (nítida dá ~100; borrada leve ~42; de perto, ~20–30)
+const PARADA_MS = 350;           // imagem parada por este tempo: lê
+const ESPERA_TREMIDA_MS = 1500;  // mão tremendo de leve por mais que isso: lê assim mesmo
+const ESPERA_FOCO_MS = 900;      // desfocada por mais que isso: lê assim mesmo
 const TEXTO_ESPERANDO = 'Uma carta: no espaço do meio ou de perto, enchendo o guia. Página do fichário: nos 9 espaços. Segure parado 👆';
 
 function statusEscaner(texto) { $('#escStatus').textContent = texto; }
@@ -2216,9 +2254,7 @@ async function abrirEscaner() {
   statusEscaner('Abrindo a câmera…');
   try {
     // 4:3 é o formato inteiro do sensor (o quadrado de antes recortava e parecia zoom)
-    escaner.stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 }, aspectRatio: { ideal: 4 / 3 } }, audio: false,
-    });
+    escaner.stream = await navigator.mediaDevices.getUserMedia(PEDIDO_CAMERA);
   } catch {
     statusEscaner('Não consegui abrir a câmera. Permita o acesso nas configurações do navegador — ou use 🖼 Galeria para mandar fotos.');
     return;
@@ -2299,8 +2335,7 @@ function pintarGuia(resultados, versos = [], { somar = false } = {}) {
 
 // Miniatura cinza 24×34 de um pedaço da imagem: serve para ver se está parada e se tem algo ali
 function amostra(fonte, a) {
-  const cv = amostra.cv ??= Object.assign(document.createElement('canvas'), { width: 24, height: 34 });
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const ctx = canvasReusado(amostra, 24, 34);
   ctx.drawImage(fonte, a.x, a.y, a.w, a.h, 0, 0, 24, 34);
   const d = ctx.getImageData(0, 0, 24, 34).data;
   const g = new Float32Array(24 * 34);
@@ -2311,9 +2346,7 @@ const diferenca = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s +=
 // Nitidez: diferença de cada pixel para os vizinhos (imagem tremida/desfocada dá número baixo)
 function nitidez(fonte, a = { x: 0, y: 0, w: fonte.width, h: fonte.height }) {
   const L = 200, A = Math.max(1, Math.round(L * a.h / a.w));
-  const cv = nitidez.cv ??= document.createElement('canvas');
-  cv.width = L; cv.height = A;
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const ctx = canvasReusado(nitidez, L, A);
   ctx.drawImage(fonte, a.x, a.y, a.w, a.h, 0, 0, L, A);
   const d = ctx.getImageData(0, 0, L, A).data;
   const g = (x, y) => { const i = (y * L + x) * 4; return d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; };
@@ -2325,43 +2358,100 @@ function nitidez(fonte, a = { x: 0, y: 0, w: fonte.width, h: fonte.height }) {
 }
 function variacao(g) { let m = 0; for (const v of g) m += v; m /= g.length; let s = 0; for (const v of g) s += (v - m) ** 2; return Math.sqrt(s / g.length); }
 
-// Diferença (0 a 255, média por ponto da miniatura) entre a imagem parada agora e a da última leitura
-// a partir da qual é outra cena: outra carta ou outra página. Mão tremendo na mesma cena fica bem abaixo.
-const MUDOU_CENA = 14;
+// Diferença (0 a 255, média por ponto da miniatura, sem o brilho geral) entre a imagem agora e a da última
+// leitura a partir da qual é outra cena (outra carta ou outra página): com a imagem parada e com a carta na mão.
+// Calibrado com as fotos do Mestre: a mesma carta tremendo (até 5% e brilho ±20%) muda até ~23 em 95% das
+// vezes; outra carta muda de ~29 para cima.
+const MUDOU_CENA = 16, MUDOU_CENA_MEXENDO = 26;
 function novaCena() { escaner.esperarTroca = false; escaner.tentativas = 0; escaner.lido = null; limparGuia(); }
+
+// Diferença entre duas miniaturas sem contar o brilho geral: a câmera ajusta a exposição sozinha (ainda mais
+// com flash e plástico brilhante), e isso não é a carta mexendo
+function diferencaForma(a, b) {
+  let ma = 0, mb = 0;
+  for (let i = 0; i < a.length; i++) { ma += a[i]; mb += b[i]; }
+  ma /= a.length; mb /= b.length;
+  let s = 0;
+  for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - ma - (b[i] - mb));
+  return s / a.length;
+}
+const media = (g) => { let m = 0; for (const v of g) m += v; return m / g.length; };
+
+// Reabre só a câmera (o painel de cartas lidas continua): quando a imagem para de chegar
+async function reabrirCamera() {
+  escaner.stream?.getTracks().forEach((t) => t.stop());
+  try {
+    escaner.stream = await navigator.mediaDevices.getUserMedia(PEDIDO_CAMERA);
+    const video = $('#escVideo');
+    video.srcObject = escaner.stream;
+    await video.play().catch(() => {});
+    if (escaner.ajustes && Object.keys(escaner.ajustes).length) await escaner.stream.getVideoTracks()[0]?.applyConstraints({ advanced: [escaner.ajustes] }).catch(() => {});
+    escaner.luz = false;
+    $('#escLuz').classList.remove('ligada');
+  } catch (e) { console.error(e); statusEscaner('A câmera parou. Feche o escâner e abra de novo.'); }
+}
 
 async function lacoEscaner() {
   const video = $('#escVideo');
+  let pretos = 0;
   while (escaner.ativo) {
-    await new Promise((ok) => setTimeout(ok, 200));
+    await new Promise((ok) => setTimeout(ok, 150));
+    escaner.tique = Date.now(); // o 🔄 vê por aqui se o laço está vivo
     if (!escaner.ativo || escaner.ocupado || !video.videoWidth) continue;
-    const area = areaVisivel(video);
-    const atual = amostra(video, area);
-    const mudou = escaner.anterior ? diferenca(atual, escaner.anterior) : 99;
-    escaner.anterior = atual;
-    if (mudou > 8) {
-      escaner.paradaDesde = Date.now();
-      if (mudou > 16) novaCena();
-      continue;
-    }
-    // Parou: compara com o quadro da última leitura. Chegando devagar (da página para uma carta solta,
-    // por exemplo) nenhum quadro dá um salto grande de um para o outro, mas a cena já é outra.
-    if (escaner.lido && diferenca(atual, escaner.lido) > MUDOU_CENA) novaCena();
-    if (escaner.esperarTroca && Date.now() < escaner.liberarEm) continue;
-    if (Date.now() - escaner.paradaDesde < 600) continue;
-    if (variacao(atual) < 14) { statusEscaner(TEXTO_ESPERANDO); continue; } // nada na frente da câmera
-    if (nitidez(video, area) < NITIDEZ_MINIMA) { statusEscaner('📷 Segure firme para focar (ou afaste um pouco o celular)'); continue; } // tremida/desfocada
-    escaner.ocupado = true;
-    // a miniatura do quadro lido, tirada do MESMO jeito que a do laço (do vídeo direto): tirada do recorte em
-    // tela cheia ela sai com cor um pouco diferente, e a cena parada parecia sempre outra — o escâner lia sem
-    // parar, com o processador no máximo (travava o celular)
-    escaner.lido = atual;
-    try { await lerQuadro(video, area); } catch (e) {
-      // deu erro: espera a cena mudar (ou o 🔄) em vez de tentar de novo sem parar
-      console.error(e);
-      escaner.esperarTroca = true; escaner.liberarEm = Infinity; escaner.tentativas = 0; estadoGuia('');
-      statusEscaner('Deu um erro na leitura. Mexa a carta ou toque em 🔄 para tentar de novo.');
-    } finally { escaner.ocupado = false; }
+    try {
+      const area = areaVisivel(video);
+      const atual = amostra(video, area);
+      const agora = Date.now();
+      // tudo preto com o vídeo rodando: o canvas foi perdido ou a câmera parou de mandar imagem
+      if (variacao(atual) < 1 && media(atual) < 3) {
+        pretos++;
+        if (pretos === 6) esquecerCanvas();
+        if (pretos === 40) { statusEscaner('📷 Reabrindo a câmera…'); await reabrirCamera(); }
+        continue;
+      }
+      pretos = 0;
+      const mudou = escaner.anterior ? diferencaForma(atual, escaner.anterior) : 99;
+      escaner.anterior = atual;
+      const parada = mudou <= 8;
+      // Troca de cena: longe do quadro da última leitura em 2 quadros seguidos (uma tremida forte sozinha não
+      // conta). Com a imagem parada a régua é mais fina (chegar devagar numa carta solta também é troca); com
+      // a carta na mão tremendo, a mesma carta muda até ~23 e outra carta muda de ~29 para cima.
+      if (escaner.lido) {
+        const longe = diferencaForma(atual, escaner.lido) > (parada ? MUDOU_CENA : MUDOU_CENA_MEXENDO);
+        escaner.longe = longe ? (escaner.longe ?? 0) + 1 : 0;
+        if (escaner.longe >= 2) { escaner.longe = 0; novaCena(); }
+      }
+      if (!parada) {
+        escaner.paradaDesde = agora;
+        // movimento grande (passando de uma carta para outra): espera; tremor (carta na mão): espera um pouco
+        // por um quadro parado e depois lê assim mesmo
+        if (mudou > MUDOU_CENA_MEXENDO || escaner.mexendoDesde == null) escaner.mexendoDesde = agora;
+        if (agora - escaner.mexendoDesde < ESPERA_TREMIDA_MS) {
+          if (agora - escaner.mexendoDesde > 700 && !escaner.esperarTroca) statusEscaner('✋ Segure parado…');
+          continue;
+        }
+      } else escaner.mexendoDesde = null;
+      if (escaner.esperarTroca && agora < escaner.liberarEm) continue;
+      if (parada && agora - escaner.paradaDesde < PARADA_MS) continue;
+      if (variacao(atual) < 14) { statusEscaner(TEXTO_ESPERANDO); continue; } // nada na frente da câmera
+      if (nitidez(video, area) < NITIDEZ_MINIMA) {
+        escaner.borradaDesde ??= agora;
+        if (agora - escaner.borradaDesde < ESPERA_FOCO_MS) { statusEscaner('📷 Focando… segure firme'); continue; }
+      }
+      escaner.borradaDesde = null;
+      escaner.mexendoDesde = null;
+      escaner.ocupado = true;
+      escaner.ocupadoDesde = agora;
+      // a miniatura do quadro lido, tirada do MESMO jeito que a do laço (do vídeo direto): tirada de outro canvas
+      // ela sai com cor um pouco diferente, e a cena parada parecia sempre outra (lia sem parar e travava)
+      escaner.lido = atual;
+      try { await lerQuadro(video, area); } catch (e) {
+        // deu erro: espera a cena mudar (ou o 🔄) em vez de tentar de novo sem parar
+        console.error(e);
+        escaner.esperarTroca = true; escaner.liberarEm = Infinity; escaner.tentativas = 0; estadoGuia('');
+        statusEscaner('Deu um erro na leitura. Mexa a carta ou toque em 🔄 para tentar de novo.');
+      } finally { escaner.ocupado = false; }
+    } catch (e) { console.error(e); } // erro fora da leitura: o laço continua vivo
   }
 }
 
@@ -2574,6 +2664,9 @@ else window.addEventListener('resize', () => { if ($('#modalEscaner').open) posi
 // 🔄 Ler de novo: esquece a última leitura e lê o que está na câmera assim que a imagem ficar parada
 $('#escDeNovo').onclick = () => {
   if (!escaner.ativo) { statusEscaner('A câmera não está aberta. Use 🖼 Galeria para mandar fotos.'); return; }
+  esquecerCanvas();
+  if (escaner.ocupado && Date.now() - (escaner.ocupadoDesde ?? 0) > 25000) escaner.ocupado = false; // leitura presa
+  if (Date.now() - (escaner.tique ?? 0) > 2000) lacoEscaner(); // o laço tinha parado: liga de novo
   escaner.esperarTroca = false;
   escaner.tentativas = 0;
   escaner.liberarEm = 0;
@@ -2602,6 +2695,15 @@ $('#escLuz').onclick = async () => {
     b.setAttribute('aria-pressed', String(ligar));
   } else avisar('Este celular não deixou o navegador ligar a lanterna. 😕 Tente perto de uma luz.', 5000);
 };
+
+// Voltando para a aba (depois de mandar um print, por exemplo): o celular pode ter perdido os canvas e parado
+// a câmera. Recria os canvas e, se a câmera parou, abre de novo.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !escaner.ativo) return;
+  esquecerCanvas();
+  const t = escaner.stream?.getVideoTracks()[0];
+  if (!t || t.readyState === 'ended') reabrirCamera();
+});
 
 // ---------- Cartas para revisar ----------
 // O escâner viu a carta mas não reconheceu: guarda a foto (e as parecidas pelo desenho) para o Mestre
