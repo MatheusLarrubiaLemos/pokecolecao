@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSAO = '1.15.0'; // atualize também o CHANGELOG.md
+const VERSAO = '1.15.1'; // atualize também o CHANGELOG.md
 const API = 'https://api.tcgdex.net/v2';
 const ASSETS = 'https://assets.tcgdex.net';
 const CHAVE_COLECAO = 'pokecolecao:colecao';
@@ -1620,7 +1620,8 @@ function maisParecida(h, banco, filtro, melhor = null) {
 // Cada ajudante roda as MESMAS funções do site (assinaturaArte e maisParecida, copiadas pelo código-fonte),
 // com um OffscreenCanvas no lugar do canvas da página. Antes de usar, confere se a impressão sai igual;
 // sem suporte (ou diferente), tudo roda aqui mesmo, do jeito de sempre.
-const NUM_AJUDANTES = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+// no máximo 3: sobra núcleo para a câmera e a tela (com 4, o celular ficava sem fôlego)
+const NUM_AJUDANTES = Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
 let ajudantesPromessa = null;
 function prepararAjudantes(banco) {
   return ajudantesPromessa ??= (async () => {
@@ -2093,7 +2094,8 @@ function registrarResultado(r) {
 // Devolve [{ notas, certeza, marcada, nova }] — só das partes onde achou alguma carta.
 async function reconhecerImagem(fonte, aoAvisar = () => {}) {
   aoAvisar('🔎 Procurando as cartas…');
-  const ocr = async (regiao) => lerCarta(await prepararOCR(), fonte, regiao);
+  // sem o leitor de texto (não baixou, internet ruim): segue só com o desenho, sem dar erro
+  const ocr = async (regiao) => { try { return await lerCarta(await prepararOCR(), fonte, regiao); } catch (e) { console.debug('[foto] sem OCR:', e); return null; } };
   const grande = cartaGrandeNaFoto(fonte);
   const unica = await identificar(fonte, grande, { procurarTamanho: true });
   const r = unica.retangulo;
@@ -2233,6 +2235,9 @@ async function abrirEscaner() {
   if (pode.zoom && typeof pode.zoom.min === 'number') ajustes.zoom = pode.zoom.min;
   if (pode.focusMode?.includes('continuous')) ajustes.focusMode = 'continuous';
   if (Object.keys(ajustes).length) await trilha.applyConstraints({ advanced: [ajustes] }).catch(() => {});
+  escaner.ajustes = ajustes; // a lanterna repete estes ajustes (aplicar só a lanterna desfaria o zoom e o foco)
+  escaner.luz = false;
+  $('#escLuz').classList.remove('ligada');
   posicionarGuia();
   escaner.ativo = true;
   escaner.anterior = null;
@@ -2347,7 +2352,16 @@ async function lacoEscaner() {
     if (variacao(atual) < 14) { statusEscaner(TEXTO_ESPERANDO); continue; } // nada na frente da câmera
     if (nitidez(video, area) < NITIDEZ_MINIMA) { statusEscaner('📷 Segure firme para focar (ou afaste um pouco o celular)'); continue; } // tremida/desfocada
     escaner.ocupado = true;
-    try { await lerQuadro(video, area); } catch (e) { console.error(e); } finally { escaner.ocupado = false; }
+    // a miniatura do quadro lido, tirada do MESMO jeito que a do laço (do vídeo direto): tirada do recorte em
+    // tela cheia ela sai com cor um pouco diferente, e a cena parada parecia sempre outra — o escâner lia sem
+    // parar, com o processador no máximo (travava o celular)
+    escaner.lido = atual;
+    try { await lerQuadro(video, area); } catch (e) {
+      // deu erro: espera a cena mudar (ou o 🔄) em vez de tentar de novo sem parar
+      console.error(e);
+      escaner.esperarTroca = true; escaner.liberarEm = Infinity; escaner.tentativas = 0; estadoGuia('');
+      statusEscaner('Deu um erro na leitura. Mexa a carta ou toque em 🔄 para tentar de novo.');
+    } finally { escaner.ocupado = false; }
   }
 }
 
@@ -2358,7 +2372,6 @@ async function lerQuadro(video, area) {
   const cv = document.createElement('canvas');
   cv.width = Math.round(area.w); cv.height = Math.round(area.h);
   cv.getContext('2d', { willReadFrequently: true }).drawImage(video, area.x, area.y, area.w, area.h, 0, 0, cv.width, cv.height);
-  escaner.lido = amostra(cv, { x: 0, y: 0, w: cv.width, h: cv.height }); // para saber depois se a cena mudou
   const resultados = await reconhecerImagem(cv, statusEscaner);
   if (!escaner.ativo) return;
   escaner.esperarTroca = true; // não lê de novo até a imagem mudar (trocar a carta ou virar a página)
@@ -2568,11 +2581,26 @@ $('#escDeNovo').onclick = () => {
   statusEscaner(escaner.ocupado ? '🔄 Já estou lendo… espera um pouquinho.' : '🔄 Lendo de novo… segure parado.');
 };
 $('#escGaleria').onchange = (e) => { escanearGaleria([...e.target.files]); e.target.value = ''; };
-$('#escLuz').onclick = async () => {
+// Lanterna: cada celular aceita de um jeito. Tenta os dois, junto com o zoom e o foco já ajustados, e confere
+// se ligou mesmo; se o navegador não deixar, avisa (antes falhava calado e parecia que o botão não funcionava).
+async function ligarLanterna(ligar) {
   const t = escaner.stream?.getVideoTracks()[0];
-  if (!t) return;
-  escaner.luz = !escaner.luz;
-  try { await t.applyConstraints({ advanced: [{ torch: escaner.luz }] }); } catch { /* sem lanterna */ }
+  if (!t) return false;
+  for (const pedido of [{ advanced: [{ ...escaner.ajustes, torch: ligar }] }, { advanced: [{ torch: ligar }] }, { torch: ligar }]) {
+    try { await t.applyConstraints(pedido); } catch { continue; }
+    const ficou = t.getSettings?.().torch;
+    if (ficou === ligar || ficou === undefined) return true;
+  }
+  return false;
+}
+$('#escLuz').onclick = async () => {
+  const b = $('#escLuz');
+  const ligar = !escaner.luz;
+  if (await ligarLanterna(ligar)) {
+    escaner.luz = ligar;
+    b.classList.toggle('ligada', ligar);
+    b.setAttribute('aria-pressed', String(ligar));
+  } else avisar('Este celular não deixou o navegador ligar a lanterna. 😕 Tente perto de uma luz.', 5000);
 };
 
 // ---------- Cartas para revisar ----------
