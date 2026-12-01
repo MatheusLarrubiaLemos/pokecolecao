@@ -2,6 +2,18 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## v1.16.0 — Escâner lê com a carta na mão (01/12/2026)
+
+- **Não lia com a carta na mão.** Antes de ler, o escâner esperava a imagem ficar totalmente parada e bem nítida. Com a carta na mão ela nunca fica parada, e de perto a câmera do celular desfoca. Aí ele ficava esperando para sempre, com "Segure parado" ou "Segure firme para focar". Agora:
+  - ele espera um pouco por um quadro parado e nítido, e depois lê assim mesmo (o desenho aguenta imagem um pouco tremida e borrada);
+  - o ajuste automático de brilho da câmera (flash, plástico brilhante) não conta mais como movimento;
+  - a mão tremendo não é mais confundida com troca de carta. As réguas foram calibradas com as fotos do Mestre: a mesma carta tremendo muda até ~23, outra carta muda de ~29 para cima.
+- **Escâner cego.** Depois de mandar um print ou com pouca memória, o celular podia "perder" as telas de desenho que o escâner usa para olhar a câmera. Ele passava a ver tudo preto e não lia mais nada até recarregar a página. Agora ele recria essas telas, reabre a câmera se ela parou, e o laço da câmera não morre com um erro (o 🔄 também o religa).
+- **Carta pequena, de longe ou na mão no meio da sala**: é lida como carta solta, com o nome lido dentro dela. Para não marcar carta errada, só vale com o desenho bem parecido ou com o nome batendo.
+- **Nome lido no lugar certo**: quando o desenho acha onde a carta está, o nome é lido dentro dela, e não no topo da imagem. O Hype da Emcee (DLR 092) passou a ser reconhecido.
+- **Menos memória**: os ajudantes recebem só as impressões do desenho (números), nunca a imagem. Se um ajudante não responder em 5 s, o escâner faz o trabalho sozinho.
+- A tela não trava mais que ~0,25 s durante a leitura, num celular simulado 6× mais lento que o computador.
+
 ## v1.15.1 — Escâner não trava mais o celular (01/12/2026)
 
 - **O escâner lia sem parar e travava o celular.** Era um erro da v1.12.0. Para saber se a cena mudou, o escâner compara a imagem da câmera com a da última leitura, mas as duas miniaturas eram tiradas por caminhos diferentes e saíam com cor um pouco diferente. Com a carta parada, parecia sempre uma cena nova: o escâner lia de novo, e de novo, com o processador no máximo. Agora as duas são tiradas do mesmo jeito. Com a imagem parada, ele tenta 3 vezes e espera a carta mudar.
