@@ -2,6 +2,16 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## v1.15.1 — Escâner não trava mais o celular (01/12/2026)
+
+- **O escâner lia sem parar e travava o celular.** Era um erro da v1.12.0. Para saber se a cena mudou, o escâner compara a imagem da câmera com a da última leitura, mas as duas miniaturas eram tiradas por caminhos diferentes e saíam com cor um pouco diferente. Com a carta parada, parecia sempre uma cena nova: o escâner lia de novo, e de novo, com o processador no máximo. Agora as duas são tiradas do mesmo jeito. Com a imagem parada, ele tenta 3 vezes e espera a carta mudar.
+- **Erro na leitura não vira laço**: se o leitor de texto não baixar (internet ruim) ou algo der errado, o escâner segue só com o desenho. Se der erro mesmo assim, ele avisa e espera a carta mudar (ou o 🔄), em vez de tentar sem parar.
+- **💡 Lanterna**:
+  - tenta os dois jeitos que os celulares aceitam, sem desfazer o zoom e o foco;
+  - fica amarela quando acende;
+  - se o celular não deixar o navegador ligar a lanterna, avisa (antes falhava calado).
+- No máximo 3 ajudantes na comparação do desenho (eram até 4), para sobrar fôlego para a câmera e a tela.
+
 ## v1.15.0 — Escâner muito mais rápido (29/11/2026)
 
 - **Catálogo próprio** (`dados/cartas.txt`): nome, número e imagem das 21 mil cartas físicas, dentro do site. Antes, para dar nome às cartas parecidas, o escâner baixava a coleção inteira de cada uma da API. Agora não pede nada à internet.

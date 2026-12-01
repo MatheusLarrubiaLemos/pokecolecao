@@ -541,6 +541,7 @@ input[type="search"]:focus, select:focus {
   animation: aparecer .25s ease-out;
 }
 button.esc-galeria { border: 0; }
+.esc-botao.ligada { background: #ffd23f; color: #1d2030; box-shadow: 0 0 14px rgba(255, 210, 63, .7); }
 .esc-galeria.pulsar { animation: pulsar .5s ease-out 2; }
 @keyframes pulsar { 50% { transform: scale(1.15); background: rgba(255, 210, 63, .55); } }
 /* Cartas para revisar (as que o escâner viu e não reconheceu) */
