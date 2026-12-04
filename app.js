@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSAO = '1.17.0'; // atualize também o CHANGELOG.md
+const VERSAO = '1.18.0'; // atualize também o CHANGELOG.md
 const API = 'https://api.tcgdex.net/v2';
 const ASSETS = 'https://assets.tcgdex.net';
 const CHAVE_COLECAO = 'pokecolecao:colecao';
@@ -938,12 +938,12 @@ async function abrirBusca(termo) {
   marcarSetAtivo(null);
   const input = $('#buscaCarta');
   input.value = termo;
-  input.placeholder = 'Buscar carta em todas as coleções (ex: Pikachu)';
+  input.placeholder = 'Buscar carta: nome (Pikachu) ou código (MEP 115)';
   document.title = termo ? `Busca: ${termo} — PokéColeção` : 'Buscar — PokéColeção';
   const cab = $('#cabecalhoSet');
   cab.innerHTML = '<div class="cab-info"><div class="cab-textos"><h2></h2><p class="sub"></p></div></div>';
   $('h2', cab).textContent = termo ? `🔎 “${termo}”` : '🔎 Buscar cartas';
-  $('.sub', cab).textContent = termo ? 'Procurando…' : 'Digite o nome de uma carta (ex: Pikachu, Charizard) e aperte Enter.';
+  $('.sub', cab).textContent = termo ? 'Procurando…' : 'Digite o nome de uma carta (ex: Pikachu) ou o código do canto de baixo dela (ex: MEP 115, PFL 042) e aperte Enter.';
   if (!termo) {
     $('#grade').innerHTML = '';
     $('#gradeVazia').hidden = true;
@@ -951,6 +951,15 @@ async function abrirBusca(termo) {
     return;
   }
   desenharEsqueleto();
+  // "MEP 115", "PFL 042": o código e o número do canto de baixo da carta levam direto a ela
+  const peloCodigo = await cartasPeloCodigo(termo).catch(() => []);
+  if (meu !== carregamento) return;
+  if (peloCodigo.length) {
+    estado.resultadoBusca = peloCodigo;
+    $('.sub', cab).textContent = `Pelo código do canto de baixo da carta · toque para marcar/desmarcar`;
+    desenharGrade(peloCodigo);
+    return;
+  }
   try {
     const chave = termo.toLowerCase();
     let res = buscasFeitas.get(chave);
@@ -1444,6 +1453,63 @@ async function lerCarta(worker, bitmap, regiao = FOTO_INTEIRA) {
   const textoTopo = await ler([0, 0, 1, 0.22], 1400);       // nome
   const textoInteiro = await ler([0, 0.8, 1, 0.2], 1500);   // rodapé: número impresso
   return { textoTopo, textoInteiro, numeros: lerNumero(textoInteiro) };
+}
+
+// Códigos impressos das coleções (dados/codigos.txt: "PFL<tab>me02"), gerado com o catálogo.
+// O Mestre digita o código e o número do canto de baixo da carta ("MEP 115") e cai na carta exata.
+// (Ler isso pela câmera não dá: o OCR não lê nem a imagem oficial — letra minúscula, código numa caixinha escura.)
+let codigosPromessa = null;
+function carregarCodigos() {
+  return codigosPromessa ??= fetch(`dados/codigos.txt?v=${VERSAO}`).then((r) => (r.ok ? r.text() : '')).then((t) => {
+    const mapa = new Map();
+    for (const l of t.split('\n')) {
+      const [codigo, set] = l.trim().split('\t');
+      if (codigo && set) (mapa.get(codigo) ?? mapa.set(codigo, []).get(codigo)).push(set);
+    }
+    return mapa;
+  }).catch(() => { codigosPromessa = null; return new Map(); });
+}
+// Acha "código [idioma] número" no texto digitado ("MEP 115", "pfl042", "PFL PT 042/094"). Devolve [{ codigo, sets, numero }].
+// Troca letra por número onde é óbvio (O/0, I/1…): o código é só letras, o número só algarismos.
+const PARA_LETRA = { 0: 'O', 1: 'I', 5: 'S', 8: 'B', 2: 'Z', 6: 'G' }, PARA_NUMERO = { O: '0', D: '0', Q: '0', I: '1', L: '1', S: '5', B: '8', Z: '2', G: '6' };
+async function lerCodigo(texto) {
+  const mapa = await carregarCodigos();
+  const pedacos = String(texto ?? '').toUpperCase().replace(/[^A-Z0-9/]+/g, ' ').trim().split(' ').filter(Boolean);
+  const achados = [];
+  for (let i = 0; i < pedacos.length; i++) {
+    // o código pode vir grudado no idioma ("MEPPT") ou no número ("PFL042")
+    // o código mais comprido que existe ("PFL042": PFL0 não existe, PFL sim)
+    let m = null, codigo = null;
+    for (const n of [4, 3, 2]) {
+      const t = pedacos[i], resto = t.slice(n).match(/^(PT|EN)?(\d{1,3}(?:\/\d{2,3})?)?$/);
+      if (t.length < n || !resto) continue;
+      const bruto = t.slice(0, n), trocado = [...bruto].map((c) => PARA_LETRA[c] ?? c).join('');
+      codigo = mapa.has(bruto) ? bruto : mapa.has(trocado) ? trocado : null;
+      if (codigo) { m = [t, bruto, resto[1], resto[2]]; break; }
+    }
+    if (!m) continue;
+    const sets = mapa.get(codigo);
+    // o número: grudado no código, ou um dos pedaços seguintes (pulando o idioma e sujeira de 1 letra)
+    const candidatos = [m[3], ...pedacos.slice(i + 1, i + 3)].filter(Boolean);
+    for (const resto of candidatos) {
+      const num = [...resto.split('/')[0]].map((c) => PARA_NUMERO[c] ?? c).join('');
+      if (/^\d{1,3}$/.test(num) && +num > 0) { achados.push({ codigo, sets, numero: String(+num) }); break; }
+    }
+  }
+  return achados;
+}
+// As cartas do código digitado (normalmente uma só). Cada coleção numera de um jeito: 042, 42…
+async function cartasPeloCodigo(texto) {
+  const cartas = [];
+  for (const { sets, numero } of await lerCodigo(texto)) {
+    for (const setId of sets) {
+      for (const id of new Set([`${setId}-${numero.padStart(3, '0')}`, `${setId}-${numero}`, `${setId}-${numero.padStart(2, '0')}`])) {
+        const c = await cartaPorId(id).catch(() => null);
+        if (c && !cartas.some((x) => x.id === c.id)) { cartas.push(c); break; }
+      }
+    }
+  }
+  return cartas;
 }
 
 // Página de fichário (3×3) numa foto: acha a carta do MEIO (varrendo o centro da foto em vários
@@ -2749,7 +2815,7 @@ function mostrarOpcoes(i) {
   // gêmeas (mesmo desenho, coleções diferentes): mostra a coleção embaixo para separar uma da outra
   const repetida = (x) => opcoes.some((y) => y !== x && y.carta.name === x.carta.name);
   statusEscaner(r.gemeas?.length > 1 && !r.marcada ? 'Mesmo desenho em mais de uma coleção: toque na sua (veja o número no canto de baixo da carta) — ou ✕ se não for nenhuma.'
-    : r.marcada ? 'Era outra? Toque na certa — ou ✕ se não for nenhuma. O escâner aprende com a sua escolha.' : 'Qual é a sua? Toque na certa — ou ✕ se não for nenhuma.');
+    : r.marcada ? 'Era outra? Toque na certa, ⌨ para digitar o código (MEP 115) ou ✕. O escâner aprende com a sua escolha.' : 'Qual é a sua? Toque na certa, ⌨ para digitar o código (MEP 115) ou ✕ se não for nenhuma.');
   for (const x of opcoes) {
     const o = document.createElement('button');
     o.className = 'esc-opcao';
@@ -2763,22 +2829,39 @@ function mostrarOpcoes(i) {
       o.append(c);
     }
     o.title = descreverCarta(x);
-    o.onclick = () => {
-      const antiga = r.notas[0];
-      const trocou = r.marcada && x !== antiga;
-      // marcou a errada sozinho agora há pouco: desmarca
-      if (trocou && r.nova) { definirQtd(antiga.carta.id, 0, antiga.carta); escaner.lidas = Math.max(0, escaner.lidas - 1); }
-      // o escâner aprende: é esta (e, se tinha marcado outra, não é aquela)
-      aprender(r.recorte, [{ id: x.carta.id, sinal: 1 }, ...(trocou ? [{ id: antiga.carta.id, sinal: -1 }] : [])], trocou ? 'trocou' : 'confirmou', r.notas);
-      const nova = marcarSeNova(x.carta);
-      if (nova) escaner.lidas++;
-      atualizarContador();
-      bipe(nova);
-      escaner.resultados[i] = { notas: [x, ...r.notas.filter((y) => y !== x)], marcada: true, nova, recorte: r.recorte };
-      desenharPainelEscaner();
-      statusEscaner(`${nova ? '✓ Marcada!' : '👍 Você já tem esta.'}${r.recorte ? ' 🧠 Aprendi com essa foto.' : ''} Pode passar a próxima.`);
-    };
+    o.onclick = () => escolher(x);
     caixa.appendChild(o);
+  }
+  // ⌨ Código: nenhuma das parecidas? O Mestre digita o código do canto de baixo da carta ("MEP 115")
+  const codigo = document.createElement('button');
+  codigo.className = 'esc-nenhuma esc-codigo';
+  codigo.innerHTML = '⌨<span>Código</span>';
+  codigo.title = 'Digitar o código do canto de baixo da carta (ex: MEP 115)';
+  codigo.onclick = async () => {
+    const texto = prompt('Código e número do canto de baixo da carta (ex: MEP 115, PFL 042):');
+    if (!texto?.trim()) return;
+    const achadas = await cartasPeloCodigo(texto).catch(() => []);
+    if (!achadas.length) { statusEscaner(`Não achei "${texto.trim()}". Confira o código (as letras na caixinha) e o número.`); return; }
+    if (achadas.length === 1) { escolher({ carta: achadas[0], dist: r.visto?.distDe?.(achadas[0].id) ?? null }); return; }
+    // o mesmo código em mais de uma coleção: mostra as opções
+    escaner.resultados[i] = { ...r, primeira: r.primeira ?? r.notas[0], notas: [...achadas.map((c) => ({ carta: c, dist: null })), ...r.notas] };
+    mostrarOpcoes(i);
+  };
+  nenhuma.after(codigo); // logo depois do ✕, sem precisar rolar
+  function escolher(x) {
+    const antiga = r.primeira ?? r.notas[0]; // a que o escâner tinha achado
+    const trocou = r.marcada && x.carta.id !== antiga.carta.id;
+    // marcou a errada sozinho agora há pouco: desmarca
+    if (trocou && r.nova) { definirQtd(antiga.carta.id, 0, antiga.carta); escaner.lidas = Math.max(0, escaner.lidas - 1); }
+    // o escâner aprende: é esta (e, se tinha marcado outra, não é aquela)
+    aprender(r.recorte, [{ id: x.carta.id, sinal: 1 }, ...(trocou ? [{ id: antiga.carta.id, sinal: -1 }] : [])], trocou ? 'trocou' : 'confirmou', r.notas);
+    const nova = marcarSeNova(x.carta);
+    if (nova) escaner.lidas++;
+    atualizarContador();
+    bipe(nova);
+    escaner.resultados[i] = { notas: [x, ...r.notas.filter((y) => y !== x)], marcada: true, nova, recorte: r.recorte };
+    desenharPainelEscaner();
+    statusEscaner(`${nova ? '✓ Marcada!' : '👍 Você já tem esta.'}${r.recorte ? ' 🧠 Aprendi com essa foto.' : ''} Pode passar a próxima.`);
   }
 }
 
@@ -2983,7 +3066,7 @@ function itemRevisar(p) {
   const el = document.createElement('div');
   el.className = 'rev-item';
   el.innerHTML = `<img class="rev-foto" alt="Foto da carta"><div class="rev-corpo"><p class="sub rev-quando"></p><div class="rev-opcoes"></div>
-    <input class="rev-busca" type="search" placeholder="Buscar pelo nome (ex: Pikachu)" enterkeyhint="search"><div class="rev-opcoes rev-achadas"></div>
+    <input class="rev-busca" type="search" placeholder="Nome (Pikachu) ou código (MEP 115)" enterkeyhint="search"><div class="rev-opcoes rev-achadas"></div>
     <button class="rev-descartar">🗑 Descartar</button></div>`;
   el.querySelector('.rev-foto').src = p.foto;
   el.querySelector('.rev-quando').textContent = `Vista em ${dataBR(new Date(p.quando).toISOString())}.${p.palpites.length ? ' Parecidas:' : ''}`;
@@ -3015,6 +3098,8 @@ async function buscarNaRevisao(termo, caixa, p) {
   termo = termo.trim();
   if (termo.length < 2) { caixa.replaceChildren(); return; }
   caixa.innerHTML = '<p class="sub">Buscando…</p>';
+  const peloCodigo = await cartasPeloCodigo(termo).catch(() => []);
+  if (peloCodigo.length) { caixa.replaceChildren(...peloCodigo.map((c) => botaoRevisar(c, p))); return; }
   const q = `/cards?name=${encodeURIComponent(termo)}`;
   const [a, b] = await Promise.all([api(q).catch(() => []), estado.config.idioma === 'en' ? [] : api(q, { idioma: 'en' }).catch(() => [])]);
   const vistas = new Set();
