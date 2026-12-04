@@ -8,6 +8,9 @@
 //
 // Formato: uma linha por carta, separada por tab: id, número (localId), nome, imagem.
 // Imagem: caminho depois de https://assets.tcgdex.net/ ; vazio = sem imagem no catálogo (o site deduz a do inglês).
+//
+// Também gera dados/codigos.txt: o código impresso no rodapé das cartas (PFL, MEP, DLR…) e a coleção dele,
+// separados por tab. O escâner lê o código e o número no rodapé para saber a carta exata.
 const { chromium } = require('playwright');
 const http = require('http');
 const fs = require('fs');
@@ -35,7 +38,7 @@ const servidor = http.createServer((req, res) => {
   await pagina.waitForFunction(() => estado.infoSets.size > 0, null, { timeout: 120000 });
   const linhas = await pagina.evaluate(async () => {
     const sets = [...estado.infoSets.values()].filter((s) => !s.digital);
-    const out = [], falhas = [];
+    const out = [], falhas = [], codigos = [];
     let i = 0;
     await Promise.all(Array.from({ length: 8 }, async () => {
       while (i < sets.length) {
@@ -46,15 +49,19 @@ const servidor = http.createServer((req, res) => {
           if (!set) await new Promise((ok) => setTimeout(ok, 1500));
         }
         if (!set) { falhas.push(s.id); continue; }
+        const codigo = set.abbreviation?.official;
+        if (codigo && /^[A-Z0-9]{2,5}$/i.test(codigo)) codigos.push(`${codigo.toUpperCase()}\t${s.id}`);
         for (const c of set.cards ?? []) {
           const imagem = c.semImagem || !c.image ? '' : c.image.replace(`${ASSETS}/`, '');
           out.push([c.id, c.localId ?? '', (c.name ?? '').replace(/[\t\n]/g, ' '), imagem].join('\t'));
         }
       }
     }));
-    return { out, falhas };
-  }).then(({ out, falhas }) => {
+    return { out, falhas, codigos };
+  }).then(({ out, falhas, codigos }) => {
     if (falhas.length) throw new Error(`coleções que não vieram da API (rode de novo): ${falhas.join(', ')}`);
+    fs.writeFileSync(path.join(RAIZ, 'dados', 'codigos.txt'), codigos.sort().join('\n') + '\n');
+    console.log(`pronto: dados/codigos.txt com ${codigos.length} coleções`);
     return out;
   });
   linhas.sort();

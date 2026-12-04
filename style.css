@@ -531,6 +531,7 @@ input[type="search"]:focus, select:focus {
 .esc-opcao.duvida { border-color: #ffd23f; }
 .esc-nenhuma { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 64px; align-self: stretch; padding: 4px 8px; border: 2px solid rgba(255, 90, 90, .7); border-radius: 10px; background: rgba(255, 60, 60, .15); color: #fff; font-size: 1.3rem; flex-shrink: 0; }
 .esc-nenhuma span { font-size: .7rem; }
+.esc-nenhuma.esc-codigo { border-color: rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .1); }
 
 /* Avisos, véu, botão topo, confete */
 .aviso {

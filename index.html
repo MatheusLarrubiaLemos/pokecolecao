@@ -17,7 +17,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icones/icone-180.png">
-  <link rel="stylesheet" href="style.css?v=1.16.0">
+  <link rel="stylesheet" href="style.css?v=1.18.0">
   <script>
     // Aplica o tipo favorito e o tema antes de desenhar a página (evita piscar a cor errada)
     try {
@@ -231,7 +231,12 @@
     <p class="sub" id="txtRevisar"></p>
     <div class="botoes">
       <button id="btnRevisar">📋 Revisar</button>
-      <button id="btnExportarRevisar">⬇ Exportar fotos (.json)</button>
+    </div>
+    <h4>🧠 O escâner aprende</h4>
+    <p class="sub">Quando você corrige uma carta (toca nela e escolhe a certa, ou ✕), o escâner guarda a foto e acerta da próxima vez. Para ele melhorar para todo mundo, mande o relatório para o Claude.</p>
+    <p class="sub" id="txtAprendizado"></p>
+    <div class="botoes">
+      <button id="btnExportarRevisar">📤 Relatório do escâner</button>
     </div>
     <div class="botoes">
       <button id="btnLimparCache">🔄 Recarregar catálogo</button>
@@ -276,6 +281,6 @@
 
   <div id="aviso" class="aviso" hidden></div>
 
-  <script src="app.js?v=1.16.0"></script>
+  <script src="app.js?v=1.18.0"></script>
 </body>
 </html>

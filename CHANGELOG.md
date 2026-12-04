@@ -2,6 +2,28 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## v1.18.0 — Carta pelo código do canto de baixo (04/12/2026)
+
+- **Digite o código da carta e caia nela na hora.** No canto de baixo de toda carta nova vem o código da coleção e o número: **MEP 115**, **PFL 042**, **DLR 007**. É a identidade exata da carta. Agora dá para usar isso:
+  - **no escâner**: toque na carta do painel e depois em **⌨ Código**. A carta certa é marcada, a errada é desmarcada, e o escâner aprende com a foto;
+  - **no 📋 revisar**: no campo de busca, o nome ou o código;
+  - **na 🔎 busca**: "MEP 115" mostra só essa carta.
+  - Aceita do jeito que vier: "MEP 115", "mep115", "PFL PT 042/094", "DLR 7".
+- **Por que o escâner não lê o código sozinho**: testamos. O leitor de texto do site não consegue ler o código nem na imagem oficial da carta (letra minúscula, dentro de uma caixinha escura, fonte estreita), e nas fotos do Mestre só saiu lixo. Ler errado seria pior que não ler. O desenho e as correções do Mestre continuam sendo o caminho do escâner.
+- Lista dos códigos das coleções em `dados/codigos.txt` (184 coleções; o `ferramentas/gerar-catalogo.js` gera junto com o catálogo).
+
+## v1.17.0 — O escâner aprende com o Mestre (04/12/2026)
+
+- **🧠 O escâner aprende sozinho com as suas correções.** Quando você toca numa carta do painel e escolhe a certa (ou ✕ "nenhuma"), ou escolhe a certa no 📋, o escâner guarda a impressão do desenho da SUA foto, com o plástico do fichário e a luz da sua casa:
+  - "é esta": da próxima vez, a mesma carta bate quase igual. Nos testes, o Spritzee de pertinho que ele não reconhecia passou a sair certo, com distância 4 (antes era 24);
+  - "não é esta" (✕, ou trocou por outra): uma foto parecida com aquela não vira mais essa carta;
+  - se ele tinha marcado a errada sozinho, desmarca quando você troca (antes ficavam as duas marcadas).
+- **📤 Relatório do escâner** (em ⚙): junta as últimas leituras (a imagem e o que o escâner achou), as suas correções e o que ele aprendeu. No celular abre o "Compartilhar", e dá para mandar direto para o Claude. Com ele, o Claude passa o que você ensinou para o site (`dados/aprendidas.txt`, pelo `ferramentas/aprender.js`) e ajusta o reconhecimento com as suas fotos de verdade.
+- **Menos carta errada marcada.** Com reflexo no plástico, sempre aparecia uma carta "parecida por acaso" entre as 20 mil: Ralts no lugar do Illumise, Zorua no lugar do Spritzee. Agora, antes de marcar, o escâner compara as cores do desenho da foto com as da imagem oficial da carta. Cores que não batem = não reconheci (vai para 📋, não marca errado). Cores em dúvida = fica em amarelo para você confirmar.
+- **Promos novas no banco**: MEP 111 a 117, entre elas o Spritzee MEP 115, e outras cartas que saíram no TCGdex. O Spritzee não estava no banco, então o escâner chutava outra carta.
+- **Carta de perto que não enche a tela** (como o Surskit, com a carta mais para um lado): a procura pela carta na imagem ficou mais fina e acha onde ela está.
+- Texto do escâner: a página do fichário pode ser de 9 ou de 4 bolsos.
+
 ## v1.16.0 — Escâner lê com a carta na mão (01/12/2026)
 
 - **Não lia com a carta na mão.** Antes de ler, o escâner esperava a imagem ficar totalmente parada e bem nítida. Com a carta na mão ela nunca fica parada, e de perto a câmera do celular desfoca. Aí ele ficava esperando para sempre, com "Segure parado" ou "Segure firme para focar". Agora:

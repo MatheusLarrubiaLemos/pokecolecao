@@ -1,0 +1,2 @@
+# Fotos reais de cartas, ensinadas pelo Mestre (ferramentas/aprender.js junta os relatórios do escâner aqui).
+# "id impressão" = esta foto é esta carta; "-id impressão" = uma foto assim NÃO é esta carta.
