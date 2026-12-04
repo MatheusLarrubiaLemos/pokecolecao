@@ -2475,7 +2475,6 @@ det1-16	16	Lickitung	pt/sm/det1/16
 det1-17	17	Ditto	pt/sm/det1/17
 det1-18	18	Slaking	pt/sm/det1/18
 det1-2	2	Ludicolo	pt/sm/det1/2
-det1-25	25	Lt. Yoshida	
 det1-3	3	Morelull	pt/sm/det1/3
 det1-4	4	Charmander	pt/sm/det1/4
 det1-5	5	Charizard	pt/sm/det1/5
@@ -7845,6 +7844,13 @@ mep-107	107	Pikachu ex
 mep-108	108	Espeon ex	
 mep-109	109	Pikachu ex	
 mep-110	110	Umbreon ex	
+mep-111	111	Masquerain	
+mep-112	112	Magmortar	
+mep-113	113	Enamorus	
+mep-114	114	Kommo-o	
+mep-115	115	Spritzee	
+mep-116	116	Seel	
+mep-117	117	Kyogre	
 mep-120	120	Celebratory Fanfare	
 mep-Museum	Museum	Pikachu at the Museum	
 mfb-1	1	Bulbasaur	
@@ -9270,6 +9276,7 @@ sm10-192	192	Pheromosa e Buzzwole GX	pt/sm/sm10/192
 sm10-193	193	Venomoth GX	pt/sm/sm10/193
 sm10-194	194	Reshiram e Charizard GX	pt/sm/sm10/194
 sm10-195	195	Dedenne GX	pt/sm/sm10/195
+sm10-195a	195a	Dedenne GX	
 sm10-196	196	Muk e Muk de Alola GX	pt/sm/sm10/196
 sm10-197	197	Muk e Muk de Alola GX	pt/sm/sm10/197
 sm10-198	198	Marshadow e Machamp GX	pt/sm/sm10/198
