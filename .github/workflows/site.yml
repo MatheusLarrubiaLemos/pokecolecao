@@ -1,0 +1,53 @@
+# Publica o site no GitHub Pages quando a versão (const VERSAO do app.js) muda na main,
+# ou rodando à mão em "Actions › Site (GitHub Pages) › Run workflow".
+# Mudança juntada sem subir a versão fica guardada para a próxima versão (comando /lancar-versao).
+# Para funcionar: Settings › Pages › Source = "GitHub Actions" (uma vez só).
+name: Site (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: A versão mudou?
+        id: versao
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          versao() { grep -oE "const VERSAO = '[^']+'" | head -1; }
+          AGORA=$(versao < app.js)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "publicar=sim" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git fetch --depth=1 origin "$ANTES" 2>/dev/null || true
+          ANTIGA=$(git show "$ANTES:app.js" 2>/dev/null | versao || echo "?")
+          if [ "$AGORA" != "$ANTIGA" ]; then
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "publicar=nao" >> "$GITHUB_OUTPUT"
+            echo "### ⏸ Versão sem mudança: o site não foi publicado (sai na próxima versão)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.versao.outputs.publicar == 'sim'
+        uses: actions/configure-pages@v5
+      - if: steps.versao.outputs.publicar == 'sim'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - if: steps.versao.outputs.publicar == 'sim'
+        id: deploy
+        uses: actions/deploy-pages@v4
