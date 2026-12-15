@@ -2,6 +2,10 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## Próxima versão — em andamento
+
+- **Só para quem mexe no código (o site não muda): juntar mudanças e lançar de uma vez.** Agora cada mudança entra na `main` sem subir a versão e fica anotada aqui. O site só é publicado quando a versão muda (`.github/workflows/site.yml`, novo). Para lançar, use o comando **`/lancar-versao`** (novo, em `.claude/skills/lancar-versao/SKILL.md`), que sobe a versão, fecha esta seção e espera o seu OK.
+
 ## v1.18.0 — Carta pelo código do canto de baixo (04/12/2026)
 
 - **Digite o código da carta e caia nela na hora.** No canto de baixo de toda carta nova vem o código da coleção e o número: **MEP 115**, **PFL 042**, **DLR 007**. É a identidade exata da carta. Agora dá para usar isso:
