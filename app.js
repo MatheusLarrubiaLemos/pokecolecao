@@ -4,7 +4,7 @@
  */
 'use strict';
 
-const VERSAO = '1.18.0'; // atualize também o CHANGELOG.md
+const VERSAO = '1.19.0'; // atualize também o CHANGELOG.md
 const API = 'https://api.tcgdex.net/v2';
 const ASSETS = 'https://assets.tcgdex.net';
 const CHAVE_COLECAO = 'pokecolecao:colecao';
@@ -305,6 +305,33 @@ function urlImagem(carta, qualidade = 'low') {
   return `${base}/${qualidade}.webp`;
 }
 
+// Imagem reserva (pokemontcg.io, em inglês) para quando o servidor de imagens do TCGdex cai — acontece bastante.
+// dados/reserva.txt (ferramentas/gerar-reserva.js) diz o nome da coleção lá e como vai o número; cada coleção
+// foi conferida pelo desenho. Serve para a grade, o modal e a conferência fina do escâner (o navegador pode ler
+// os pixels das imagens de lá).
+let reservaPromessa = null, reservaMapa = null;
+function carregarReserva() {
+  return reservaPromessa ??= fetch(`dados/reserva.txt?v=${VERSAO}`).then((r) => (r.ok ? r.text() : '')).then((t) => {
+    const mapa = new Map();
+    for (const l of t.split('\n')) {
+      if (!l || l.startsWith('#')) continue;
+      const [set, outro, regra] = l.trim().split('\t');
+      if (set && outro) mapa.set(set, { outro, regra });
+    }
+    return (reservaMapa = mapa);
+  }).catch(() => { reservaPromessa = null; return new Map(); });
+}
+function urlReserva(carta, qualidade = 'low') {
+  const r = reservaMapa?.get(setDaCarta(carta.id));
+  let n = carta.localId ?? numeroDaCarta(carta.id);
+  if (!r || n == null) return null;
+  n = String(n);
+  if (r.regra === 'n') n = n.replace(/^0+(?=\d)/, '');
+  return `https://images.pokemontcg.io/${r.outro}/${encodeURIComponent(n)}${qualidade === 'high' ? '_hires' : ''}.png`;
+}
+
+carregarReserva();
+
 // Mesma imagem na versão em inglês (null se já é a inglesa ou não é do TCGdex)
 function urlEmIngles(src) {
   const url = new URL(src, location.href);
@@ -322,6 +349,9 @@ function prepararImagem(img, carta, opcoes = {}) {
   img.onerror = () => {
     const en = urlEmIngles(img.src);
     if (en) { img.src = en; return; }
+    // TCGdex fora do ar (ou sem a imagem): tenta o pokemontcg.io antes de mostrar o verso
+    const reserva = !img.dataset.reserva && urlReserva(carta, /\/high\.webp/.test(img.src) ? 'high' : 'low');
+    if (reserva) { img.dataset.reserva = '1'; img.src = reserva; return; }
     img.onerror = null;
     const lugar = criarSemImagem(carta);
     img.replaceWith(lugar);
@@ -1620,7 +1650,7 @@ function canvasReusado(dono, w, h) {
   if (cv.height !== h) cv.height = h;
   return dono.ctx;
 }
-function esquecerCanvas() { for (const f of [assinaturaArte, corDaArte, amostra, nitidez, amostraDeCor]) f.ctx = null; }
+function esquecerCanvas() { for (const f of [assinaturaArte, corDaArte, amostra, nitidez, amostraDeCor, amostraFina]) f.ctx = null; }
 
 // fonte: imagem/canvas; [sx, sy, sw, sh]: retângulo da arte em pixels da fonte. Devolve 4 números de 32 bits (pHash + dHash).
 function assinaturaArte(fonte, sx, sy, sw, sh) {
@@ -1907,7 +1937,33 @@ async function acharPorDesenho(fonteOriginal, carta, { amplo = false, procurarTa
       }
     }
     await testar(finas);
+    tentativas.push(...finas);
   }
+  // Nos 3 melhores recortes, compara com o banco inteiro, sem o filtro rápido: com reflexo, holo ou carta dourada,
+  // a 1ª palavra da impressão muda mais de 11 bits em até 1 de cada 5 fotos, e a carta certa nem entrava na
+  // lista (a conferência fina não tinha como achá-la). São só 3 comparações completas: alguns milissegundos.
+  // Recortes para a conferência fina: os melhores pelo desenho e os melhores do tamanho da carta inteira (com
+  // reflexo forte, o "mais parecido com alguma carta" às vezes é um pedaço do meio da carta, no lugar errado)
+  const comRet = tentativas.filter((t) => t.ret && t.d < 99).sort((a, b) => a.d - b.d);
+  const maiorH = Math.max(0, ...comRet.map((t) => t.ret.h));
+  const alinhamentos = [];
+  const distinto = (q) => alinhamentos.every((o) => Math.abs(o.x + o.w / 2 - q.x - q.w / 2) > 0.03 * q.w || Math.abs(o.y + o.h / 2 - q.y - q.h / 2) > 0.03 * q.h || Math.abs(o.h - q.h) > 0.05 * q.h);
+  for (const t of comRet) { if (alinhamentos.length >= 4) break; if (distinto(t.ret)) alinhamentos.push(t.ret); }
+  for (const t of comRet.filter((t) => t.ret.h >= 0.8 * maiorH).slice(0, 12)) { if (alinhamentos.length >= 7) break; if (distinto(t.ret)) alinhamentos.push(t.ret); }
+  // cada recorte também guarda as suas 6 mais parecidas (a carta certa pode estar só na lista do recorte certo)
+  const doRecorte = new Uint8Array(n), listasDosRecortes = [];
+  for (const { x, y, w, h } of alinhamentos) {
+    doRecorte.fill(99);
+    maisParecida(assinaturaArte(fonte, x + ax * w, y + ay * h, aw * w, ah * h), banco, 32, doRecorte);
+    const top = [];
+    for (let i = 0; i < n; i++) if (doRecorte[i] <= FINA_DIST_MAX) { if (doRecorte[i] < melhor[i]) melhor[i] = doRecorte[i]; top.push(i); }
+    top.sort((a, b) => doRecorte[a] - doRecorte[b]);
+    const vistos = new Set();
+    for (const i of top) { const id = banco.ids[i]; if (id === 'verso' || vistos.has(id)) continue; vistos.add(id); if (vistos.size >= 6) break; }
+    listasDosRecortes.push([...vistos]);
+  }
+  const candidatasDoRecorte = new Set(); // intercaladas: a 1ª de cada recorte, depois a 2ª…
+  for (let k = 0; k < 6; k++) for (const l of listasDosRecortes) if (l[k]) candidatasDoRecorte.add(l[k]);
   // menor distância de cada CARTA (uma carta pode ter mais de uma impressão: a oficial e as fotos aprendidas)
   const porId = new Map();
   for (let i = 0; i < n; i++) if (melhor[i] < 46) { const id = banco.ids[i]; if (!(porId.get(id) <= melhor[i])) porId.set(id, melhor[i]); }
@@ -1916,9 +1972,11 @@ async function acharPorDesenho(fonteOriginal, carta, { amplo = false, procurarTa
   const impressao = m.d < 99 ? assinaturaArte(fonte, m.x + ax * m.w, m.y + ay * m.h, aw * m.w, ah * m.h).slice() : null;
   // "não é esta": o Mestre já disse que uma foto assim não era esta carta
   if (impressao) for (const neg of banco.negativas) if (porId.has(neg.id) && distanciaArte(impressao, neg.h) <= NEGATIVA_RAIO) porId.delete(neg.id);
-  const lista = [...porId].sort((a, b) => a[1] - b[1]).slice(0, 8).map(([id, dist]) => ({ id, dist }));
+  const lista = [...porId].sort((a, b) => a[1] - b[1]).slice(0, 12).map(([id, dist]) => ({ id, dist })); // 10+ para a conferência fina
   lista.retangulo = m.d < 99 ? { d: m.d, x: ex + m.x / k, y: ey + m.y / k, w: m.w / k, h: m.h / k } : { d: 99, ...original }; // onde a carta está de verdade
   lista.distDe = (id) => porId.get(id); // de qualquer carta, não só das 8 primeiras
+  lista.candidatasDosRecortes = [...candidatasDoRecorte];
+  lista.alinhamentos = alinhamentos.map((q) => ({ x: ex + q.x / k, y: ey + q.y / k, w: q.w / k, h: q.h / k })); // em pixels da foto
   lista.impressao = impressao;
   return lista;
 }
@@ -2178,6 +2236,7 @@ const PALPITE_MAX = 22; // acima disso o desenho é parecido demais com várias 
 function palpiteBom(r) {
   const a = r.notas[0];
   if (!a || r.corErrada) return false;
+  if (r.finaPalpite) return true; // a conferência fina achou parecida (outra versão perto, ou sem folga): o Mestre confirma
   if (r.corFraca && (a.dist ?? 99) <= PALPITE_MAX) return true; // desenho certo, cor em dúvida: o Mestre confirma
   if (a.bateNumero && a.bateTotal && (a.dist ?? 99) <= 28) return true; // o número impresso confirma
   if (r.energia && (a.dist ?? 99) <= PALPITE_MAX) return true; // energias do mesmo tipo na frente: o Mestre escolhe a versão
@@ -2246,6 +2305,200 @@ async function conferirPelaCor(fonte, res) {
   return res;
 }
 
+// ---------- Conferência fina (imagem oficial, ponto a ponto) ----------
+// O desenho (impressão de 128 bits) acha a carta certa entre as 10 primeiras quase sempre, mas com plástico,
+// reflexo, holo ou carta dourada a distância passa da régua e ele não tem coragem de marcar. Aqui o desenho da
+// foto é comparado com o desenho oficial de cada candidata em 32×24 pontos:
+// - reflexo (ponto claro e sem cor na foto) e os vizinhos dele não contam;
+// - a luz de fundo (névoa do plástico, faixa de brilho) sai: cada ponto vira "mais claro/escuro que a volta";
+// - o recorte pode deslizar ±2 pontos (o retângulo achado nunca é exato);
+// - luz (contraste) e cor são medidas separadas. A carta dourada não tem a cor da imagem oficial: vale só a luz.
+// Calibrado com 2.142 fotos simuladas (357 cartas × plástico, holo, dourada, reflexos pela carta, página de
+// longe; carta torta, luz amarela, ruído, JPEG): a certa dá 0,8–0,98; as outras, abaixo de ~0,4.
+// Sem internet (imagens oficiais não carregam): fica a conferência pela cor de antes.
+const FINA_NOTA = 0.65, FINA_LUZ = 0.6, FINA_FOLGA = 0.2; // certeza: nota (luz+cor) OU só a luz, com folga
+// "só a luz" (carta dourada: a cor some) não vale com a cor CONTRÁRIA: dourada dá cor −0,1 a 0,3; carta
+// parecida por acaso com a luz batendo deu cor −0,37 (e com 30 candidatas sempre aparece uma)
+const FINA_LUZ_COR_MIN = -0.1;
+const FINA_PALPITE = 0.45, FINA_ERRADA = 0.3;              // palpite amarelo / nenhuma candidata parece
+const FINA_MESMO_NOME = 0.1;  // outra versão do mesmo Pokémon tão perto assim: o Mestre escolhe (amarelo)
+const FINA_CANDIDATAS = 10, FINA_DIST_MAX = 42;
+// no máximo tantas imagens oficiais por carta (cada uma ~20 KB na 1ª vez): carta solta / cada bolso da página
+const FINA_MAX_SOLTA = 18, FINA_MAX_PAGINA = 12;
+const FW = 32, FH = 24, FM = 2; // pontos da amostra; FM = quanto o recorte da foto pode deslizar
+// Índices de cada deslize (calculados uma vez): ponto da foto (com margem FM) × ponto da oficial
+const DESLIZES = (() => {
+  const cw = FW + 2 * FM, out = [];
+  for (let dy = -FM; dy <= FM; dy++) for (let dx = -FM; dx <= FM; dx++) {
+    const a = new Int32Array(FW * FH);
+    for (let j = 0; j < FH; j++) for (let i = 0; i < FW; i++) a[j * FW + i] = (j + FM + dy) * cw + (i + FM + dx);
+    out.push(a);
+  }
+  return out;
+})();
+function amostraFina(fonte, x, y, w, h, m = 0) {
+  const cw = FW + 2 * m, ch = FH + 2 * m, px = w / FW, py = h / FH;
+  const ctx = canvasReusado(amostraFina, cw, ch);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.drawImage(fonte, x - m * px, y - m * py, w + 2 * m * px, h + 2 * m * py, 0, 0, cw, ch);
+  const d = ctx.getImageData(0, 0, cw, ch).data, n = cw * ch;
+  const L = new Float32Array(n), rg = new Float32Array(n), yb = new Float32Array(n), reflexo = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    L[i] = 0.299 * r + 0.587 * g + 0.114 * b; rg[i] = r - g; yb[i] = (r + g) / 2 - b;
+    reflexo[i] = mx > 215 && mx - mn < 0.2 * mx ? 1 : 0;
+  }
+  // contraste local: tira a média 7×7 em volta (a névoa e a faixa de brilho do plástico mudam devagar)
+  const Lh = new Float32Array(n);
+  for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) {
+    let s = 0, k = 0;
+    for (let dy = -3; dy <= 3; dy++) { const yy = j + dy; if (yy < 0 || yy >= ch) continue; for (let dx = -3; dx <= 3; dx++) { const xx = i + dx; if (xx < 0 || xx >= cw) continue; s += L[yy * cw + xx]; k++; } }
+    Lh[j * cw + i] = L[j * cw + i] - s / k;
+  }
+  const peso = new Uint8Array(n).fill(1); // reflexo e os vizinhos dele não contam
+  for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) if (reflexo[j * cw + i]) {
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = i + dx, yy = j + dy; if (xx >= 0 && yy >= 0 && xx < cw && yy < ch) peso[yy * cw + xx] = 0; }
+  }
+  return { L: Lh, rg, yb, peso };
+}
+// correlação (−1 a 1) só nos pontos com peso; ia: índices na foto (a oficial vai de 0 a FW×FH)
+function correlacaoFina(a, b, ia, peso) {
+  let sa = 0, sb = 0, n = 0;
+  for (let t = 0; t < ia.length; t++) if (peso[ia[t]]) { sa += a[ia[t]]; sb += b[t]; n++; }
+  if (n < 60) return 0; // reflexo cobrindo quase tudo: não dá para dizer
+  sa /= n; sb /= n;
+  let s = 0, xa = 0, xb = 0;
+  for (let t = 0; t < ia.length; t++) if (peso[ia[t]]) { const x = a[ia[t]] - sa, y = b[t] - sb; s += x * y; xa += x * x; xb += y * y; }
+  return s / Math.sqrt(xa * xb + 1e-9);
+}
+const SEM_DESLIZE = DESLIZES[(DESLIZES.length - 1) / 2];
+// rapida: só sem deslizar (para escolher o recorte antes de testar os 25 deslizes)
+function semelhancaFina(foto, oficial, rapida = false) {
+  let melhor = -2, ia = SEM_DESLIZE;
+  for (const d of rapida ? [SEM_DESLIZE] : DESLIZES) { const c = correlacaoFina(foto.L, oficial.L, d, foto.peso); if (c > melhor) { melhor = c; ia = d; } }
+  const cor = (correlacaoFina(foto.rg, oficial.rg, ia, foto.peso) + correlacaoFina(foto.yb, oficial.yb, ia, foto.peso)) / 2;
+  return { luz: melhor, cor, s: 0.65 * melhor + 0.35 * cor };
+}
+const amostrasFinas = new Map(); // id → Promise<amostra | null> (as imagens também ficam no cache do navegador)
+let falhasTcgdex = 0;
+function amostraFinaOficial(carta) {
+  if (!amostrasFinas.has(carta.id)) {
+    if (amostrasFinas.size > 600) amostrasFinas.delete(amostrasFinas.keys().next().value);
+    amostrasFinas.set(carta.id, (async () => {
+      await carregarReserva();
+      const abrir = async (url, ms) => {
+        if (!url) return null;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = url;
+        const ok = await Promise.race([img.decode().then(() => true, () => false), new Promise((r) => setTimeout(() => r(false), ms))]);
+        return ok ? img : null;
+      };
+      // TCGdex primeiro; se ele falhou várias vezes seguidas (fora do ar), a reserva vai na frente
+      const tcgdex = urlImagem(carta, 'low'), reserva = urlReserva(carta, 'low');
+      const ordem = falhasTcgdex >= 3 ? [reserva, tcgdex] : [tcgdex, reserva];
+      let img = await abrir(ordem[0], 4000);
+      if (ordem[0] === tcgdex && tcgdex) falhasTcgdex = img ? 0 : falhasTcgdex + 1;
+      img ??= await abrir(ordem[1], 4000);
+      if (!img) return null;
+      const [ax, ay, aw, ah] = AREA_ARTE, W = img.naturalWidth, H = img.naturalHeight;
+      return amostraFina(img, ax * W, ay * H, aw * W, ah * H);
+    })().catch(() => null).then((a) => { if (!a) amostrasFinas.delete(carta.id); return a; })); // falhou: tenta de novo outra hora
+  }
+  return amostrasFinas.get(carta.id);
+}
+// Nome sem acento, sem "ex", "V"…: duas cartas com o mesmo nome assim são versões do mesmo Pokémon
+const nomeBase = (s) => (s ?? '').toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
+  .filter((w) => w && !['ex', 'v', 'vmax', 'vstar', 'gx', 'de', 'alola', 'galar', 'hisui', 'paldea'].includes(w)).join(' ');
+// Ordem pela nota (ou pela luz) e se a 1ª vence com folga contra a 1ª carta de desenho diferente
+// (outra versão do mesmo Pokémon não é rival aqui: quem decide entre as versões é FINA_MESMO_NOME)
+function vencedoraFina(lista, campo, minimo, gemea, aceita = () => true) {
+  const o = [...lista].sort((a, b) => b[campo] - a[campo]), a = o[0];
+  if (!a || a[campo] < minimo || !aceita(a)) return null;
+  const rival = o.find((y) => y !== a && !gemea(a, y) && nomeBase(y.carta.name) !== nomeBase(a.carta.name) && a[campo] - y[campo] > 0.03);
+  return a[campo] - (rival?.[campo] ?? 0) >= FINA_FOLGA ? { a, campo, o } : null;
+}
+// O nome lido (OCR) ou o número impresso já confirmaram a carta: a conferência fina não desfaz
+const confirmadaPeloTexto = (res) => { const t = res.notas?.[0]; return !!t && res.certeza && ((t.nome ?? 0) >= 0.85 || (t.bateNumero && t.bateTotal)); };
+const finasFeitas = new WeakMap(); // visto → { r, ids, lista }: a mesma carta não é conferida duas vezes
+async function conferirFino(fonte, res, { maximo = FINA_MAX_SOLTA } = {}) {
+  if (!res || res.verso) return res;
+  const v = res.visto, r = res.retangulo ?? v?.retangulo;
+  if (!v?.length || !r || r.d >= 99) return conferirPelaCor(fonte, res);
+  const feita = finasFeitas.get(v);
+  if (feita && feita.r === r && (res.notas ?? []).every((n) => feita.ids.includes(n.carta.id))) return decidirFino(res, feita.lista, await carregarAssinaturas());
+  const banco = await carregarAssinaturas();
+  const ids = v.filter((x) => x.id !== 'verso' && x.dist <= FINA_DIST_MAX).slice(0, FINA_CANDIDATAS).map((x) => x.id);
+  for (const id of v.candidatasDosRecortes ?? []) if (!ids.includes(id) && ids.length < maximo) ids.push(id); // as melhores de cada recorte
+  for (const n of res.notas ?? []) if (!ids.includes(n.carta.id)) ids.push(n.carta.id); // achadas pelo nome lido
+  if (!ids.length) return res;
+  const cartas = await Promise.all(ids.map((id) => res.notas?.find((n) => n.carta.id === id)?.carta ?? cartaPorId(id).catch(() => null)));
+  const oficiais = await Promise.all(cartas.map((c) => (c ? amostraFinaOficial(c) : null)));
+  const [ax, ay, aw, ah] = AREA_ARTE;
+  // o retângulo achado e os outros recortes candidatos (com reflexo forte, o achado pode estar no lugar errado)
+  const recortes = [r, ...(v.alinhamentos ?? [])].slice(0, 8);
+  const fotos = recortes.map((q) => amostraFina(fonte, q.x + ax * q.w, q.y + ay * q.h, aw * q.w, ah * q.h, FM));
+  const lista = [];
+  ids.forEach((id, i) => {
+    if (!oficiais[i]) return;
+    // melhor recorte sem deslizar; nele (e no retângulo achado), com os deslizes
+    let rapida = null, qual = 0;
+    fotos.forEach((f, k) => { const x = semelhancaFina(f, oficiais[i], true); if (!rapida || x.s > rapida.s) { rapida = x; qual = k; } });
+    let melhor = null;
+    for (const f of new Set([fotos[qual], fotos[0]])) { const x = semelhancaFina(f, oficiais[i]); if (!melhor || x.s > melhor.s) melhor = x; }
+    lista.push({ id, carta: cartas[i], dist: v.distDe?.(id) ?? v.find((x) => x.id === id)?.dist ?? null, ...melhor });
+  });
+  // sem as imagens (sem internet) ou sem a 1ª do desenho: não dá para julgar; fica a conferência de antes
+  conferirFino.ultima = lista; // para depurar (console)
+  const primeira = v.find((x) => x.id !== 'verso')?.id;
+  if (lista.length < Math.min(3, ids.length) || !lista.some((x) => x.id === primeira)) return conferirPelaCor(fonte, res);
+  finasFeitas.set(v, { r, ids, lista });
+  return decidirFino(res, lista, banco);
+}
+// Decide com as notas da conferência fina: certeza, palpite amarelo ou "não é nenhuma destas"
+function decidirFino(res, lista, banco) {
+  const v = res.visto;
+  const hashDe = (id) => { const i = banco.indice.get(id); return i == null ? null : banco.hashes.subarray(i * 4, i * 4 + 4); };
+  const gemea = (a, b) => { const ha = hashDe(a.id), hb = hashDe(b.id); return a.id === b.id || (!!ha && !!hb && distanciaArte(ha, hb) <= GEMEAS_MAX); };
+  const energia = (x) => banco.cores.has(x.id); // energias básicas: só a cor separa os tipos, nunca só a luz
+  const venceu = vencedoraFina(lista, 's', FINA_NOTA, gemea)
+    ?? (energia([...lista].sort((a, b) => b.luz - a.luz)[0]) ? null : vencedoraFina(lista, 'luz', FINA_LUZ, gemea, (a) => a.cor >= FINA_LUZ_COR_MIN));
+  const fina = [...lista].sort((a, b) => b.s - a.s).slice(0, 4).map((x) => ({ id: x.id, s: +x.s.toFixed(2), luz: +x.luz.toFixed(2), cor: +x.cor.toFixed(2) }));
+  console.debug('[foto] fina', fina.map((x) => `${x.id} ${x.s}/${x.luz}`).join(' · '));
+  // monta as notas na ordem da conferência, aproveitando o que o nome lido já tinha dado
+  const notaDe = (x, valor) => {
+    const ja = res.notas?.find((n) => n.carta.id === x.id);
+    return { ...(ja ?? { nome: 0, bateNumero: false, bateTotal: false }), carta: x.carta, set: estado.infoSets.get(setDaCarta(x.id)), dist: x.dist, nota: valor, fina: +valor.toFixed(2) };
+  };
+  if (venceu) {
+    const { a, campo, o } = venceu;
+    // a carta do texto (nome/número) é a mesma (ou gêmea): mantém como estava
+    if (confirmadaPeloTexto(res) && gemea(a, { id: res.notas[0].carta.id })) return { ...res, fina };
+    if (confirmadaPeloTexto(res)) return { ...res, fina }; // texto e desenho discordam: o texto lido ganha
+    const gemeas = o.filter((y) => gemea(a, y)).map((y) => y.id);
+    // outra versão do mesmo Pokémon (reimpressão com desenho quase igual) perto demais: o Mestre escolhe
+    const versoes = o.filter((y) => !gemea(a, y) && nomeBase(y.carta.name) === nomeBase(a.carta.name) && a[campo] - y[campo] <= FINA_MESMO_NOME);
+    const frente = [a, ...o.filter((y) => y !== a && gemeas.includes(y.id)), ...versoes];
+    const notas = [...frente, ...o.filter((y) => !frente.includes(y))].map((y) => notaDe(y, y[campo]));
+    const novo = { ...res, notas: notas.slice(0, 6), fina, finaOk: true, corErrada: false, corFraca: false };
+    if (versoes.length) return { ...novo, certeza: false, finaPalpite: true, gemeas: undefined, grupoCerto: false };
+    if (gemeas.length > 1) return escolherGemea({ ...novo, certeza: false, gemeas, grupoCerto: true }, pontosDasColecoes());
+    return { ...novo, certeza: true, gemeas: undefined, grupoCerto: false };
+  }
+  if (confirmadaPeloTexto(res)) return { ...res, fina };
+  const o = [...lista].sort((a, b) => b.s - a.s), a = o[0];
+  // o desenho já tinha certeza e a conferência fina concorda (mesma carta em 1º, nota boa): fica certa
+  const topoDesenho = res.notas?.[0]?.carta.id;
+  if (res.certeza && topoDesenho && gemea(a, { id: topoDesenho }) && Math.max(a.s, a.luz) >= FINA_PALPITE) return { ...res, fina };
+  const notas = o.map((y) => notaDe(y, y.s)).slice(0, 6);
+  // nenhuma candidata se parece com a foto (nem na luz): não reconhece (vai para 📋), em vez de marcar errado
+  if (a.s < FINA_ERRADA && Math.max(...lista.map((y) => y.luz)) < FINA_ERRADA) return { ...res, notas, fina, certeza: false, corErrada: true, grupoCerto: false };
+  // parecida, mas sem folga ou sem nota para certeza: palpite amarelo, com a mais parecida em 1º
+  if (a.s >= FINA_PALPITE || (a.luz >= FINA_LUZ && a.cor >= FINA_LUZ_COR_MIN)) return { ...res, notas, fina, certeza: false, finaPalpite: true, grupoCerto: res.gemeas ? res.grupoCerto && gemea(a, { id: v[0].id }) : false };
+  return { ...res, notas, fina, certeza: false, corFraca: !!res.certeza, grupoCerto: false };
+}
+
 // Pontos de cada coleção para escolher entre gêmeas: cartas certas da mesma foto (3 cada) e cartas
 // que o Mestre já tem (1 cada)
 function pontosDasColecoes(idsNaFoto = []) {
@@ -2282,11 +2535,18 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
   // sem o leitor de texto (não baixou, internet ruim): segue só com o desenho, sem dar erro
   const ocr = async (regiao) => { try { return await lerCarta(await prepararOCR(), fonte, regiao); } catch (e) { console.debug('[foto] sem OCR:', e); return null; } };
   const grande = cartaGrandeNaFoto(fonte);
-  const unica = await identificar(fonte, grande, { procurarTamanho: true });
+  let unica = await identificar(fonte, grande, { procurarTamanho: true });
   const r = unica.retangulo;
   const fracao = (q) => ({ x: q.x / fonte.width, y: q.y / fonte.height, w: q.w / fonte.width, h: q.h / fonte.height });
   const sozinha = r && r.d < 99 && (r.w > 0.62 * fonte.width || r.h > 0.62 * fonte.height); // ocupa a imagem quase toda
   if (unica.verso && sozinha) return Object.assign([], { versos: [fracao(r)], semReconhecer: 0 }); // uma carta virada
+  // Carta grande na imagem que o desenho não teve coragem de marcar (plástico, reflexo, holo, dourada):
+  // a conferência fina com as imagens oficiais decide antes de sair procurando uma página
+  if (sozinha && !unica.verso && !unica.certeza && !unica.grupoCerto && unica.visto?.[0]?.dist <= FINA_DIST_MAX) {
+    aoAvisar('🔎 Conferindo com as imagens oficiais…');
+    const conferida = await conferirFino(fonte, unica);
+    if (conferida.finaOk) unica = conferida;
+  }
   // desenho reconhecido: uma carta, ou um grupo de gêmeas (mesmo desenho em mais de uma coleção)
   const unicaBoa = unica.certeza || !!unica.grupoCerto;
   // de perto, a carta que enche a imagem conta como UMA: não procura página dentro dela
@@ -2310,17 +2570,22 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
     const regiao = () => regiaoTexto(exigente ? { ...alvo, d: 0 } : rq, exigente);
     const outra = v.find((x) => x.id !== 'verso' && !(base.gemeas ?? [v[0]?.id]).includes(x.id));
     // certeza apertada (desenho não tão perto, ou pouca folga): confere pelo nome antes de marcar
-    const apertada = res.certeza && !base.gemeas && v[0] && (v[0].dist >= 19 || (outra?.dist ?? 99) - v[0].dist < 8);
+    const apertada = res.certeza && !res.finaOk && !base.gemeas && v[0] && (v[0].dist >= 19 || (outra?.dist ?? 99) - v[0].dist < 8);
     if (apertada && lerTexto) {
       aoAvisar('🔎 Conferindo o nome da carta…');
       res = await identificar(fonte, alvo, { procurarTamanho, visto: v, lerTexto: () => ocr(regiao()), conferir: true });
-    } else if (!res.certeza && res.notas.length && lerTexto) {
+    } else if (!res.certeza && res.notas.length && lerTexto && !res.finaOk) {
       aoAvisar('🔎 Lendo o nome da carta…');
       const lida = await identificar(fonte, alvo, { procurarTamanho, visto: v, lerTexto: () => ocr(regiao()) });
       res = lida.certeza ? lida : escolherGemea(lida, pontosDasColecoes());
     }
-    res = await conferirPelaCor(fonte, res);
-    const forte = (n) => !!n && ((n.dist ?? 99) <= 15 || (n.nome ?? 0) >= 0.7);
+    if (!res.finaOk) {
+      aoAvisar('🔎 Conferindo com as imagens oficiais…');
+      const antes = res;
+      res = await conferirFino(fonte, res);
+      if (!antes.notas.length && !res.finaOk && !res.finaPalpite) res = antes; // nada parecido: como antes (não vai para 📋)
+    }
+    const forte = (n) => !!n && ((n.dist ?? 99) <= 15 || (n.nome ?? 0) >= 0.7 || (res.finaOk && res.certeza));
     const ok = res.notas.length && (res.certeza || palpiteBom(res)) && (!exigente || forte(res.notas[0]));
     const viSemReconhecer = !ok && res.notas.length > 0;
     return Object.assign(ok ? [{ ...registrarResultado(res), regiao: rq && rq.d < 99 ? fracao(rq) : null }] : [], {
@@ -2355,7 +2620,8 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
     const grandeNaImagem = reg.w >= 0.4;
     const leu = grandeNaImagem && !res.certeza && !res.grupoCerto && res.notas.length > 0 && res.notas[0].dist <= DESENHO_NOME;
     if (leu) res = await identificar(fonte, carta, { visto: res.visto, lerTexto: () => ocr(reg) });
-    if (res.notas.length) lidas.push({ res, reg, carta, leu });
+    // com reflexo o desenho pode ficar longe da régua (sem notas): a conferência fina ainda olha as candidatas
+    if (res.notas.length || res.visto?.[0]?.dist <= FINA_DIST_MAX) lidas.push({ res, reg, carta, leu, semNotas: !res.notas.length });
   }
   // Gêmeas: escolhe a versão pelas cartas certas desta foto e pelas da coleção; se não der, pelo número
   const pontos = pontosDasColecoes(lidas.filter((x) => x.res.certeza).map((x) => x.res.notas[0].carta.id));
@@ -2367,7 +2633,10 @@ async function reconhecerImagem(fonte, aoAvisar = () => {}) {
       x.res = lida.certeza ? lida : escolherGemea(lida, pontos);
     }
   }
-  await Promise.all(lidas.map(async (x) => { x.res = await conferirPelaCor(fonte, x.res); }));
+  if (lidas.length) aoAvisar('🔎 Conferindo com as imagens oficiais…');
+  await Promise.all(lidas.map(async (x) => { x.res = await conferirFino(fonte, x.res, { maximo: FINA_MAX_PAGINA }); }));
+  // sem notas pelo desenho e a conferência fina também não achou nada: era fundo/bolso, não carta (some, como antes)
+  for (let i = lidas.length - 1; i >= 0; i--) if (lidas[i].semNotas && !lidas[i].res.finaOk && !lidas[i].res.finaPalpite) lidas.splice(i, 1);
   // Página de verdade tem pelo menos 2 cartas confirmadas (ou versos). Com menos, era uma carta só
   // (de perto, a "página" achada dentro dela é ilusão): fica só com o que tem certeza, sem dividir.
   const confirmadas = lidas.filter((x) => x.res.certeza || palpiteBom(x.res)).length + versos.length;
@@ -2469,6 +2738,7 @@ function pararCamera() {
   escaner.ativo = false;
   escaner.stream?.getTracks().forEach((t) => t.stop());
   escaner.stream = null;
+  escaner.quadros = null;
   $('#escVideo').srcObject = null;
 }
 
@@ -2545,7 +2815,39 @@ function variacao(g) { let m = 0; for (const v of g) m += v; m /= g.length; let 
 // Calibrado com as fotos do Mestre: a mesma carta tremendo (até 5% e brilho ±20%) muda até ~23 em 95% das
 // vezes; outra carta muda de ~29 para cima.
 const MUDOU_CENA = 16, MUDOU_CENA_MEXENDO = 26;
-function novaCena() { escaner.esperarTroca = false; escaner.tentativas = 0; escaner.lido = null; limparGuia(); }
+function novaCena() { escaner.esperarTroca = false; escaner.tentativas = 0; escaner.lido = null; escaner.quadros = null; limparGuia(); }
+
+// Juntar quadros (tira o reflexo): quando a mão mexe um pouquinho, o reflexo do plástico anda e o desenho fica.
+// De cada ponto fica o quadro mais escuro (reflexo é claro). Só junta quadros da mesma cena e quase no mesmo
+// lugar (senão a carta sai borrada). Usado nas releituras, quando a 1ª leitura não reconheceu tudo.
+// Nos testes (plástico + holo + reflexos): com 3 quadros, de 222 para 263 cartas certas em 357.
+const JUNTAR_MAX = 10;         // diferença máxima (miniatura) entre os quadros juntados
+const JUNTAR_LARGURA = 1280;   // os quadros guardados são reduzidos para isso (memória e tempo no celular)
+function quadroReduzido(cv) {
+  const k = Math.min(1, JUNTAR_LARGURA / Math.max(cv.width, cv.height));
+  if (k === 1) return cv;
+  const r = document.createElement('canvas');
+  r.width = Math.round(cv.width * k); r.height = Math.round(cv.height * k);
+  const ctx = r.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(cv, 0, 0, r.width, r.height);
+  return r;
+}
+function juntarQuadros(quadros) {
+  const { width: W, height: H } = quadros[0];
+  const ds = quadros.map((q) => q.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data);
+  const out = document.createElement('canvas');
+  out.width = W; out.height = H;
+  const ctx = out.getContext('2d', { willReadFrequently: true });
+  const img = ctx.createImageData(W, H), o = img.data;
+  for (let i = 0; i < o.length; i += 4) {
+    let k = 0, m = 1e9;
+    for (let q = 0; q < ds.length; q++) { const v = ds[q][i] + ds[q][i + 1] + ds[q][i + 2]; if (v < m) { m = v; k = q; } }
+    const d = ds[k]; o[i] = d[i]; o[i + 1] = d[i + 1]; o[i + 2] = d[i + 2]; o[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return out;
+}
 
 // Diferença entre duas miniaturas sem contar o brilho geral: a câmera ajusta a exposição sozinha (ainda mais
 // com flash e plástico brilhante), e isso não é a carta mexendo
@@ -2641,9 +2943,18 @@ async function lerQuadro(video, area) {
   const releitura = escaner.tentativas > 0; // mesma cena, lendo de novo para completar
   if (!releitura) limparGuia();
   estadoGuia('lendo');
-  const cv = document.createElement('canvas');
-  cv.width = Math.round(area.w); cv.height = Math.round(area.h);
-  cv.getContext('2d', { willReadFrequently: true }).drawImage(video, area.x, area.y, area.w, area.h, 0, 0, cv.width, cv.height);
+  const quadro = document.createElement('canvas');
+  quadro.width = Math.round(area.w); quadro.height = Math.round(area.h);
+  quadro.getContext('2d', { willReadFrequently: true }).drawImage(video, area.x, area.y, area.w, area.h, 0, 0, quadro.width, quadro.height);
+  // Releitura da mesma cena: junta com os quadros anteriores (até 3) para tirar o reflexo que anda
+  let cv = quadro;
+  const reduzido = quadroReduzido(quadro);
+  const anteriores = releitura ? (escaner.quadros ?? []).filter((q) => q.cv.width === reduzido.width && q.cv.height === reduzido.height && diferencaForma(q.mini, escaner.lido) <= JUNTAR_MAX) : [];
+  if (anteriores.length) {
+    statusEscaner('🔎 Juntando quadros para tirar o reflexo…');
+    cv = juntarQuadros([reduzido, ...anteriores.map((q) => q.cv)]);
+  }
+  escaner.quadros = [{ cv: reduzido, mini: escaner.lido }, ...(escaner.quadros ?? [])].slice(0, 2);
   const resultados = await reconhecerImagem(cv, statusEscaner);
   if (!escaner.ativo) return;
   prepararRecortes(cv, resultados);
@@ -2993,7 +3304,7 @@ async function anotarNoDiario(fonte, resultados, origem) {
     const diario = (await revisar.get('diario')) ?? [];
     diario.unshift({
       quando: Date.now(), versao: VERSAO, origem, foto: cv.toDataURL('image/jpeg', 0.6),
-      lidas: resultados.map((r) => ({ certeza: !!r.certeza, marcada: !!r.marcada, cor: r.corErrada ? 'errada' : r.corFraca ? 'fraca' : null,
+      lidas: resultados.map((r) => ({ certeza: !!r.certeza, marcada: !!r.marcada, cor: r.corErrada ? 'errada' : r.corFraca ? 'fraca' : null, fina: r.fina ?? null,
         lugar: fr(r.retangulo?.d < 99 ? r.retangulo : null), parecidas: cartas(r.notas) })),
       naoReconhecidas: (resultados.naoReconhecidas ?? []).map((x) => ({ lugar: x.regiao ? [x.regiao.x, x.regiao.y, x.regiao.w, x.regiao.h].map((v) => +v.toFixed(3)) : null, parecidas: cartas(x.notas ?? []) })),
       versos: resultados.versos?.length ?? 0,

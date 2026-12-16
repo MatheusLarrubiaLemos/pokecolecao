@@ -4,6 +4,33 @@ A versão atual aparece em ⚙ Configurações, no rodapé.
 
 ## Próxima versão — em andamento
 
+## v1.19.0 — Escâner para carta no plástico, holo e dourada (16/12/2026)
+
+- **Conferência fina com a imagem oficial.** O escâner achava a carta certa entre as parecidas quase sempre, mas com plástico, reflexo, holo ou carta dourada não tinha coragem de marcar. Agora, antes de decidir, ele compara a foto com a imagem oficial de cada candidata, ponto a ponto:
+  - os pontos de reflexo (claros e sem cor) não contam;
+  - a névoa e a faixa de brilho do plástico saem da conta;
+  - o recorte pode deslizar um pouco, porque o lugar achado nunca é exato;
+  - na carta dourada, que não tem a cor da imagem oficial, vale a luz e a sombra do desenho.
+- **Menos carta errada marcada.** A conferência também tira cartas "parecidas por acaso" que antes eram marcadas.
+- **Reimpressões do mesmo Pokémon com desenho quase igual** (Base Set × Base Set 2, por exemplo): se ficarem coladinhas, a carta fica em amarelo para o Mestre escolher a versão.
+- **Câmera: junta até 3 quadros para tirar o reflexo.** Quando a primeira leitura não reconhece tudo, as releituras da mesma cena juntam os quadros. Como o reflexo anda quando a mão mexe um pouquinho, fica só o desenho.
+- **Carta com reflexo forte não some mais da lista.** Com reflexo, o filtro rápido do desenho podia jogar fora a carta certa antes de comparar. Agora os melhores recortes são comparados com o banco inteiro.
+- **Imagem reserva quando o TCGdex cai.** O servidor de imagens do TCGdex fica fora do ar com frequência. Agora as imagens vêm do pokemontcg.io (em inglês; o desenho é o mesmo), na grade, na carta aberta e na conferência do escâner. São 162 coleções, cada uma conferida pelo desenho. Em português não existe outra API aberta além do TCGdex.
+- **Teste com fotos simuladas** (`node ferramentas/testar-escaner.js --comparar v1.18.0`): carta no plástico, holo, dourada, reflexos espalhados pela carta e página do fichário. Ele roda o escâner de verdade e compara com a versão anterior. Com 60 cartas e 12 páginas:
+
+  | Situação | v1.18.0 certas | v1.19.0 certas | erradas (v1.18 → v1.19) |
+  |---|---|---|---|
+  | Carta limpa | 51 | 52 | 0 → 1 |
+  | Plástico + reflexos | 35 | 39 | 3 → 2 |
+  | Holo + plástico + reflexos | 23 | 31 | 3 → 3 |
+  | Dourada + plástico + reflexos | 0 | 16 | 5 → 2 |
+  | Reflexo forte + faixa de brilho | 11 | 20 | 1 → 2 |
+  | Página: plástico + reflexos (108 bolsos) | 62 | 67 | 0 → 0 |
+  | Página: reflexo forte (108 bolsos) | 45 | 51 | 0 → 0 |
+
+  Com a carta fora do banco, a v1.19.0 não marca mais carta errada que a v1.18.0 (30 em 636 nas duas).
+  O resto fica em amarelo ou "não reconheci", como antes. Com reflexo muito forte, o escâner às vezes ainda erra onde a carta está na foto. É o próximo ponto a melhorar.
+- Tempo no teste (computador): metade das leituras em até 0,7 s (era 0,9 s); as 10% mais lentas, até 2,9 s (era 1,7 s). Na primeira vez que vê uma carta, o escâner baixa as imagens oficiais das candidatas (pequenas: no máximo 18 por carta, 12 por bolso da página; ficam guardadas).
 - **Só para quem mexe no código (o site não muda): juntar mudanças e lançar de uma vez.** Agora cada mudança entra na `main` sem subir a versão e fica anotada aqui. O site só é publicado quando a versão muda (`.github/workflows/site.yml`, novo). Para lançar, use o comando **`/lancar-versao`** (novo, em `.claude/skills/lancar-versao/SKILL.md`), que sobe a versão, fecha esta seção e espera o seu OK.
 
 ## v1.18.0 — Carta pelo código do canto de baixo (04/12/2026)
