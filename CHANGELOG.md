@@ -2,6 +2,8 @@
 
 A versão atual aparece em ⚙ Configurações, no rodapé.
 
+## Próxima versão — em andamento
+
 ## v1.19.0 — Escâner para carta no plástico, holo e dourada (16/12/2026)
 
 - **Conferência fina com a imagem oficial.** O escâner achava a carta certa entre as parecidas quase sempre, mas com plástico, reflexo, holo ou carta dourada não tinha coragem de marcar. Agora, antes de decidir, ele compara a foto com a imagem oficial de cada candidata, ponto a ponto:
@@ -29,6 +31,7 @@ A versão atual aparece em ⚙ Configurações, no rodapé.
   Com a carta fora do banco, a v1.19.0 não marca mais carta errada que a v1.18.0 (30 em 636 nas duas).
   O resto fica em amarelo ou "não reconheci", como antes. Com reflexo muito forte, o escâner às vezes ainda erra onde a carta está na foto. É o próximo ponto a melhorar.
 - Tempo no teste (computador): metade das leituras em até 0,7 s (era 0,9 s); as 10% mais lentas, até 2,9 s (era 1,7 s). Na primeira vez que vê uma carta, o escâner baixa as imagens oficiais das candidatas (pequenas: no máximo 18 por carta, 12 por bolso da página; ficam guardadas).
+- **Só para quem mexe no código (o site não muda): juntar mudanças e lançar de uma vez.** Agora cada mudança entra na `main` sem subir a versão e fica anotada aqui. O site só é publicado quando a versão muda (`.github/workflows/site.yml`, novo). Para lançar, use o comando **`/lancar-versao`** (novo, em `.claude/skills/lancar-versao/SKILL.md`), que sobe a versão, fecha esta seção e espera o seu OK.
 
 ## v1.18.0 — Carta pelo código do canto de baixo (04/12/2026)
 
