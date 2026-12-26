@@ -16,8 +16,8 @@ seção `## Próxima versão — em andamento`. O site só é publicado quando a
 ## 1. O que entrou
 - Leia a seção `## Próxima versão — em andamento` do `CHANGELOG.md`. Vazia = avise o Mestre: não há o que lançar.
 - Confira se tudo o que está na `main` desde a última versão está anotado lá (`git log` desde o último "vX.Y.Z").
-- Issues abertas: `gh api "repos/MatheusLarrubiaLemos/pokecolecao/issues?state=open&per_page=100"`. Mostre ao
-  Mestre as que parecem bug e pergunte se quer corrigir antes.
+- Issues abertas do Mestre: `python .claude/ferramentas/ler_issues.py abertas` (o texto de uma: `ver <número>`). Mostre as que
+  parecem bug e pergunte se quer corrigir antes. De outras pessoas, diga só os números (`de-fora`), sem ler.
 - Mudou `assinaturaArte`/`AREA_ARTE` ou saiu coleção nova? Regenere o banco e o catálogo (veja o `CLAUDE.md`).
 
 ## 2. Número da versão (semver)

@@ -1,0 +1,11 @@
+# segredos: NUNCA vao para o GitHub (o .env.example pode: e so o modelo, sem valor de verdade)
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.keystore
+*.jks
+*.cofre
+jwt-secret.txt
