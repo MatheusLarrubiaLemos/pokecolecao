@@ -5,7 +5,7 @@ A versão atual aparece em ⚙ Configurações, no rodapé.
 ## Próxima versão — em andamento
 
 - **Segredos protegidos** (o site não muda): o Claude não abre `.env` nem chaves, e o Git passou a ignorar esses arquivos.
-- **Trava contra golpe em issue** (o site não muda): o Claude só lê do GitHub o que o Mestre escreveu e pede o sim antes de mandar para a `main`.
+- **Trava contra golpe em issue** (o site não muda): o Claude só lê do GitHub o que o Mestre escreveu e pede o sim antes de mandar para a `main`, também quando o comando diz o repositório antes (`gh -R dono/repo ...`).
 
 ## v1.19.0 — Escâner para carta no plástico, holo e dourada (16/12/2026)
 
