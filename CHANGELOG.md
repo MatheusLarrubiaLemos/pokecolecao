@@ -6,6 +6,7 @@ A versão atual aparece em ⚙ Configurações, no rodapé.
 
 - **Segredos protegidos** (o site não muda): o Claude não abre `.env` nem chaves, e o Git passou a ignorar esses arquivos.
 - **Trava contra golpe em issue** (o site não muda): o Claude só lê do GitHub o que o Mestre escreveu e pede o sim antes de mandar para a `main`, também quando o comando diz o repositório antes (`gh -R dono/repo ...`).
+- **Robô do site mais seguro** (o site não muda): só vão ao ar os arquivos que o site usa, sem as ferramentas nem as instruções do Claude. As peças do robô ficam travadas numa versão exata, e uma vez por mês o Dependabot avisa se tiver versão nova delas.
 
 ## v1.19.0 — Escâner para carta no plástico, holo e dourada (16/12/2026)
 

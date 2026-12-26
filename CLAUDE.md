@@ -2,7 +2,7 @@
 
 Projeto: PokéColeção TCG — site estático (sem build) para marcar cartas Pokémon TCG que o usuário possui. Publicado no GitHub Pages.
 
-- `index.html`, `style.css`, `app.js` — JavaScript puro, sem frameworks, sem npm. Manter assim (simples de publicar). `fontes/fredoka.woff2` (licença OFL em `fontes/OFL.txt`).
+- `index.html`, `style.css`, `app.js` — JavaScript puro, sem frameworks, sem npm. Manter assim (simples de publicar). `fontes/fredoka.woff2` (licença OFL em `fontes/OFL.txt`). Só vão ao ar os arquivos e pastas listados no passo "Separar só o que o site usa" do `site.yml`: arquivo novo do site fora de `dados/`, `fontes/` e `icones/` precisa entrar lá.
 - Catálogo: API TCGdex `https://api.tcgdex.net/v2/{idioma}` (`/series`, `/series/{id}`, `/sets/{id}`, `/cards/{id}`, `/cards?name=`). Idioma padrão `pt`. O que falta em `pt` vem do catálogo `en` (mesmos IDs): coleções vazias em pt (antigas e TCG Pocket), imagens que só existem em inglês e cartas que o catálogo pt não tem (ex.: só 80 das 112 promos MEP; entram com nome em inglês, na ordem do en) (`carregarSet`). Série `tcgp` = TCG Pocket (digital): fica no fim da lista e fora do 📷.
 - Imagens: `{card.image}/low.webp` (grade) e `/high.webp` (modal).
 - Coleção: `localStorage['pokecolecao:colecao']` = `{ versao: 1, cartas: { [idCarta]: { qtd, set } } }`. Exportar/importar em JSON.
