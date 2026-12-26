@@ -1,0 +1,11 @@
+# Uma vez por mês, o Dependabot abre um pull request se as peças (actions) usadas pelos robôs tiverem versão nova.
+# Elas são travadas pelo commit; sem isto, ficariam velhas. Nada é juntado sozinho.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      robos:
+        patterns: ["*"]
